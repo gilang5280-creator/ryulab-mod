@@ -29,6 +29,8 @@ constexpr uint64_t kDisableInWaterPtfx = 0xCC2F12410497F564ull;
 float g_waterTarget = 0.f, g_waterCurrent = 0.f;
 bool g_waterDrained = false;
 bool g_waterEffectsOff = false;
+bool g_waterJernih = true;  // Mode Jernih: fight underwater postFX/timecycle below original sea level
+bool g_waterJernihApplied = false;
 void setWaterTarget(float offset) {
     g_waterTarget = offset;
     g_waterDrained = offset < -0.5f;
@@ -36,7 +38,7 @@ void setWaterTarget(float offset) {
 }
 void tickWater() {
     if (ui::keyPressed('K') && (ui::keyMods('K') & ui::kModAlt))
-        setWaterTarget(g_waterDrained ? 0.f : -200.f);
+        setWaterTarget(g_waterDrained ? 0.f : -60.f);
     if (g_waterCurrent != g_waterTarget) {
         const float step = 0.1f;  // ~6 m/s at 60 fps, smooth drain/refill
         g_waterCurrent = g_waterCurrent < g_waterTarget
@@ -53,9 +55,21 @@ void tickWater() {
         vh::invoke<void>(kSetPuddleLevelOverride, 0.f);
         vh::invoke<void>(kRemoveWetness);
         vh::invoke<void>(kDisableInWaterPtfx, true);
-        // Underwater timecycle modifier (dark/blur) the game applies below original sea level.
-        if (GRAPHICS::GET_TIMECYCLE_MODIFIER_INDEX() != -1)
-            GRAPHICS::CLEAR_TIMECYCLE_MODIFIER();
+        // Underwater state: below ORIGINAL sea level the game still applies underwater
+        // timecycle + animpostfx (dark, blurry, chromatic) even though the surface moved.
+        // No native disables that state, so Mode Jernih fights it every frame.
+        GRAPHICS::CLEAR_TIMECYCLE_MODIFIER();
+        GRAPHICS::SET_TIMECYCLE_MODIFIER_STRENGTH(0.f);
+        if (g_waterJernih) {
+            GRAPHICS::ANIMPOSTFX_STOP_ALL();
+            PED::SET_PED_MAX_TIME_UNDERWATER(PLAYER::PLAYER_PED_ID(), 3600.f);
+            if (!g_waterJernihApplied) {
+                weather::applyName("am_sunny");
+                CLOCK::SET_CLOCK_TIME(12, 0, 0, FALSE);
+                g_waterJernihApplied = true;
+                util::log("ryulab kuras-air: Mode Jernih aktif (postfx/timecycle dibersihkan, cerah siang)");
+            }
+        }
         g_waterEffectsOff = true;
     } else if (g_waterEffectsOff && g_waterTarget == 0.f && g_waterCurrent == 0.f) {
         vh::invoke<void>(kOverrideOceanBeaufort, -1, true);
@@ -64,6 +78,7 @@ void tickWater() {
         vh::invoke<void>(kDisableInWaterPtfx, false);
         vh::invoke<void>(kResetWaterGridCentre);
         g_waterEffectsOff = false;
+        g_waterJernihApplied = false;
         util::log("ryulab kuras-air: efek air dipulihkan");
     }
 }
@@ -456,9 +471,12 @@ int buildWorld(int timeM) {
               [] { MISC::SET_GRAVITY_LEVEL(g_gravity); })
         .exp()
         .toggle("Kuras Air: Kuras Seluruh Air (Alt+K)", &g_waterDrained,
-                "RYULAB: menguras seluruh air ke -200 m + bersihkan sisa kolam/efek bawah air. Alt+K kuras/pulihkan.",
-                [] { setWaterTarget(g_waterDrained ? -200.f : 0.f); })
+                "RYULAB: menguras air ke -60 m (aman jernih) + bersihkan sisa kolam/efek bawah air. Alt+K kuras/pulihkan. Lebih dalam: preset di bawah, area sangat dalam bisa tetap gelap/blur.",
+                [] { setWaterTarget(g_waterDrained ? -60.f : 0.f); })
         .noSave()
+        .toggle("Kuras Air: Mode Jernih (anti gelap/blur)", &g_waterJernih,
+                "RYULAB: saat terkuras, matikan postFX bawah air, bersihkan timecycle, paksa cerah siang, oksigen penuh. Matikan jika mengganggu misi/cuaca.",
+                [] { g_waterJernihApplied = false; })
         .action("Kuras Air: Surut 30 m", "RYULAB: permukaan air -30 m.", [] { setWaterTarget(-30.f); })
         .action("Kuras Air: Surut 60 m", "RYULAB: permukaan air -60 m.", [] { setWaterTarget(-60.f); })
         .action("Kuras Air: Kuras Total 120 m", "RYULAB: permukaan air -120 m.", [] { setWaterTarget(-120.f); })
