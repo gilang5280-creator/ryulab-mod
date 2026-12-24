@@ -63,17 +63,24 @@ void tickWater() {
         if (g_waterJernih) {
             GRAPHICS::ANIMPOSTFX_STOP_ALL();
             PED::SET_PED_MAX_TIME_UNDERWATER(PLAYER::PLAYER_PED_ID(), 3600.f);
-            // Bright seabed: no fog/exposure setter exists in natives.h, so lock midday sun
-            // every frame and flood the area around the player with warm white point lights
-            // (DRAW_LIGHT_WITH_RANGE is per-frame; ~1000 intensity floods per sandbox.cpp).
+            // City-daylight balance: no fog/exposure setter exists in natives.h, so lock midday
+            // sun every frame, dry the ped (wet skin specular reads near-black against bright
+            // sand), and add soft fill lights around the player. Earlier 900-intensity flood
+            // overexposed the ground while the character stayed dark; gentler, lower lights
+            // closer to eye level fill the ped like normal ambient bounce.
             CLOCK::SET_CLOCK_TIME(12, 0, 0, FALSE);
             CLOCK::PAUSE_CLOCK(TRUE, FALSE);
             GRAPHICS::_DISABLE_FAR_ARTIFICIAL_LIGHTS(FALSE);
-            const Vector3 pc = ENTITY::GET_ENTITY_COORDS(PLAYER::PLAYER_PED_ID(), FALSE);
-            for (float dx : {-60.f, -30.f, 0.f, 30.f, 60.f})
-                for (float dy : {-60.f, -30.f, 0.f, 30.f, 60.f})
-                    GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x + dx, pc.y + dy, pc.z + 25.f},
-                                                    255, 244, 224, 90.f, 900.f);
+            const Ped ped = PLAYER::PLAYER_PED_ID();
+            PED::CLEAR_PED_WETNESS(ped);
+            PED::_SET_PED_WETNESS_AMOUNT(ped, 0.f);
+            PED::SET_PED_WETNESS_HEIGHT(ped, 0.f);
+            PED::CLEAR_PED_ENV_DIRT(ped);
+            const Vector3 pc = ENTITY::GET_ENTITY_COORDS(ped, FALSE);
+            for (float dx : {-40.f, -20.f, 0.f, 20.f, 40.f})
+                for (float dy : {-40.f, -20.f, 0.f, 20.f, 40.f})
+                    GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x + dx, pc.y + dy, pc.z + 8.f},
+                                                    255, 248, 235, 55.f, 320.f);
             if (!g_waterJernihApplied) {
                 weather::applyName("am_sunny");
                 g_waterJernihApplied = true;
