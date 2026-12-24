@@ -545,6 +545,7 @@ namespace weatherfix { void addItems(int timeMenu); void tick(double now); bool 
 // No Restricted Areas (World > Restricted Areas, EXP): the neighbourhood's limits on you lifted (src/restricted.cpp)
 namespace restricted { void addItems(int worldMenu); void tick(double now); void off(); void shutdown(bool processExit); }
 namespace world     { int buildWorld(int timeM); int buildTime(); int buildMission(); void tick(double now); void reset(); void labArea(float r, uint32_t flags); }
+namespace subtitleid { bool& enabled(); void onToggled(); void tick(double now); std::string translate(const std::string& src); }  // RYULAB Subtitle Bahasa Indonesia
 namespace freecam {
 int buildMenu();
 void tick(double now, float dt);
