@@ -54,7 +54,7 @@ uint32_t LerpColor(uint32_t a, uint32_t b, float t) {
 
 struct Accent { const char* name; uint32_t primary, secondary; };
 const Accent kAccents[] = {
-    {"RYULAB Red", 0xE30613FF, 0xFF3B30FF},
+    {"RYULAB Dark Neon Luxury", 0xF6CF65FF, 0xFFE07DFF},  // dark navy glass, metallic gold, neon glow
     {"Neon Pink", 0xFF3EA5FF, 0x2EE6FFFF},
     {"Ocean Cyan", 0x2EE6FFFF, 0xFF3EA5FF},
     {"Sunset Drive", 0xFF8A3DFF, 0xFF3E7EFF},
@@ -65,13 +65,13 @@ const Accent kAccents[] = {
 // Everything a theme file (Kerosene\themes\*.ini) can set. X(variable, default, key in the theme file).
 // The built-in themes use these defaults; a custom theme starts from them and overrides what it lists.
 #define KEROSENE_THEME_COLORS(X) \
-    X(BannerTop, 0x2A1450FF, "banner_top") X(BannerBottom, 0x0F0A1CFF, "banner_bottom") \
-    X(TitleBar, 0x0A0713F5, "title_bar") X(CrumbBar, 0x140E22F0, "breadcrumb") X(Panel, 0x0E0A17E0, "panel") \
-    X(RowStripe, 0xFFFFFF07, "row_stripe") X(DescBg, 0x0A0712F0, "description") X(FooterBg, 0x07050DF5, "footer") \
-    X(Track, 0xFFFFFF16, "scrollbar") X(Text, 0xE9E4F5FF, "text") X(TextSel, 0xFFFFFFFF, "text_selected") \
-    X(TextDim, 0xA59CBDFF, "text_dim") X(TextMuted, 0x6E6585FF, "text_muted") X(Shadow, 0x000000B0, "text_shadow") \
-    X(On, 0x3CF5BEFF, "toggle_on") X(Off, 0x857C99FF, "toggle_off") X(TrackOff, 0x2C2639FF, "toggle_track") \
-    X(Exp, 0xFFB547FF, "badge_exp") X(NA, 0x7A7290FF, "badge_na") X(Border, 0x00000000, "border_color") \
+    X(BannerTop, 0x12141CFF, "banner_top") X(BannerBottom, 0x161822FF, "banner_bottom") \
+    X(TitleBar, 0x12141CF2, "title_bar") X(CrumbBar, 0x10121AE8, "breadcrumb") X(Panel, 0x12141CD9, "panel") \
+    X(RowStripe, 0xFFFFFF05, "row_stripe") X(DescBg, 0x0E1018F0, "description") X(FooterBg, 0x0B0D14F5, "footer") \
+    X(Track, 0xFFFFFF10, "scrollbar") X(Text, 0xF4F6FBFF, "text") X(TextSel, 0xFFFFFFFF, "text_selected") \
+    X(TextDim, 0xA7ADBEFF, "text_dim") X(TextMuted, 0x6E7488FF, "text_muted") X(Shadow, 0x000000B0, "text_shadow") \
+    X(On, 0x34F5A2FF, "toggle_on") X(Off, 0x7A8095FF, "toggle_off") X(TrackOff, 0x232636FF, "toggle_track") \
+    X(Exp, 0xFF9F2EFF, "badge_exp") X(NA, 0xFF4D5EFF, "badge_na") X(Border, 0xF6CF65B8, "border_color") \
     X(New, 0x00000000, "badge_new") /* 0: the theme's accent */ \
     X(SelectedArrow, 0x00000000, "selected_arrow") /* 0: arrow_text, else the accent */ \
     X(Sel, 0x00000000, "selection_color") X(Glow, 0x00000000, "glow_color")
@@ -96,7 +96,7 @@ constexpr float CapCentre = 0.74f;
 }  // namespace th
 }  // namespace
 
-const char* const kAccentNames[] = {"RYULAB Red", "Neon Pink", "Ocean Cyan", "Sunset Drive", "Miami Mint", "Christmas (Limited)"};
+const char* const kAccentNames[] = {"RYULAB Dark Neon Luxury", "Neon Pink", "Ocean Cyan", "Sunset Drive", "Miami Mint", "Christmas (Limited)"};
 const int kAccentCount = 6;
 const int kChristmasAccent = 5;
 constexpr uint32_t kXmasBannerTop = 0x7A1426FF, kXmasBannerBottom = 0x0D2617FF;  // its red-green banner

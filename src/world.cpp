@@ -695,7 +695,10 @@ void dropHeld(bool thrown) {
                 held, game::vec(-vel.y / hl * spin, vel.x / hl * spin, spin * 0.25f));
             if (heldPed)  // velocity alone is often ignored by a fresh ragdoll: push the centre of mass too
                 ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(held, 1, vel, FALSE, TRUE, TRUE, FALSE);
-            g_throwVel = vel; g_throwBoostStart = g_grabNow; g_throwBoostUntil = g_grabNow + 0.35;
+            g_throwVel = vel; g_throwBoostStart = g_grabNow;
+            // Peds: sustain unfreeze/ragdoll/gravity/velocity+force until landing (max 4 s),
+            // not just 0.35 s — a thrown NPC used to hang/stick mid-air once the boost ended.
+            g_throwBoostUntil = g_grabNow + (heldPed ? 4.0 : 0.35);
             g_flight = Flight{held, g_aimTarget, from, g_grabNow + 4.0, vol, throwSpeed, g_heldKind, g_aimHead};
         } else {
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(held, me, TRUE);
@@ -768,25 +771,38 @@ void tickGrab(double now) {
     g_grabNow = now;
     const Ped me = game::me();
     if (g_thrownEnt.valid() && now < g_throwBoostUntil && game::exists(g_thrownEnt)) {
-        // Keep it dynamic with gravity and re-apply launch velocity until physics owns it,
-        // so it can never hang stuck mid-air. vz decays with gravity for a natural arc.
-        ENTITY::FREEZE_ENTITY_POSITION(g_thrownEnt, FALSE);
-        ENTITY::SET_ENTITY_DYNAMIC(g_thrownEnt, TRUE);
-        ENTITY::SET_ENTITY_HAS_GRAVITY(g_thrownEnt, TRUE);
-        ENTITY::SET_ENTITY_COLLISION(g_thrownEnt, TRUE, TRUE, TRUE);
-        PHYSICS::ACTIVATE_PHYSICS(g_thrownEnt);
+        // Keep it dynamic with gravity and re-apply launch velocity until physics owns it
+        // (objects) / until landing (peds), so it can never hang stuck mid-air. vz decays
+        // with gravity for a natural arc. The carry loop cannot re-freeze it: dropHeld
+        // cleared g_held before release, and placeHeld only runs while g_held is valid.
+        const bool thrownPed = ENTITY::IS_ENTITY_A_PED(g_thrownEnt) != FALSE;
         const float el = float(now - g_throwBoostStart);
-        const Vector3 bv = game::vec(g_throwVel.x, g_throwVel.y, g_throwVel.z - 9.8f * el);
-        ENTITY::SET_ENTITY_VELOCITY(g_thrownEnt, bv);
-        if (ENTITY::IS_ENTITY_A_PED(g_thrownEnt)) {  // ragdoll peds ignore plain velocity: keep pushing + ragdoll on
-            PED::SET_PED_CAN_RAGDOLL(g_thrownEnt, TRUE);
-            ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(g_thrownEnt, 1, bv, FALSE, TRUE, TRUE, FALSE);
+        if (thrownPed && el > 0.6f && !ENTITY::IS_ENTITY_IN_AIR(g_thrownEnt) &&
+            ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND(g_thrownEnt, TRUE) < 1.2f) {
+            g_throwBoostUntil = now;  // landed: stop sustaining, let ragdoll settle naturally
+            util::log("ryulab grab: NPC/hewan dilempar mendarat setelah %.1f dtk", double(el));
+        } else {
+            ENTITY::FREEZE_ENTITY_POSITION(g_thrownEnt, FALSE);
+            ENTITY::SET_ENTITY_DYNAMIC(g_thrownEnt, TRUE);
+            ENTITY::SET_ENTITY_HAS_GRAVITY(g_thrownEnt, TRUE);
+            ENTITY::SET_ENTITY_COLLISION(g_thrownEnt, TRUE, TRUE, TRUE);
+            PHYSICS::ACTIVATE_PHYSICS(g_thrownEnt);
+            const Vector3 bv = game::vec(g_throwVel.x, g_throwVel.y, g_throwVel.z - 9.8f * el);
+            ENTITY::SET_ENTITY_VELOCITY(g_thrownEnt, bv);
+            if (thrownPed) {  // ragdoll peds ignore plain velocity: keep pushing + ragdoll on
+                PED::SET_PED_CAN_RAGDOLL(g_thrownEnt, TRUE);
+                PED::SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT(g_thrownEnt, TRUE);
+                ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(g_thrownEnt, 1, bv, FALSE, TRUE, TRUE, FALSE);
+            }
         }
     }
-    if (g_thrownEnt.valid() && now >= g_noCollideUntil) {  // restore player collision after a throw
+    if (g_thrownEnt.valid() && now >= g_noCollideUntil && now >= g_throwBoostUntil) {
+        // Restore player collision only once the sustained throw is over; clearing
+        // g_thrownEnt at 0.9 s used to cut the ped boost short and leave it stuck.
         if (game::exists(g_thrownEnt)) {
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(g_thrownEnt, me, FALSE);
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(me, g_thrownEnt, FALSE);
+            ENTITY::FREEZE_ENTITY_POSITION(g_thrownEnt, FALSE);
         }
         g_thrownEnt = Entity{};
     }
