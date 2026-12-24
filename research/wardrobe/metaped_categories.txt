@@ -1,0 +1,244 @@
+# GTA VI 1.0.2.1 MetaPed categories: the 241 entries of the category table in settings.zmt (member 6ebbb1f6,
+# field 6098a50e = joaat(name)), in file order. 211 named by matching joaat hashes of candidate names (names list,
+# clothing words, and the alt / proxy / base prefixes the game uses); "?" = not named yet. See NOTES.md.
+  0  041E206D  proxybeltbuckles
+  1  05028601  altbras
+  2  05DCC7A8  proxybasetops
+  3  0818A780  althoodies
+  4  0BEFAAF4  ?
+  5  0F334493  altpiercings
+  6  0F8C1911  altsocks
+  7  119F1244  helmets
+  8  121D2B2B  proxybasebottoms
+  9  123AA1AB  proxyeyecaps
+ 10  12805080  proxyarmorarm
+ 11  12E116B2  altswimsuit
+ 12  156C4292  altlingerie
+ 13  198C9A6E  altbagstraps
+ 14  1B2AE76C  piercings
+ 15  1B3E549C  shirts
+ 16  1B59D99E  althaircaps
+ 17  1C1DD8CE  proxyshades
+ 18  1C25FCFF  proxybackpacks
+ 19  1D36A415  proxytshirts
+ 20  1D4C528A  pants
+ 21  1D59E7C9  proxyaprons
+ 22  1D79B81C  althats
+ 23  1ED4D745  parachutes
+ 24  1FA32872  swimsuit
+ 25  20AAFA4D  altfullbody
+ 26  23858DCE  armorarm
+ 27  2393DFC8  ? (hash collision with a file name)
+ 28  2406AF37  altbandanas
+ 29  2530336D  alttshirts
+ 30  25EDE02A  proxywings
+ 31  284F1925  necklaces
+ 32  29972BF5  proxyheadphones
+ 33  2BBA24D3  beltbuckles
+ 34  2BEF17A5  altholstersshoulder
+ 35  2CAA4535  altsweatshirts
+ 36  2E012B8E  ?
+ 37  2F8556CD  proxyfingernails
+ 38  332E92D8  proxysweatshirts
+ 39  34596CE1  basetops
+ 40  357638EA  proxynecklaces
+ 41  3599A872  proxygoggles
+ 42  35BC0933  altbadges
+ 43  35C97FE3  altaprons
+ 44  3620668E  proxypins
+ 45  36F78B53  bagstraps
+ 46  378AD10C  heads
+ 47  3817131D  ?
+ 48  38B84C7D  hairstrands
+ 49  398A31B5  proxywraps
+ 50  3ABFC3EE  proxybadges
+ 51  3C31D8BF  proxyhairstrands
+ 52  3E3E663E  altundies
+ 53  3E433B5F  proxylights
+ 54  3EFBF17A  proxyholstersshoulder
+ 55  3F50F104  tanktops
+ 56  3F7F3587  badges
+ 57  423D8367  proxyholstersleg
+ 58  429C8851  ?
+ 59  44925BFD  ?
+ 60  44D2709F  beard
+ 61  46B0D46F  altwings
+ 62  4835F342  proxypiercings
+ 63  485EE834  vests
+ 64  499877B7  ?
+ 65  49C12CE0  altshorts
+ 66  4B894C48  ?
+ 67  4E347DC1  basebottoms
+ 68  507C807D  proxysuspenders
+ 69  515C25F5  althairaccessories
+ 70  52B16A2E  altvests
+ 71  5374A87E  patches
+ 72  53A7715F  proxyeyes
+ 73  53C9F582  ?
+ 74  53D302D9  proxyjackets
+ 75  5519B61A  proxybandanas
+ 76  589AD0AE  proxyhaircaps
+ 77  58FED40C  proxygilets
+ 78  596DBAB8  costume
+ 79  5B72184A  proxywatches
+ 80  5CA211D2  altteeth
+ 81  5E03C64B  proxyfullbody
+ 82  5FA93914  proxyhandbags
+ 83  5FC29285  neckwear
+ 84  6034E61E  proxysocks
+ 85  61326BC9  proxyheads
+ 86  62835DE4  ?
+ 87  67C09EC8  proxyarmortorso
+ 88  690FFEE0  sweatshirts
+ 89  69BE105F  altgilets
+ 90  6A3525F3  proxydufflebags
+ 91  6AA98185  proxyhelmets
+ 92  6D7004FE  altlights
+ 93  6EDE472E  altbasebottoms
+ 94  70D18ACE  ?
+ 95  70D4BE6A  hoodies
+ 96  71C2EC23  altbeltbuckles
+ 97  71D870AD  ?
+ 98  7505EF42  masks
+ 99  75060BED  altparachutes
+100  768BC00A  undies
+101  76F0E272  aprons
+102  777EC6EF  boots
+103  7939AA29  rings
+104  7A4CDFC3  goggles
+105  7AE5A748  altTags
+106  7B420F92  socks
+107  7B434C9A  proxyrings
+108  7C3689DC  althair
+109  7C3C43E7  proxyhoodies
+110  7FE84E9E  watches
+111  804BC50D  altrings
+112  81332D8C  altsuspenders
+113  813B3D06  proxyholstersarm
+114  83258230  hairaccessories
+115  84FC5965  ?
+116  85DC8364  proxybeard
+117  864B03AE  hair
+118  874E227F  altbackpacks
+119  877A2CF7  suspenders
+120  87BBF6B1  alteyes
+121  8947A41C  proxygloves
+122  8BE5B104  proxylingerie
+123  8D150D40  handbags
+124  8E88BCDE  armorleg
+125  917311A8  shorts
+126  95C392B3  altholstersarm
+127  96EDAE5C  teeth
+128  98647411  proxydress
+129  9899D996  proxyparachutes
+130  98C1C4CE  altpatches
+131  9925C067  hats
+132  995B4F19  proxyvests
+133  9B20585A  altdufflebags
+134  9B85576F  ?
+135  9BD332FB  holstersshoulder
+136  9DEBFCC2  proxycoats
+137  9FA9B61D  alteyelashes
+138  A0D27180  backpacks
+139  A0E3AB7F  skirts
+140  A478703E  lights
+141  A684DF51  ?
+142  A90DD7AA  ?
+143  A997270C  bras
+144  AA762282  ?
+145  ABDEF141  proxyboots
+146  AC641C9A  gilets
+147  AC82AD6B  fullbody
+148  AD29236E  altmasks
+149  AD664D61  altjackets
+150  AE0CADF3  proxypatches
+151  AED56539  proxypants
+152  B094E700  altbasetops
+153  B1B19590  ?
+154  B26E035D  lingerie
+155  B4489362  ?
+156  B4D1B198  ?
+157  B57E3AA1  dufflebags
+158  B699A081  althandbags
+159  B6AA477F  proxyslings
+160  B7174333  tshirts
+161  B7F3ECA1  fingernails
+162  B82D0DBA  jackets
+163  B84DB493  altbeard
+164  B8F8D0AE  bandanas
+165  BB96160D  proxybagstraps
+166  BC87A0F7  slings
+167  BCC9A791  headphones
+168  BD36AE49  altgoggles
+169  BE054C73  altshades
+170  BF41715D  altgloves
+171  BF718B3A  wraps
+172  C18815D6  proxytanktops
+173  C348277E  proxyteeth
+174  C43CD230  altheads
+175  C4F25EB5  proxyshirts
+176  C612EE21  ?
+177  C694E875  altshoes
+178  C721C2AB  altheadphones
+179  C783FBDC  ?
+180  C78A7E1B  proxyundies
+181  C9789984  altnecklaces
+182  C97C0C01  altfingernails
+183  C9A23663  altpants
+184  CB9390D3  ?
+185  CDC8E407  alttanktops
+186  CDD4AEB5  haircaps
+187  CDECC238  althairstrands
+188  CFDFF07D  ?
+189  D06BD5B2  proxymasks
+190  D0C4E8D3  altshirts
+191  D20D04A5  ?
+192  D252B18F  proxyhairaccessories
+193  D274D9B8  ?
+194  D2F55047  altwraps
+195  D49A5421  shades
+196  D61925EE  altarmortorso
+197  D7C6BADD  shoes
+198  D8814344  proxyarmorleg
+199  D98B6705  proxyTags
+200  DAB87ACE  altskirts
+201  DBD1BC65  ?
+202  DBF778A1  proxyswimsuit
+203  DCEE8C18  proxyhair
+204  DD786BF7  proxyeyelashes
+205  DE72533B  eyelashes
+206  DF2C8300  ?
+207  DF42DDF8  altarmorarm
+208  E01B6F85  ?
+209  E067789F  dress
+210  E06D30CE  coats
+211  E193801E  holstersleg
+212  E42FA6F7  bracelets
+213  E55253E8  proxyneckwear
+214  EA24B45E  eyes
+215  EA5195CA  ?
+216  EABE0032  gloves
+217  ECA1A362  holstersarm
+218  ECE2D351  altcoats
+219  EE602204  alteyecaps
+220  EF9F3DC2  wings
+221  F24D79F9  z_z
+222  F31023B4  altarmorleg
+223  F463F569  altpins
+224  F5D208E9  proxyshorts
+225  F6C29CF8  altholstersleg
+226  F6D4976D  cycling
+227  F6DA9DB6  altdress
+228  F833735A  pins
+229  F861E7CA  proxyshoes
+230  F87BA513  eyecaps
+231  F8B760F6  proxybras
+232  F8BB65BE  armortorso
+233  F8F6EA7D  altslings
+234  F964BFB7  Tags
+235  F9C3EB12  proxyhats
+236  FA35111F  altwatches
+237  FC12C26E  althelmets
+238  FC364CF7  proxyskirts
+239  FE75E818  altneckwear
+240  FEF08772  ?

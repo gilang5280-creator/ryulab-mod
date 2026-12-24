@@ -1,0 +1,69 @@
+# ---- Build output, dependencies, caches -------------------------------------------------------
+build/
+dist/
+node_modules/
+.astro/
+__pycache__/
+tests/sim/run/
+tests/sim/run_remember/
+tests/sim/run_heat/
+tests/sim/run_health/
+tests/sim/run_jump/
+tests/sim/run_drive/
+tests/sim/run_grip/
+tests/sim/run_vjump/
+tests/sim/run_padkeys/
+tests/sim/run_pad/
+tests/sim/run_menu/
+tests/sim/run_new/
+tests/sim/run_update/
+tests/sim/run_delete/
+tests/sim/run_keybinds/
+tests/sim/run_shop/
+tests/sim/sim
+tests/sim/lib*.so
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.log
+
+# ---- Binaries: ship them as GitHub Releases, not in the repo ----------------------------------
+*.asi
+*.dll
+*.exe
+*.lib
+install/
+
+# ---- Never in the repo: the game's files and anything extracted from them ---------------------
+*.rpf
+*.xvd
+*.zmt
+*.ymt
+*.awc
+tools/bin/
+tools/re/cat/
+tools/re/scen/
+tools/re/*.tgz
+
+# ---- Local working files --------------------------------------------------------------------
+.shots/
+vicehook-main/
+scripthook-vi-main/
+*.bak
+test_build.cmd
+test_build.cmd.*
+release_*.cmd
+release_*.ps1
+build_vicehook_only.cmd
+_to_delete/
+research/*
+!research/*/
+research/*/*
+!research/*/NOTES.md
+# Wardrobe research in progress (reads a local game dump): kept out of the public repo for now
+tools/re/wardrobe/
+research/vicerpf-src/
+tests/sim/native_db.inc
+# a menu dump the simulator writes when run from tests/sim (docs/menu.json is the one kept)
+tests/sim/menu.json

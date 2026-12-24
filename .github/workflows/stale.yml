@@ -1,0 +1,27 @@
+name: Close Stale Issues & PRs
+on:
+  schedule:
+    - cron: '0 8 * * *' # Runs daily at 8:00 AM UTC
+  workflow_dispatch:    # Lets you trigger it manually from the Actions tab
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close Stale Issues & PRs
+        uses: actions/stale@v11.0.0
+        with:
+          days-before-issue-stale: 10
+          days-before-issue-close: 5
+          days-before-pr-stale: 5
+          days-before-pr-close: 3
+          stale-issue-message: 'This issue has been inactive for 10 days. It will be closed in 5 days if there is no update.'
+          close-issue-message: 'Closing due to inactivity. Feel free to reopen or comment if this is still an issue.'
+          stale-pr-message: 'This PR has been inactive for 5 days. It will be closed in 3 days unless updated.'
+          close-pr-message: 'Closing due to inactivity. Feel free to reopen once updated.'
+          exempt-issue-labels: 'pinned,keep-open,bug,feature-request,enhancement,todo,backlog,in progress,reviews'
+          exempt-pr-labels: 'keep-open,in-review,todo,backlog,in progress,reviews'

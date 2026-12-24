@@ -1,0 +1,1660 @@
+# Kerosene item catalog (0.13.0): every item of GTA VI 1.0.2.1 the Item Spawner gives, from the game's item
+# catalog (tools/re/gen_items.py, research/items/CATALOG.md). For reading only: the menu uses src/items_catalog.inc.
+# 0xHASH|name|category|group
+
+# STAKS Cards
+0x7D0A7B4B|Aimie - Deep Red|STAKS Cards|Aimie
+0xFC687176|Aimie - Pink|STAKS Cards|Aimie
+0x9117BD52|Aimie - Purple|STAKS Cards|Aimie
+0xB81C40F6|Alexander Avain - Bright Orange|STAKS Cards|Alexander Avain
+0x32F7896B|Alexander Avain - Navy Blue|STAKS Cards|Alexander Avain
+0x2600AB73|Alexander Avain - Silver|STAKS Cards|Alexander Avain
+0x2EB02A13|Ali Zeidan - Standard|STAKS Cards|Ali Zeidan
+0x729A71CB|Alvin Orlowski - Standard|STAKS Cards|Alvin Orlowski
+0x38845506|Amber - Standard|STAKS Cards|Amber
+0xDCD90830|Andre Stevenson - Standard|STAKS Cards|Andre Stevenson
+0x2E5BE598|Angel - Bronze|STAKS Cards|Angel
+0xBAFAA5D3|Angel - Gold|STAKS Cards|Angel
+0x15B72301|Angel - Silver|STAKS Cards|Angel
+0xD938D3A2|Angel Cienfuegos - Light Blue|STAKS Cards|Angel Cienfuegos
+0x07E515BD|Angel Cienfuegos - Pink|STAKS Cards|Angel Cienfuegos
+0xAE17F614|Angel Cienfuegos - Silver|STAKS Cards|Angel Cienfuegos
+0x39950F98|Anne Florence - Dusty Pink|STAKS Cards|Anne Florence
+0xA29C60AB|Anne Florence - Silver|STAKS Cards|Anne Florence
+0x978BD9D5|Anne Florence - Teal|STAKS Cards|Anne Florence
+0x06BFC6F2|Anthony Herndon - Bronze|STAKS Cards|Anthony Herndon
+0x0F5BC280|Anthony Herndon - Gold|STAKS Cards|Anthony Herndon
+0x78830409|Anthony Herndon - Silver|STAKS Cards|Anthony Herndon
+0x63B264B3|Anthony Poke II - Deep Red|STAKS Cards|Anthony Poke II
+0x5911609B|Anthony Poke II - Navy Blue|STAKS Cards|Anthony Poke II
+0x5467B2D2|Anthony Poke II - Silver|STAKS Cards|Anthony Poke II
+0x5072080E|Anthony Ross - Dusty Pink|STAKS Cards|Anthony Ross
+0x515304C0|Anthony Ross - Green|STAKS Cards|Anthony Ross
+0x3CE7154A|Anthony Ross - Silver|STAKS Cards|Anthony Ross
+0xEB004D72|Antoine Bello - Standard|STAKS Cards|Antoine Bello
+0xF889D215|Aoi Watanabe - Standard|STAKS Cards|Aoi Watanabe
+0x686F8544|Armando Ibarra JR. - Standard|STAKS Cards|Armando Ibarra JR.
+0x226A0304|Asher Rodriguez - Standard|STAKS Cards|Asher Rodriguez
+0x67EFACB0|Atonga Alaalatoa - Standard|STAKS Cards|Atonga Alaalatoa
+0x6AE549E5|Axel Hughes - Standard|STAKS Cards|Axel Hughes
+0x26C82620|Ayokunumi Kasimu - Standard|STAKS Cards|Ayokunumi Kasimu
+0xA0A753BE|B'ryan Barnett - Bronze|STAKS Cards|B'ryan Barnett
+0x1DFBAD65|B'ryan Barnett - Gold|STAKS Cards|B'ryan Barnett
+0x533D7D4A|B'ryan Barnett - Silver|STAKS Cards|B'ryan Barnett
+0x26446C84|Badge - Bronze|STAKS Cards|Badge
+0x635EBD15|Badge - Dusty Pink|STAKS Cards|Badge
+0xA901CA35|Badge - Gold|STAKS Cards|Badge
+0x7206C01A|Badge - Silver|STAKS Cards|Badge
+0xCCA7728F|Badge - Teal|STAKS Cards|Badge
+0xD288A1A2|Bambi - Standard|STAKS Cards|Bambi
+0x2CEB1D4E|Beck R. Heffer - Orange|STAKS Cards|Beck R. Heffer
+0x4D05C6D9|Beck R. Heffer - Silver|STAKS Cards|Beck R. Heffer
+0x4E2E7190|Beck R. Heffer - Teal|STAKS Cards|Beck R. Heffer
+0x55F89860|Benjamin Quintana - Standard|STAKS Cards|Benjamin Quintana
+0x5B425BA6|Beverly - Bronze|STAKS Cards|Beverly
+0x91FB76BE|Beverly - Gold|STAKS Cards|Beverly
+0x7183C8B1|Beverly - Silver|STAKS Cards|Beverly
+0x4F917321|Bill Norton - Standard|STAKS Cards|Bill Norton
+0xC705B52D|Bingo Johnson - Standard|STAKS Cards|Bingo Johnson
+0x9BA7C25E|Blake Balls - Bronze|STAKS Cards|Blake Balls
+0x3D233130|Blake Balls - Gold|STAKS Cards|Blake Balls
+0x5C01FDA8|Blake Balls - Silver|STAKS Cards|Blake Balls
+0xBF864E03|Blood Smith - Standard|STAKS Cards|Blood Smith
+0xCABB9C7F|Boris - Bronze|STAKS Cards|Boris
+0xAF9B613E|Boris - Gold|STAKS Cards|Boris
+0xC9ECE599|Boris - Silver|STAKS Cards|Boris
+0xD74B0660|Braelynn - Deep Red|STAKS Cards|Braelynn
+0xE7296178|Braelynn - Pink|STAKS Cards|Braelynn
+0xB928A048|Braelynn - Purple|STAKS Cards|Braelynn
+0xE719B664|Branko Roncevic - Standard|STAKS Cards|Branko Roncevic
+0x3EBDEDF4|Brianna Blue - Deep Red|STAKS Cards|Brianna Blue
+0x75DF15B2|Brianna Blue - Pink|STAKS Cards|Brianna Blue
+0xADB39921|Brianna Blue - Purple|STAKS Cards|Brianna Blue
+0x4E2CE494|Bruce Goosen - Standard|STAKS Cards|Bruce Goosen
+0x7D4A0AD6|Bryson Powers - Standard|STAKS Cards|Bryson Powers
+0x3871B82A|Capsule - Light Blue|STAKS Cards|Capsule
+0x6114195B|Capsule - Orange|STAKS Cards|Capsule
+0x5294F00F|Capsule - Pink|STAKS Cards|Capsule
+0x00AC5F01|Captain Kreuks - Blue|STAKS Cards|Captain Kreuks
+0x91BD8F82|Captain Kreuks - Maroon|STAKS Cards|Captain Kreuks
+0x4BF746C0|Captain Kreuks - Purple|STAKS Cards|Captain Kreuks
+0x63628E7A|Carl Camp - Standard|STAKS Cards|Carl Camp
+0xB9E6E094|Carl Kasey - Standard|STAKS Cards|Carl Kasey
+0x852EBB34|Carlos Larios - Bronze|STAKS Cards|Carlos Larios
+0x05D3D9B1|Carlos Larios - Gold|STAKS Cards|Carlos Larios
+0x9B4B59B8|Carlos Larios - Silver|STAKS Cards|Carlos Larios
+0x47356C6C|Charlie Spears - Standard|STAKS Cards|Charlie Spears
+0x31148AAA|Chastity - Standard|STAKS Cards|Chastity
+0xE9DB31F9|Cherry O' Glade - Standard|STAKS Cards|Cherry O' Glade
+0x759873B6|Chibuike Bello - Bronze|STAKS Cards|Chibuike Bello
+0xDBF1AF3F|Chibuike Bello - Gold|STAKS Cards|Chibuike Bello
+0x1C1F8026|Chibuike Bello - Silver|STAKS Cards|Chibuike Bello
+0x46186C24|Chico Bonez - Standard|STAKS Cards|Chico Bonez
+0xD91C0B2B|Chip - Standard|STAKS Cards|Chip
+0x65A0FDD0|Chrissie - Deep Red|STAKS Cards|Chrissie
+0x2F5D221E|Chrissie - Pink|STAKS Cards|Chrissie
+0x1BAC2D4E|Chrissie - Purple|STAKS Cards|Chrissie
+0x1CBB2946|Chrissy Deangelo - Standard|STAKS Cards|Chrissy Deangelo
+0x439CB022|Christel - Deep Red|STAKS Cards|Christel
+0x36C0C54D|Christel - Pink|STAKS Cards|Christel
+0x53C6C6C5|Christel - Purple|STAKS Cards|Christel
+0xDAB99F75|Christian Delgado - Standard|STAKS Cards|Christian Delgado
+0x838C8CF1|Christian Freeman - Deep Red|STAKS Cards|Christian Freeman
+0xDD03CD61|Christian Freeman - Navy Blue|STAKS Cards|Christian Freeman
+0x2D0677DF|Christian Freeman - Silver|STAKS Cards|Christian Freeman
+0x7FC1EF21|Christian Yee - Deep Red|STAKS Cards|Christian Yee
+0x5CD15EB3|Christian Yee - Navy Blue|STAKS Cards|Christian Yee
+0x38B78733|Christian Yee - Silver|STAKS Cards|Christian Yee
+0xED7C3D81|Christoph Schulz - Standard|STAKS Cards|Christoph Schulz
+0x69051A99|Clarissa - Bronze|STAKS Cards|Clarissa
+0x8AACE121|Clarissa - Gold|STAKS Cards|Clarissa
+0x93A5DEC7|Clarissa - Silver|STAKS Cards|Clarissa
+0xF4752C8B|Cleo - Standard|STAKS Cards|Cleo
+0x47130B69|Crystal - Standard|STAKS Cards|Crystal
+0xE1750EDA|Crystal - Standard #2|STAKS Cards|Crystal
+0x89A93886|Cyrus - Standard|STAKS Cards|Cyrus
+0xCEB3C854|D'Angelou Miles - Standard|STAKS Cards|D'Angelou Miles
+0x50D26808|Daisy - Standard|STAKS Cards|Daisy
+0x12DF5CC7|Damarion Carter - Purple|STAKS Cards|Damarion Carter
+0xE16A93CB|Damarion Carter - Silver|STAKS Cards|Damarion Carter
+0x1CF5C466|Damarion Carter - Yellow|STAKS Cards|Damarion Carter
+0x19DAC670|Danny McLean - Standard|STAKS Cards|Danny McLean
+0xE4913175|Dartanyon Pearson - Standard|STAKS Cards|Dartanyon Pearson
+0x238528F0|Death of Swallow - Blue|STAKS Cards|Death of Swallow
+0x1188F562|Death of Swallow - Maroon|STAKS Cards|Death of Swallow
+0x9E2266A3|Death of Swallow - Purple|STAKS Cards|Death of Swallow
+0xEEA77696|Delord Nathan Alford - Standard|STAKS Cards|Delord Nathan Alford
+0x6FB57B16|Demario Richardson - Bronze|STAKS Cards|Demario Richardson
+0x8C28C2EC|Demario Richardson - Gold|STAKS Cards|Demario Richardson
+0x65A595C3|Demario Richardson - Silver|STAKS Cards|Demario Richardson
+0x0A5F276F|Diagnosis - Light Blue|STAKS Cards|Diagnosis
+0x43400B21|Diagnosis - Orange|STAKS Cards|Diagnosis
+0xA8373218|Diagnosis - Pink|STAKS Cards|Diagnosis
+0xC6616B4F|Diddler - Blue|STAKS Cards|Diddler
+0xD200A153|Diddler - Maroon|STAKS Cards|Diddler
+0xDC900C97|Diddler - Purple|STAKS Cards|Diddler
+0x407B1422|Diego - Standard|STAKS Cards|Diego
+0x21144E3D|Dimitri Petrov - Standard|STAKS Cards|Dimitri Petrov
+0x5E2BB105|Disastrous Duo - Blue|STAKS Cards|Disastrous Duo
+0x7E461B9E|Disastrous Duo - Maroon|STAKS Cards|Disastrous Duo
+0xE02DF49B|Disastrous Duo - Purple|STAKS Cards|Disastrous Duo
+0xE171F9A2|Dominic Brizzolato - Bronze|STAKS Cards|Dominic Brizzolato
+0xF93E0857|Dominic Brizzolato - Gold|STAKS Cards|Dominic Brizzolato
+0x411ED51E|Dominic Brizzolato - Silver|STAKS Cards|Dominic Brizzolato
+0xEBB7DA48|Dr. Placebo - Light Blue|STAKS Cards|Dr. Placebo
+0xB5896095|Dr. Placebo - Orange|STAKS Cards|Dr. Placebo
+0x82CB8B85|Dr. Placebo - Pink|STAKS Cards|Dr. Placebo
+0x698340D0|Drake - Bronze|STAKS Cards|Drake
+0x2D059FBD|Drake - Gold|STAKS Cards|Drake
+0xB29DF0E0|Drake - Silver|STAKS Cards|Drake
+0xDD7F8869|Dravy Mease - Deep Red|STAKS Cards|Dravy Mease
+0x5631C78E|Dravy Mease - Silver|STAKS Cards|Dravy Mease
+0x555CD5CD|Dravy Mease - Yellow|STAKS Cards|Dravy Mease
+0x4C728DB6|Duke King - Deep Red|STAKS Cards|Duke King
+0x73A1CFC3|Duke King - Navy Blue|STAKS Cards|Duke King
+0xAED8C9F4|Duke King - Silver|STAKS Cards|Duke King
+0x9DCD37F1|Dylan Ezequiel Mack Jr. - Bronze|STAKS Cards|Dylan Ezequiel Mack Jr.
+0xE9CB7BCB|Dylan Ezequiel Mack Jr. - Gold|STAKS Cards|Dylan Ezequiel Mack Jr.
+0x647D4F40|Dylan Ezequiel Mack Jr. - Silver|STAKS Cards|Dylan Ezequiel Mack Jr.
+0xA7CF598A|Elias Delgado - Light Blue|STAKS Cards|Elias Delgado
+0x24882221|Elias Delgado - Pink|STAKS Cards|Elias Delgado
+0x02405BE8|Elias Delgado - Silver|STAKS Cards|Elias Delgado
+0x69C63C9C|Ellie Burke - Dusty Pink|STAKS Cards|Ellie Burke
+0xEFDD24B9|Ellie Burke - Silver|STAKS Cards|Ellie Burke
+0x9F5C4145|Ellie Burke - Teal|STAKS Cards|Ellie Burke
+0xFEDDE7D3|Emma Croydon - Dusty Pink|STAKS Cards|Emma Croydon
+0x88BC8549|Emma Croydon - Gold|STAKS Cards|Emma Croydon
+0xA776CE82|Emma Croydon - Silver|STAKS Cards|Emma Croydon
+0x88A032D0|ExeKKKutioner - Bright Green|STAKS Cards|ExeKKKutioner
+0x3ABFCAF4|ExeKKKutioner - Bright Red|STAKS Cards|ExeKKKutioner
+0x5215A936|ExeKKKutioner - Violet|STAKS Cards|ExeKKKutioner
+0x99165A10|Femi-Nemesis - Bronze|STAKS Cards|Femi-Nemesis
+0xBDF7E361|Femi-Nemesis - Gold|STAKS Cards|Femi-Nemesis
+0x8F9A1DD6|Femi-Nemesis - Silver|STAKS Cards|Femi-Nemesis
+0xB8E2608A|Flamer - Blue|STAKS Cards|Flamer
+0xA1C126C5|Flamer - Red|STAKS Cards|Flamer
+0x30162A3C|Flamer - White|STAKS Cards|Flamer
+0x85C0A816|Flamer & Right Wing - Blue|STAKS Cards|Flamer & Right Wing
+0x0A7A1865|Flamer & Right Wing - Red|STAKS Cards|Flamer & Right Wing
+0xA1726110|Flamer & Right Wing - White|STAKS Cards|Flamer & Right Wing
+0x11AFF1E9|Fornicator - Light Blue|STAKS Cards|Fornicator
+0x8AD04A5E|Fornicator - Orange|STAKS Cards|Fornicator
+0x66F8927C|Fornicator - Pink|STAKS Cards|Fornicator
+0xEE4CE22A|Founding Fathers - Bright Green|STAKS Cards|Founding Fathers
+0xE6433EF3|Founding Fathers - Bright Red|STAKS Cards|Founding Fathers
+0x9738950A|Founding Fathers - Violet|STAKS Cards|Founding Fathers
+0x5B78BEF2|Foxy Ho - Bright Green|STAKS Cards|Foxy Ho
+0x1DD2E31D|Foxy Ho - Bright Red|STAKS Cards|Foxy Ho
+0xB275F440|Foxy Ho - Violet|STAKS Cards|Foxy Ho
+0x2F3822F4|Franklin Turner - Bronze|STAKS Cards|Franklin Turner
+0xF1863692|Franklin Turner - Gold|STAKS Cards|Franklin Turner
+0x2C7DE9A1|Franklin Turner - Silver|STAKS Cards|Franklin Turner
+0x424A74F9|Funny Bones - Light Blue|STAKS Cards|Funny Bones
+0x84243039|Funny Bones - Orange|STAKS Cards|Funny Bones
+0xE1F42C14|Funny Bones - Pink|STAKS Cards|Funny Bones
+0x99273A0A|Garth Buxton - Standard|STAKS Cards|Garth Buxton
+0xE8617E0B|General Surgeon - Light Blue|STAKS Cards|General Surgeon
+0x5BA22FAD|General Surgeon - Orange|STAKS Cards|General Surgeon
+0xDC2DCD96|General Surgeon - Pink|STAKS Cards|General Surgeon
+0x5B536BD7|Georgia - Deep Red|STAKS Cards|Georgia
+0xC2986D32|Georgia - Pink|STAKS Cards|Georgia
+0x95743CC6|Georgia - Purple|STAKS Cards|Georgia
+0x5D223021|Georgie Macklerath - Bronze|STAKS Cards|Georgie Macklerath
+0x31F55326|Georgie Macklerath - Gold|STAKS Cards|Georgie Macklerath
+0x7994DF56|Georgie Macklerath - Silver|STAKS Cards|Georgie Macklerath
+0x5E91EAF4|Gerry Northgate - Standard|STAKS Cards|Gerry Northgate
+0x155F20A7|Gouwan Marcus - Standard|STAKS Cards|Gouwan Marcus
+0x2F50CF90|Granian Beach - Standard|STAKS Cards|Granian Beach
+0x097646B9|Great Uncle Sam - Blue|STAKS Cards|Great Uncle Sam
+0xCE9F9858|Great Uncle Sam - Red|STAKS Cards|Great Uncle Sam
+0x4A16045D|Great Uncle Sam - White|STAKS Cards|Great Uncle Sam
+0x6F5E60A2|Great Uncle Sam & President Blunt - Blue|STAKS Cards|Great Uncle Sam & President Blunt
+0x4F270065|Great Uncle Sam & President Blunt - Red|STAKS Cards|Great Uncle Sam & President Blunt
+0xCB0631AA|Great Uncle Sam & President Blunt - White|STAKS Cards|Great Uncle Sam & President Blunt
+0x887FFEF8|Harley - Standard|STAKS Cards|Harley
+0x99F9EAF6|Harold Toye - Light Blue|STAKS Cards|Harold Toye
+0x3A6D15C5|Harold Toye - Pink|STAKS Cards|Harold Toye
+0x6A7F9160|Harold Toye - Silver|STAKS Cards|Harold Toye
+0xC7FF1F09|Ian Harris - Dusty Pink|STAKS Cards|Ian Harris
+0x3724B23D|Ian Harris - Gold|STAKS Cards|Ian Harris
+0xA69F3D6F|Ian Harris - Silver|STAKS Cards|Ian Harris
+0x7E40EDF3|Ichiro Yamada - Bronze|STAKS Cards|Ichiro Yamada
+0x441BB4DC|Ichiro Yamada - Gold|STAKS Cards|Ichiro Yamada
+0xAAEFF334|Ichiro Yamada - Silver|STAKS Cards|Ichiro Yamada
+0x1D5221B4|iFred - Blue|STAKS Cards|iFred
+0xAF84929F|iFred - Maroon|STAKS Cards|iFred
+0xB239231E|iFred - Purple|STAKS Cards|iFred
+0x3F905BBF|Illuminaughty - Blue|STAKS Cards|Illuminaughty
+0x1C0DBA86|Illuminaughty - Maroon|STAKS Cards|Illuminaughty
+0x2EF563BC|Illuminaughty - Purple|STAKS Cards|Illuminaughty
+0xB262B93D|Immigrantasma - Blue|STAKS Cards|Immigrantasma
+0x89EAC83E|Immigrantasma - Red|STAKS Cards|Immigrantasma
+0x7945BDCD|Immigrantasma - White|STAKS Cards|Immigrantasma
+0xCCD34222|J.D. Wild - Standard|STAKS Cards|J.D. Wild
+0xA231350D|Jackson Belton - Standard|STAKS Cards|Jackson Belton
+0x4FD9F1AD|Jacob Schneeman - Standard|STAKS Cards|Jacob Schneeman
+0x8670C4D1|Jada Watts - Bronze|STAKS Cards|Jada Watts
+0x187EAED1|Jada Watts - Gold|STAKS Cards|Jada Watts
+0xACDCF8C9|Jada Watts - Silver|STAKS Cards|Jada Watts
+0x5E649FC3|Jakob Markic - Purple|STAKS Cards|Jakob Markic
+0x991266E0|Jakob Markic - Silver|STAKS Cards|Jakob Markic
+0x68E1D5F4|Jakob Markic - Yellow|STAKS Cards|Jakob Markic
+0x931E9E99|James Bowery - Deep Red|STAKS Cards|James Bowery
+0xCAAE35BF|James Bowery - Navy Blue|STAKS Cards|James Bowery
+0x2EAC085E|James Bowery - Silver|STAKS Cards|James Bowery
+0x0E0AFDBC|Jason - Standard|STAKS Cards|Jason
+0x57774AFE|Jemila - Deep Red|STAKS Cards|Jemila
+0x1F35CF76|Jemila - Pink|STAKS Cards|Jemila
+0x09F68107|Jemila - Purple|STAKS Cards|Jemila
+0xF4E701E5|Jesenia - Bronze|STAKS Cards|Jesenia
+0x004F662A|Jesenia - Gold|STAKS Cards|Jesenia
+0xE8CF3A5E|Jesenia - Silver|STAKS Cards|Jesenia
+0xA2CDABC8|Jesus De Fuente - Standard|STAKS Cards|Jesus De Fuente
+0xC9B0133C|John Morgan - Dusty Pink|STAKS Cards|John Morgan
+0xF8F56E89|John Morgan - Green|STAKS Cards|John Morgan
+0xDC5EA7A6|John Morgan - Silver|STAKS Cards|John Morgan
+0x4C0C97F9|Jonah Clemmons - Deep Red|STAKS Cards|Jonah Clemmons
+0x63D7107B|Jonah Clemmons - Navy Blue|STAKS Cards|Jonah Clemmons
+0x0DFC8AB0|Jonah Clemmons - Silver|STAKS Cards|Jonah Clemmons
+0x83B6AC32|Juan Carlos Garcia - Standard|STAKS Cards|Juan Carlos Garcia
+0x46B3CC44|Judas Sterling - Standard|STAKS Cards|Judas Sterling
+0x86FCCDFA|Jude Flores - Standard|STAKS Cards|Jude Flores
+0xC59EBB1C|Julia - Bronze|STAKS Cards|Julia
+0x6C532ED8|Julia - Gold|STAKS Cards|Julia
+0xA35D2D24|Julia - Silver|STAKS Cards|Julia
+0xF6C9F4CB|Julian Cruz - Bronze|STAKS Cards|Julian Cruz
+0x1F3379B9|Julian Cruz - Gold|STAKS Cards|Julian Cruz
+0xD7DE76B4|Julian Cruz - Silver|STAKS Cards|Julian Cruz
+0x12790968|Julian Hall - Standard|STAKS Cards|Julian Hall
+0x9E01D11F|Kadisha - Deep Red|STAKS Cards|Kadisha
+0x66C1F9E5|Kadisha - Pink|STAKS Cards|Kadisha
+0xA2C29BEA|Kadisha - Purple|STAKS Cards|Kadisha
+0xE4CB0A63|Kalisha - Bronze|STAKS Cards|Kalisha
+0x3F3EE6FC|Kalisha - Gold|STAKS Cards|Kalisha
+0xCEFE5C73|Kalisha - Silver|STAKS Cards|Kalisha
+0x61D13E6D|Kalvyn - Standard|STAKS Cards|Kalvyn
+0x0BB1A300|Kandi - Standard|STAKS Cards|Kandi
+0xB233299C|Katie K - Standard|STAKS Cards|Katie K
+0x0B3AC213|Kelly - Deep Red|STAKS Cards|Kelly
+0xE23602D6|Kelly - Pink|STAKS Cards|Kelly
+0xA42A186C|Kelly - Purple|STAKS Cards|Kelly
+0x6E4CA689|KKKlash - Bright Green|STAKS Cards|KKKlash
+0x67CAEBD9|KKKlash - Bright Red|STAKS Cards|KKKlash
+0xB828B593|KKKlash - Violet|STAKS Cards|KKKlash
+0x7818D5A1|Kyle Lewicki - Orange|STAKS Cards|Kyle Lewicki
+0xBB4F7867|Kyle Lewicki - Silver|STAKS Cards|Kyle Lewicki
+0xAE1B4DDC|Kyle Lewicki - Teal|STAKS Cards|Kyle Lewicki
+0x0E13CD46|L.Heavy - Standard|STAKS Cards|L.Heavy
+0xBD7CD441|Laki Maivia - Bronze|STAKS Cards|Laki Maivia
+0x48FD6808|Laki Maivia - Gold|STAKS Cards|Laki Maivia
+0xD682E892|Laki Maivia - Silver|STAKS Cards|Laki Maivia
+0x061FAC9B|Lalo Velasco - Bronze|STAKS Cards|Lalo Velasco
+0xE608FF92|Lalo Velasco - Gold|STAKS Cards|Lalo Velasco
+0x025ED890|Lalo Velasco - Silver|STAKS Cards|Lalo Velasco
+0xE429C235|Lamont Berry - Standard|STAKS Cards|Lamont Berry
+0xCADF0A03|Lance - Standard|STAKS Cards|Lance
+0x54ECBC08|Lavinia - Deep Red|STAKS Cards|Lavinia
+0xABA0D2BC|Lavinia - Pink|STAKS Cards|Lavinia
+0x6E934365|Lavinia - Purple|STAKS Cards|Lavinia
+0xE7257DA8|Lenora - Deep Red|STAKS Cards|Lenora
+0xC4B31622|Lenora - Pink|STAKS Cards|Lenora
+0xCE57660E|Lenora - Purple|STAKS Cards|Lenora
+0xDE306013|Leon Correo - Dusty Pink|STAKS Cards|Leon Correo
+0xD6637F49|Leon Correo - Gold|STAKS Cards|Leon Correo
+0xBF69AAED|Leon Correo - Silver|STAKS Cards|Leon Correo
+0x149F5044|Leroy Rook - Bronze|STAKS Cards|Leroy Rook
+0xF77FB98D|Leroy Rook - Gold|STAKS Cards|Leroy Rook
+0x6EAB07B0|Leroy Rook - Silver|STAKS Cards|Leroy Rook
+0x675D1D14|Lev Volkov - Bronze|STAKS Cards|Lev Volkov
+0xF5C991F8|Lev Volkov - Gold|STAKS Cards|Lev Volkov
+0x2E558E5A|Lev Volkov - Silver|STAKS Cards|Lev Volkov
+0x582AE0B2|Lexi Campbell - Bronze|STAKS Cards|Lexi Campbell
+0x247EF803|Lexi Campbell - Gold|STAKS Cards|Lexi Campbell
+0x2B56264F|Lexi Campbell - Silver|STAKS Cards|Lexi Campbell
+0xD0A1D183|Lionel Taber - Standard|STAKS Cards|Lionel Taber
+0xA5E14F54|Lloyd Robinson - Standard|STAKS Cards|Lloyd Robinson
+0xFF1B0088|Louise - Bronze|STAKS Cards|Louise
+0x97ED64CF|Louise - Gold|STAKS Cards|Louise
+0xE599B358|Louise - Silver|STAKS Cards|Louise
+0x5EF96B24|Lucky - Standard|STAKS Cards|Lucky
+0xC49F48CC|Luke X - Standard|STAKS Cards|Luke X
+0x9AEEF9FB|Lupin Juarez - Standard|STAKS Cards|Lupin Juarez
+0x370E28E6|Maleek River - Gold|STAKS Cards|Maleek River
+0x71D8461D|Maleek Rivers - Bronze|STAKS Cards|Maleek Rivers
+0x6922A899|Maleek Rivers - Silver|STAKS Cards|Maleek Rivers
+0xC5E68CAF|Malena - Deep Red|STAKS Cards|Malena
+0x743FD232|Malena - Pink|STAKS Cards|Malena
+0xF2991444|Malena - Purple|STAKS Cards|Malena
+0x51DFCBA4|Manniken Stills - Standard|STAKS Cards|Manniken Stills
+0x7DA1611B|Mario - Standard|STAKS Cards|Mario
+0x8B3F214D|Mario Rugama - Deep Red|STAKS Cards|Mario Rugama
+0x2BD3BE62|Mario Rugama - Navy Blue|STAKS Cards|Mario Rugama
+0x5FDF0660|Mario Rugama - Silver|STAKS Cards|Mario Rugama
+0x58818A33|Marquise Bernard - Standard|STAKS Cards|Marquise Bernard
+0x03E0F65E|Mateo Caballero - Bronze|STAKS Cards|Mateo Caballero
+0x0D580C72|Mateo Caballero - Gold|STAKS Cards|Mateo Caballero
+0xCFDDD462|Mateo Caballero - Silver|STAKS Cards|Mateo Caballero
+0x87FD434F|Maximus Goldbart - Deep Red|STAKS Cards|Maximus Goldbart
+0xDA23B97A|Maximus Goldbart - Silver|STAKS Cards|Maximus Goldbart
+0x010FB75B|Maximus Goldbart - Yellow|STAKS Cards|Maximus Goldbart
+0x49742273|Mayor Tom - Bright Green|STAKS Cards|Mayor Tom
+0xDFD43BC7|Mayor Tom - Bright Red|STAKS Cards|Mayor Tom
+0xC5B1C8D7|Mayor Tom - Violet|STAKS Cards|Mayor Tom
+0x3D6B815E|Meghan - Bronze|STAKS Cards|Meghan
+0xABB12925|Meghan - Gold|STAKS Cards|Meghan
+0x4702FB2E|Meghan - Silver|STAKS Cards|Meghan
+0x2315BE52|Miguel Ayala - Standard|STAKS Cards|Miguel Ayala
+0x2129973A|MonaLi$a - Bronze|STAKS Cards|MonaLi$a
+0x91CC9C06|MonaLi$a - Gold|STAKS Cards|MonaLi$a
+0x4089BABB|MonaLi$a - Silver|STAKS Cards|MonaLi$a
+0x3285F11F|MR.I - Light Blue|STAKS Cards|MR.I
+0xB9D063E0|MR.I - Orange|STAKS Cards|MR.I
+0xD4162E48|MR.I - Pink|STAKS Cards|MR.I
+0x5F1CB75A|Nevaeh - Standard|STAKS Cards|Nevaeh
+0x4D65D19B|Nicky McVee - Bronze|STAKS Cards|Nicky McVee
+0xE0E929CF|Nicky McVee - Gold|STAKS Cards|Nicky McVee
+0x62CB5E4A|Nicky McVee - Silver|STAKS Cards|Nicky McVee
+0xBFE4BC01|Nicole - Standard|STAKS Cards|Nicole
+0x584B55A6|Nikkander Orlov - Purple|STAKS Cards|Nikkander Orlov
+0xBAF3CBA4|Nikkander Orlov - Silver|STAKS Cards|Nikkander Orlov
+0x0D88F318|Nikkander Orlov - Yellow|STAKS Cards|Nikkander Orlov
+0xFB9AD7FD|Noah Marcus - Bronze|STAKS Cards|Noah Marcus
+0xF3979BFC|Noah Marcus - Gold|STAKS Cards|Noah Marcus
+0xC1892BD4|Noah Marcus - Silver|STAKS Cards|Noah Marcus
+0xD44DDA31|Officer Pig - Bright Green|STAKS Cards|Officer Pig
+0xB9FCF0E6|Officer Pig - Bright Red|STAKS Cards|Officer Pig
+0x4E688348|Officer Pig - Violet|STAKS Cards|Officer Pig
+0xCCAC60B4|Oluwa Mohammed - Standard|STAKS Cards|Oluwa Mohammed
+0xE9409A85|Oskar Wolff - Dusty Pink|STAKS Cards|Oskar Wolff
+0x6B51E43E|Oskar Wolff - Silver|STAKS Cards|Oskar Wolff
+0x954E7F7A|Oskar Wolff - Teal|STAKS Cards|Oskar Wolff
+0x67B0D772|Otis Adams - Orange|STAKS Cards|Otis Adams
+0x52203263|Otis Adams - Silver|STAKS Cards|Otis Adams
+0xA5789394|Otis Adams - Teal|STAKS Cards|Otis Adams
+0x1E0BB066|Perla - Standard|STAKS Cards|Perla
+0x7D979B09|President Blunt - Blue|STAKS Cards|President Blunt
+0xA8B0F874|President Blunt - Red|STAKS Cards|President Blunt
+0x8129963C|President Blunt - White|STAKS Cards|President Blunt
+0xF9AF6CB0|President Quinn - Blue|STAKS Cards|President Quinn
+0xFDB60EF0|President Quinn - Red|STAKS Cards|President Quinn
+0x8E20947F|President Quinn - White|STAKS Cards|President Quinn
+0x3A249E68|Pricilla Pace - Bronze|STAKS Cards|Pricilla Pace
+0x181E0D88|Pricilla Pace - Gold|STAKS Cards|Pricilla Pace
+0x773DF4D1|Pricilla Pace - Silver|STAKS Cards|Pricilla Pace
+0xC4F5A57B|Quinton Allen - Bronze|STAKS Cards|Quinton Allen
+0x70587277|Quinton Allen - Gold|STAKS Cards|Quinton Allen
+0x0C673DB7|Quinton Allen - Silver|STAKS Cards|Quinton Allen
+0x45C22C5F|Randolph Topolski - Bronze|STAKS Cards|Randolph Topolski
+0xFF4754A5|Randolph Topolski - Gold|STAKS Cards|Randolph Topolski
+0x4D6E3AA6|Randolph Topolski - Silver|STAKS Cards|Randolph Topolski
+0xC6643117|Ratface - Blue|STAKS Cards|Ratface
+0xE5D65D0F|Ratface - Bronze|STAKS Cards|Ratface
+0x6060D25B|Ratface - Gold|STAKS Cards|Ratface
+0x537C3602|Ratface - Maroon|STAKS Cards|Ratface
+0x8E8B1D58|Ratface - Purple|STAKS Cards|Ratface
+0x0B092B1F|Ratface - Silver|STAKS Cards|Ratface
+0xC4D94EC3|Reggie Pierce - Standard|STAKS Cards|Reggie Pierce
+0x3E31C434|Remy Herbert - Bright Orange|STAKS Cards|Remy Herbert
+0x9975B46E|Remy Herbert - Navy Blue|STAKS Cards|Remy Herbert
+0x0903D073|Remy Herbert - Silver|STAKS Cards|Remy Herbert
+0x71832F73|Renata Vasquez - Dusty Pink|STAKS Cards|Renata Vasquez
+0xB2247035|Renata Vasquez - Silver|STAKS Cards|Renata Vasquez
+0x122217E0|Renata Vasquez - Teal|STAKS Cards|Renata Vasquez
+0x2B0478B0|Ricardo Zamudio - Standard|STAKS Cards|Ricardo Zamudio
+0x750E3A70|Ride or Die - Bright Green|STAKS Cards|Ride or Die
+0xF65DBD1C|Ride or Die - Bright Red|STAKS Cards|Ride or Die
+0x4E8F59CC|Ride or Die - Violet|STAKS Cards|Ride or Die
+0x2F319DC8|Rider Butler - Bronze|STAKS Cards|Rider Butler
+0xD0866A27|Rider Butler - Gold|STAKS Cards|Rider Butler
+0x2C8E62A1|Rider Butler - Silver|STAKS Cards|Rider Butler
+0xE24CAA3B|Right Wing - Blue|STAKS Cards|Right Wing
+0xE98E7441|Right Wing - Bronze|STAKS Cards|Right Wing
+0x38777C4E|Right Wing - Gold|STAKS Cards|Right Wing
+0x34AB35E4|Right Wing - Red|STAKS Cards|Right Wing
+0xB6E2A9A7|Right Wing - Silver|STAKS Cards|Right Wing
+0xC09F63A6|Right Wing - White|STAKS Cards|Right Wing
+0x8EE535C9|Right Wing vs Left Wing - Blue|STAKS Cards|Right Wing vs Left Wing
+0x4A9A3058|Right Wing vs Left Wing - Red|STAKS Cards|Right Wing vs Left Wing
+0xE5F55BAB|Right Wing vs Left Wing - White|STAKS Cards|Right Wing vs Left Wing
+0x9680E62C|Right Wing's Truck - Blue|STAKS Cards|Right Wing's Truck
+0x61B0E851|Right Wing's Truck - Red|STAKS Cards|Right Wing's Truck
+0x902A86A0|Right Wing's Truck - White|STAKS Cards|Right Wing's Truck
+0x83EF8755|Rion Yapa - Bright Orange|STAKS Cards|Rion Yapa
+0x3EEE66D2|Rion Yapa - Navy Blue|STAKS Cards|Rion Yapa
+0x48B77985|Rion Yapa - Silver|STAKS Cards|Rion Yapa
+0x04730232|Robbie Stine - Bronze|STAKS Cards|Robbie Stine
+0x283423CB|Robbie Stine - Gold|STAKS Cards|Robbie Stine
+0xC100A92C|Robbie Stine - Silver|STAKS Cards|Robbie Stine
+0x92B95C68|Sammy Woodsworth - Standard|STAKS Cards|Sammy Woodsworth
+0xEB7BC886|Samuel Buono - Deep Red|STAKS Cards|Samuel Buono
+0x93D74D62|Samuel Buono - Navy Blue|STAKS Cards|Samuel Buono
+0xCA0AB1D0|Samuel Buono - Silver|STAKS Cards|Samuel Buono
+0x5967ECC3|Santiago Lopez - Standard|STAKS Cards|Santiago Lopez
+0x4B19D735|Sapphire - Bronze|STAKS Cards|Sapphire
+0xD346EB10|Sapphire - Gold|STAKS Cards|Sapphire
+0xB4F81009|Sapphire - Silver|STAKS Cards|Sapphire
+0x2A243A3A|Seo-Jun Kim - Standard|STAKS Cards|Seo-Jun Kim
+0xC9F76DE5|Serena - Bronze|STAKS Cards|Serena
+0xBBE76628|Serena - Gold|STAKS Cards|Serena
+0xF8FA6AB5|Serena - Silver|STAKS Cards|Serena
+0x249C15DB|Shovel - Standard|STAKS Cards|Shovel
+0x0DE6A29A|Si-Woo Choo - Standard|STAKS Cards|Si-Woo Choo
+0x577D19CF|Side Effect - Light Blue|STAKS Cards|Side Effect
+0x0183CAF3|Side Effect - Orange|STAKS Cards|Side Effect
+0x2A31FB5B|Side Effect - Pink|STAKS Cards|Side Effect
+0xE40CC153|Silver Age Betrayal - Blue|STAKS Cards|Silver Age Betrayal
+0x8A96CD39|Silver Age Betrayal - Maroon|STAKS Cards|Silver Age Betrayal
+0x7002A2B0|Silver Age Betrayal - Purple|STAKS Cards|Silver Age Betrayal
+0x5E111556|Sione Apa - Deep Red|STAKS Cards|Sione Apa
+0xD4447384|Sione Apa - Silver|STAKS Cards|Sione Apa
+0x4DCDC1FF|Sione Apa - Yellow|STAKS Cards|Sione Apa
+0x759B992E|Skyla - Standard|STAKS Cards|Skyla
+0x73FD70A4|Snowbunny - Bright Green|STAKS Cards|Snowbunny
+0x35F51F6B|Snowbunny - Bright Red|STAKS Cards|Snowbunny
+0x8A958E94|Snowbunny - Violet|STAKS Cards|Snowbunny
+0xACA237ED|Steven Kendricks - Standard|STAKS Cards|Steven Kendricks
+0xCE7AA2D1|Sue Prettyman - Standard|STAKS Cards|Sue Prettyman
+0x6F4582EE|Swallow - Blue|STAKS Cards|Swallow
+0x3942BADA|Swallow - Maroon|STAKS Cards|Swallow
+0x9EBE8542|Swallow - Purple|STAKS Cards|Swallow
+0x34933F66|Taylor Blanc - Standard|STAKS Cards|Taylor Blanc
+0xD2BDB53B|Tayson Briggs - Standard|STAKS Cards|Tayson Briggs
+0x808E9D20|Terrance Ericks - Bronze|STAKS Cards|Terrance Ericks
+0x89637F50|Terrance Ericks - Gold|STAKS Cards|Terrance Ericks
+0x437A3781|Terrance Ericks - Silver|STAKS Cards|Terrance Ericks
+0x4A34C251|Terrence Jackson - Deep Red|STAKS Cards|Terrence Jackson
+0xE39DDD8B|Terrence Jackson - Navy Blue|STAKS Cards|Terrence Jackson
+0xD6D65E91|Terrence Jackson - Silver|STAKS Cards|Terrence Jackson
+0xCFD49D2A|The Educated Woman - Blue|STAKS Cards|The Educated Woman
+0x6D8A2B11|The Educated Woman - Red|STAKS Cards|The Educated Woman
+0x4F9D7C7A|The Educated Woman - White|STAKS Cards|The Educated Woman
+0x9BB01DFA|The O.G. - Bright Green|STAKS Cards|The O.G.
+0x80117BB9|The O.G. - Bright Red|STAKS Cards|The O.G.
+0xDBBC02CA|The O.G. - Violet|STAKS Cards|The O.G.
+0xDC4F3EF7|The Ratster - Blue|STAKS Cards|The Ratster
+0x8BBC3D32|The Ratster - Maroon|STAKS Cards|The Ratster
+0x5D9CB39A|The Ratster - Purple|STAKS Cards|The Ratster
+0x56239D87|Thelma - Standard|STAKS Cards|Thelma
+0x1639E31A|They - Blue|STAKS Cards|They
+0xE94D3E71|They - Red|STAKS Cards|They
+0xB3EFC003|They - White|STAKS Cards|They
+0x30EB9E71|Thien Trinh - Bronze|STAKS Cards|Thien Trinh
+0x89599BE2|Thien Trinh - Gold|STAKS Cards|Thien Trinh
+0x3E52546C|Thien Trinh - Silver|STAKS Cards|Thien Trinh
+0x5E1B9C6E|Thunder Lee - Standard|STAKS Cards|Thunder Lee
+0x098AF602|Todd - Blue|STAKS Cards|Todd
+0x7AB1667C|Todd - Maroon|STAKS Cards|Todd
+0xEC017107|Todd - Purple|STAKS Cards|Todd
+0xB1546AE4|Tracy - Standard|STAKS Cards|Tracy
+0x3DC133A9|Tusi Taufua - Dusty Pink|STAKS Cards|Tusi Taufua
+0xF81CBCBC|Tusi Taufua - Green|STAKS Cards|Tusi Taufua
+0x2ED124E7|Tusi Taufua - Silver|STAKS Cards|Tusi Taufua
+0xC1DB695D|Tyson Brooks - Standard|STAKS Cards|Tyson Brooks
+0x0CBF5643|Ulysses Whitlock - Bronze|STAKS Cards|Ulysses Whitlock
+0x7628B200|Ulysses Whitlock - Gold|STAKS Cards|Ulysses Whitlock
+0x7975FC3D|Ulysses Whitlock - Silver|STAKS Cards|Ulysses Whitlock
+0xF33D98B8|Vaccerine - Light Blue|STAKS Cards|Vaccerine
+0x108C0AF3|Vaccerine - Orange|STAKS Cards|Vaccerine
+0x6F8C53E3|Vaccerine - Pink|STAKS Cards|Vaccerine
+0x011BCD1E|Vanessa - Bronze|STAKS Cards|Vanessa
+0xCC1C0C00|Vanessa - Gold|STAKS Cards|Vanessa
+0x8B84904F|Vanessa - Silver|STAKS Cards|Vanessa
+0xA8C93E54|Vicki - Standard|STAKS Cards|Vicki
+0x88099F20|Victor Maravilla - Standard|STAKS Cards|Victor Maravilla
+0xEA3C7CE9|Wenyen Deng - Standard|STAKS Cards|Wenyen Deng
+0xBC20B377|White Devil - Bright Green|STAKS Cards|White Devil
+0xCACD5250|White Devil - Bright Red|STAKS Cards|White Devil
+0x36EA95DC|White Devil - Violet|STAKS Cards|White Devil
+0x6FEB23B3|Whitewash - Bright Green|STAKS Cards|Whitewash
+0xE6E47F4A|Whitewash - Bright Red|STAKS Cards|Whitewash
+0xDC1CF2F5|Whitewash - Violet|STAKS Cards|Whitewash
+0x8F37D463|Wokester - Blue|STAKS Cards|Wokester
+0x0EB577A1|Wokester - Maroon|STAKS Cards|Wokester
+0xFEF89DDA|Wokester - Purple|STAKS Cards|Wokester
+0x95ACE1AA|Xavier Gomez - Standard|STAKS Cards|Xavier Gomez
+0x03AA1C8B|Zander Paton - Standard|STAKS Cards|Zander Paton
+0x265C5333|Zaria “RI RI” Luckett - Bronze|STAKS Cards|Zaria “RI RI” Luckett
+0xC5677F21|Zaria “RI RI” Luckett - Gold|STAKS Cards|Zaria “RI RI” Luckett
+0xA5F95E1F|Zaria “RI RI” Luckett - Silver|STAKS Cards|Zaria “RI RI” Luckett
+
+# Treasures & Relics
+0xDA6C12D7|Ancient Bracelet|Treasures & Relics|
+0x53348466|Ancient Ceremonial Mask|Treasures & Relics|
+0xE546288B|Ancient Ingot|Treasures & Relics|
+0x0B3A759B|Ancient Snuff Box|Treasures & Relics|
+0x1AC57209|Antique Candlestick|Treasures & Relics|
+0xA2E48245|Astrolabe|Treasures & Relics|
+0xA57B2A1E|Avian Plate|Treasures & Relics|
+0xEAD810EE|Battered Doubloon|Treasures & Relics|
+0x48287E02|Brass Spyglass|Treasures & Relics|
+0x18299E05|Captains Whistle|Treasures & Relics|
+0x28568D2B|Ceramic Pirate|Treasures & Relics|
+0xFF7BBB76|Ceremonial Bowl|Treasures & Relics|
+0xFC805827|Ceremonial Knife|Treasures & Relics|
+0x37EA4EFA|Ceremonial Plate|Treasures & Relics|
+0x19011128|Ceremonial Spoon|Treasures & Relics|
+0xF19F1FBD|Dividing Compass|Treasures & Relics|
+0xFFEEED94|Dragon Pipe|Treasures & Relics|
+0xC20B6692|Gold Doubloon|Treasures & Relics|
+0xFCEACA6E|Gold Doubloon #2|Treasures & Relics|
+0x9C8C62B3|Gold Doubloons|Treasures & Relics|
+0x2E0BBA15|Golden Chalice|Treasures & Relics|
+0x616F20DB|Golden Fish|Treasures & Relics|
+0x09D9F1B2|Golden Glove|Treasures & Relics|
+0xB34045A8|Golden Llama|Treasures & Relics|
+0xEEBCBCA0|Golden Pendant|Treasures & Relics|
+0xC21EE365|Golden Statuette|Treasures & Relics|
+0x7DA0A3DF|Iron Meteorite|Treasures & Relics|
+0xEDA94909|Ivory Saint|Treasures & Relics|
+0x442944D0|Ivory Sundial|Treasures & Relics|
+0xFCA95751|Jade-Eye Cup|Treasures & Relics|
+0x45A7EA75|Jade-Lobe Tankard|Treasures & Relics|
+0x1F3E1C7A|Lover's Grail|Treasures & Relics|
+0xC200A887|Lunar Meteorite|Treasures & Relics|
+0x8D711E9E|Martian Meteorite|Treasures & Relics|
+0x11FC3A9D|Meteorite|Treasures & Relics|
+0x328E0CEA|Meteorite #2|Treasures & Relics|
+0x37F297A7|Meteorite #3|Treasures & Relics|
+0x3999F575|Meteorite #4|Treasures & Relics|
+0x45E33394|Meteorite #5|Treasures & Relics|
+0x737FF884|Meteorite #6|Treasures & Relics|
+0x8CCF7914|Meteorite #7|Treasures & Relics|
+0xACEBF38C|Meteorite #8|Treasures & Relics|
+0xB7E806A8|Meteorite #9|Treasures & Relics|
+0xEF0585CE|Meteorite #10|Treasures & Relics|
+0x36F6DB9F|Naval Hourglass|Treasures & Relics|
+0x51F0E05F|Ornate Pocket Watch|Treasures & Relics|
+0xB39FC53F|Pewter Gauntlet|Treasures & Relics|
+0x0D03D686|Pirate's Buckle|Treasures & Relics|
+0x364D2918|Purple Gemstone|Treasures & Relics|
+0x104BDBD5|Rusty Doubloon|Treasures & Relics|
+0xDFEB1EFD|Sacred Necklace|Treasures & Relics|
+0x22A3B2F9|Santa Sierra Bell|Treasures & Relics|
+0x32F543E8|Serpentine Statue|Treasures & Relics|
+0x1C9DF479|Shiny Doubloon|Treasures & Relics|
+0x4B390423|Silver Hip Flask|Treasures & Relics|
+0x48EFCD1C|Stained Doubloon|Treasures & Relics|
+0x35F3A724|Worn Doubloon|Treasures & Relics|
+
+# Magazines & Comics
+0xF3CD501D|11:59 - Issue 137|Magazines & Comics|
+0x21A159BD|Body Copy - Issue 79|Magazines & Comics|
+0xC61F48CB|Dr Placebo (Issue 1)|Magazines & Comics|
+0xB47DD6D2|DriveShaft - Issue 193|Magazines & Comics|
+0x0E4A22CD|Endowed - Issue 27|Magazines & Comics|
+0xA63DA5F9|Foiled - Issue 329|Magazines & Comics|
+0x4C7FE17C|High Rollerz - Issue 37|Magazines & Comics|
+0x7D70AE29|Manly Gaze - Issue 36|Magazines & Comics|
+0xFBD6EFC8|Off The Hook - Issue 54|Magazines & Comics|
+0xDF5E8555|Pêche - Issue 69|Magazines & Comics|
+0xC13689A4|Ratface (Issue 1)|Magazines & Comics|
+0xE1163526|Special Friends Force (Issue 1)|Magazines & Comics|
+0x07A10EED|The Johnsons (Issue 1)|Magazines & Comics|
+0x344E2600|Trigger Happy - Issue 99|Magazines & Comics|
+0xBDBE8182|¡BOMBAZO! - Issue 2342|Magazines & Comics|
+
+# Books & Movies
+0xEAEC5130|10 Steps to Wine Wisdom|Books & Movies|
+0xADAE640A|Children of Wizard Wang|Books & Movies|
+0xF0E6ECBE|Dicked Down in Deep Space: An Alien Love Saga|Books & Movies|
+0x44A8B066|Exotic Car Clipboard|Books & Movies|
+0x533CD1DC|Exotic Car Clipboard #2|Books & Movies|
+0xC29D0991|Frontier Adventure Golf|Books & Movies|
+0x8B6CC709|Gellhorn International Raceway|Books & Movies|
+0xFB198127|Help Me Help You Help Me: The Pyramid of Success|Books & Movies|
+0x1F58499C|Law & Litigation In Leonida|Books & Movies|
+0x5C80BF4B|Lethal By Design|Books & Movies|
+0x313AED61|Lights, Camera, Affirmative Action|Books & Movies|
+0xD4A62854|Old Dossier|Books & Movies|
+0xFC26258E|Old Dossier #2|Books & Movies|
+0xC3AA3E23|Old Logbook|Books & Movies|
+0x39A9FE47|Passion B.C.|Books & Movies|
+0x4DFA3464|Photos|Books & Movies|
+0x0D6325BA|Remote Strike: A Modern Military Memoir|Books & Movies|
+0x6275720B|Street Trash 3: DeZombifier|Books & Movies|
+0x51AAD076|Tenebrae Lux|Books & Movies|
+0x6FEB0CFA|Time Jackers: Rewind|Books & Movies|
+0x335FDD2B|Watch Guard Logbook|Books & Movies|
+0x900E3256|Watch Guard Logbook #2|Books & Movies|
+0xAE625B4B|Watch Guard Logbook #3|Books & Movies|
+
+# Notes, Photos & Letters
+0x7C2728F1|Abandoned Research Outpost Clipboard|Notes, Photos & Letters|
+0x664BD2E1|Ashes Of Glory|Notes, Photos & Letters|
+0x27859BB9|Badlands Revenge|Notes, Photos & Letters|
+0xC42D5DA7|Black Eagle Clipboard|Notes, Photos & Letters|
+0x33D398AF|Bottled Note|Notes, Photos & Letters|
+0x51C0BD1A|Bottled Note #2|Notes, Photos & Letters|
+0x65B2166B|Bottled Note #3|Notes, Photos & Letters|
+0x6DCFB5CA|Bottled Note #4|Notes, Photos & Letters|
+0x9537A293|Bottled Note #5|Notes, Photos & Letters|
+0xA615FA32|Bottled Note #6|Notes, Photos & Letters|
+0x76449CB9|Cellerica Recruitment|Notes, Photos & Letters|
+0x765372F0|Cowboy's Prayer|Notes, Photos & Letters|
+0x03B56F92|Dancer's Notepad|Notes, Photos & Letters|
+0x239D3495|Donatello's WIFA Award|Notes, Photos & Letters|
+0x0E057681|Donnie's Flight Schedule|Notes, Photos & Letters|
+0xF729D944|Drawing by Tomás|Notes, Photos & Letters|
+0x653B53A4|Electric Fang Flash Book|Notes, Photos & Letters|
+0xF7AEDFA5|Final Chapter Meth Facility|Notes, Photos & Letters|
+0x2F333856|Fishing Hotspots|Notes, Photos & Letters|
+0x863CF844|Frame|Notes, Photos & Letters|
+0xF0FACA1D|Framed Pet Photograph|Notes, Photos & Letters|
+0xF796B140|Framed Photograph|Notes, Photos & Letters|
+0x756EC16A|Goodnight, Dollface, Goodnight|Notes, Photos & Letters|
+0x92478C55|Have You Seen Skunk Ape?|Notes, Photos & Letters|
+0xA802B7CB|Have You Seen Skunk Ape? #2|Notes, Photos & Letters|
+0xDD2402EB|Highlanded|Notes, Photos & Letters|
+0x0D55B7D4|Homeowner's Notepad|Notes, Photos & Letters|
+0xFB21B6C2|House Rules Board|Notes, Photos & Letters|
+0xF4CB69F2|Humanity vs Space|Notes, Photos & Letters|
+0x36B6E072|In Memoriam Plaque|Notes, Photos & Letters|
+0x0E53DEBA|Intelligence Photo|Notes, Photos & Letters|
+0x0DC504A8|Journal|Notes, Photos & Letters|
+0x7433D770|Killer Prom|Notes, Photos & Letters|
+0xAF4B8EC6|King Gator Adventure Golf|Notes, Photos & Letters|
+0x73993153|Kingfishers Breeding Camp|Notes, Photos & Letters|
+0x380DCB97|Kolt Brooks Boatworks Note|Notes, Photos & Letters|
+0x67B614F1|Kolt Shipping Manifest Bowling Alley|Notes, Photos & Letters|
+0x9897F6B4|Kolt Shipping Manifest Cascara Motel|Notes, Photos & Letters|
+0x26DFC36F|Lovers Logbook|Notes, Photos & Letters|
+0x12BAA7ED|Map|Notes, Photos & Letters|
+0x70D9C7A4|Map #2|Notes, Photos & Letters|
+0x7D6C60C9|Map #3|Notes, Photos & Letters|
+0xC9FBB5E2|Martha's Letter|Notes, Photos & Letters|
+0x4739B54D|Memorial|Notes, Photos & Letters|
+0x8886CB40|Memorial #2|Notes, Photos & Letters|
+0xEBFC921A|Memorial #3|Notes, Photos & Letters|
+0xE2DBAADD|Menu - Effluvia|Notes, Photos & Letters|
+0x4D0685DC|Missing Tourist Posters|Notes, Photos & Letters|
+0x596D9EA6|Missing Tourist Posters #2|Notes, Photos & Letters|
+0xB7AECF48|No Flusher's Note|Notes, Photos & Letters|
+0x0B193C16|Note|Notes, Photos & Letters|
+0x3CCEF009|Note #2|Notes, Photos & Letters|
+0x42BC6E89|Note #3|Notes, Photos & Letters|
+0x811BBF34|Note #4|Notes, Photos & Letters|
+0x9414807F|Note #5|Notes, Photos & Letters|
+0xE7A9992E|Note #6|Notes, Photos & Letters|
+0x7513E5A8|Notepad|Notes, Photos & Letters|
+0x1E664227|Noticeboard|Notes, Photos & Letters|
+0xCF7B2452|Noticeboard #2|Notes, Photos & Letters|
+0x5803AF0D|Old Document|Notes, Photos & Letters|
+0xEF431F14|Old Note|Notes, Photos & Letters|
+0xAF005BDF|Old Notepad|Notes, Photos & Letters|
+0x3E383B8C|Old Photo|Notes, Photos & Letters|
+0xAFB48CB0|Old Photo #2|Notes, Photos & Letters|
+0xB1E79A9E|Old Photo #3|Notes, Photos & Letters|
+0xC9E2410B|Old Photo #4|Notes, Photos & Letters|
+0x8EAF02E9|Old Scrapbook|Notes, Photos & Letters|
+0x01AC89A4|ORCA - A Whole Different Animal|Notes, Photos & Letters|
+0xEBC6ED63|Outback Gas Junkie|Notes, Photos & Letters|
+0x81A2C746|Photo|Notes, Photos & Letters|
+0x89772893|Photo #2|Notes, Photos & Letters|
+0xC2DCC479|Photo #3|Notes, Photos & Letters|
+0x0BA0394D|Pilot Wanted|Notes, Photos & Letters|
+0x8D562090|Pilot's Notepad|Notes, Photos & Letters|
+0x188E09F9|Plane Crash Notepad|Notes, Photos & Letters|
+0x75443CED|Plaque|Notes, Photos & Letters|
+0x0A5EC77B|Poster|Notes, Photos & Letters|
+0x25386041|Poster #2|Notes, Photos & Letters|
+0x2E6DF2B4|Poster #3|Notes, Photos & Letters|
+0x35CA9E52|Poster #4|Notes, Photos & Letters|
+0x65357D27|Poster #5|Notes, Photos & Letters|
+0x1D41EA13|Rare Shoes San4San Safe Code|Notes, Photos & Letters|
+0x2FAD5817|Real Estate Notepad|Notes, Photos & Letters|
+0x1E8B06F4|Research Clipboard|Notes, Photos & Letters|
+0x94632D1E|Rodgers Ranch & Shooting Range|Notes, Photos & Letters|
+0x16F17E79|Shipping Clipboard|Notes, Photos & Letters|
+0x7CA4EC49|Shop Notepad|Notes, Photos & Letters|
+0x4AB597E2|Stash House Safe Code|Notes, Photos & Letters|
+0xE486792B|Statue|Notes, Photos & Letters|
+0x9A28460C|Status Auto Imports Leaflet|Notes, Photos & Letters|
+0x489899DC|The Earth is Hollow!|Notes, Photos & Letters|
+0xD61DB72C|The Hollow Earth Society Manifesto|Notes, Photos & Letters|
+0x57BFC3AE|The Wizard's Ruin|Notes, Photos & Letters|
+0xFEEBC82D|Thrift Store Receipt|Notes, Photos & Letters|
+0x5924A0CA|Tomás' Drawing|Notes, Photos & Letters|
+0x7578F39C|Two Pricks In The Bush|Notes, Photos & Letters|
+0xD44B35E9|Uses for Poop Pamphlet|Notes, Photos & Letters|
+0x0D7D96F7|Violation Note|Notes, Photos & Letters|
+0x3AAE16AA|Violation Note #2|Notes, Photos & Letters|
+0x65A6E76C|Violation Note #3|Notes, Photos & Letters|
+0x8D1EEEAB|Violation Note #4|Notes, Photos & Letters|
+0xCA08471C|Violation Notepad|Notes, Photos & Letters|
+0x14BCA759|Whiteboard|Notes, Photos & Letters|
+0xE319DB62|Wrestler's Photo|Notes, Photos & Letters|
+
+# Memberships & Passes
+0xEA1AB70F|Aichi membership|Memberships & Passes|
+0xB91AFAF4|Ajax Gym membership|Memberships & Passes|
+0x30671095|Business Card|Memberships & Passes|
+0x4F719ADB|Cellerica Advanced Membership|Memberships & Passes|
+0x088CCBD5|Cellerica Starter Membership|Memberships & Passes|
+0x61E925FC|Club VIP Pass|Memberships & Passes|
+0x71DD7121|Dynamix Fitness membership|Memberships & Passes|
+0x8C335D91|Ferry Ticket|Memberships & Passes|
+0x2BF30EFC|Grand Majestic Gym membership|Memberships & Passes|
+0x7DB06B59|Griffin Range Waiver|Memberships & Passes|
+0x93006584|La Costa Hotel Card|Memberships & Passes|
+0xF73E3B89|Rodgers Ranch Waiver|Memberships & Passes|
+0x0216C468|ScaredShit! Show Card|Memberships & Passes|
+0xF80DB9E1|The Steel Drop Card|Memberships & Passes|
+0x1FDC5AEF|Venus Fitness membership|Memberships & Passes|
+0xC63BBF54|Vice Seven Gym membership|Memberships & Passes|
+0xDECF76CB|Wasteland Off-Road Voucher|Memberships & Passes|
+0x137C39E6|Wyman Tow Service Card|Memberships & Passes|
+0x2AD7EC38|Zenith membership|Memberships & Passes|
+0xC1AC4488|Zenith membership #2|Memberships & Passes|
+
+# Valuables & Watches
+0x2CFAB88F|Amethyst Necklace|Valuables & Watches|
+0x2F8097E5|Blackmail Data|Valuables & Watches|
+0xC1B6E209|Buffalo Skull Chain|Valuables & Watches|
+0x6FD2D455|Cell Phone|Valuables & Watches|
+0x1EB41C02|Covgari Plate Chain|Valuables & Watches|
+0x8DB5310B|Credit Card|Valuables & Watches|
+0xFB475529|Crowex Watch|Valuables & Watches|
+0x7572A56F|Data|Valuables & Watches|
+0x42356B56|Diamond Chain|Valuables & Watches|
+0xD8FA9DB4|Diamond Ring|Valuables & Watches|
+0x84443A8F|Financial Data|Valuables & Watches|
+0xAE3A3B10|Fuego Necklace|Valuables & Watches|
+0xB47D4796|Fuego Necklace #2|Valuables & Watches|
+0xB705AF17|Gems|Valuables & Watches|
+0x5DFB9AD8|Gold Blammer|Valuables & Watches|
+0x8F07F1C7|Imitation Jewelry|Valuables & Watches|
+0x961EDE90|Jewelry|Valuables & Watches|
+0xC7E59BAC|Jewelry #2|Valuables & Watches|
+0x69ED8F60|Miss Mojo's Diamond Dog Collar|Valuables & Watches|
+0xC79E8AFA|Necklace|Valuables & Watches|
+0xD8010E9D|Novak Watch|Valuables & Watches|
+0x11B6EA1E|Personal Data|Valuables & Watches|
+0xF0C21B48|Precious Jewelry|Valuables & Watches|
+0x0DBBECA3|Rosebud's Crystal|Valuables & Watches|
+0x84648FA4|Smart Phone|Valuables & Watches|
+0x0984F1A4|Vangelico Ring|Valuables & Watches|
+0x8C3A2101|VIP Data|Valuables & Watches|
+
+# Story Items
+0x5AD3A3C9|Art Supplies|Story Items|
+0xC8F1C812|Bag|Story Items|
+0xBD6E8542|Bracelet for Lucia|Story Items|
+0x708FEF72|Bread|Story Items|
+0xCE97E188|Cereal|Story Items|
+0xEC34DD35|Coffee|Story Items|
+0x0092C032|Empanada|Story Items|
+0xA059B91C|Gauze|Story Items|
+0xED87D6DF|Hair Clippers|Story Items|
+0xDDA6B549|Hank's waffles|Story Items|
+0xFBABE0BC|Kitty Litter|Story Items|
+0x32EF3DDB|Lucia's Chain|Story Items|
+0x0B16134B|Lucia's Clothes|Story Items|
+0x7C1785F6|Makeup Bag|Story Items|
+0xB81389FE|Mollis|Story Items|
+0x5D894813|Noodles|Story Items|
+0x5F1F5AE2|Old Band T-Shirt for Jason|Story Items|
+0x3ADCAB33|Painkillers|Story Items|
+0xCC307E0F|Pizza|Story Items|
+0xB12A1B9D|Sahara Package|Story Items|
+0xDBEAE94F|Sahara Package #2|Story Items|
+0x58477DF4|Salty Squid Rum|Story Items|
+0x36E0394F|Sandwiches|Story Items|
+0xB15E672F|Shirley's Rum|Story Items|
+0x04A2759B|Soup|Story Items|
+0x548EBF93|Taco Bomb|Story Items|
+0x3996C5BA|Wine|Story Items|
+
+# Food & Drink
+0x8C89F165|Angel-Os|Food & Drink|
+0xF7680B7A|Apple|Food & Drink|
+0xEF98FD0E|Bam's Buns|Food & Drink|
+0xE7DB948F|Barracho 6-Pack|Food & Drink|
+0x9A004546|Barracho Beer|Food & Drink|
+0xA73AAF14|Belial Hot Sauce|Food & Drink|
+0x24E8FFC5|Blitz Berry Smoothie|Food & Drink|
+0xB6332257|Blitz Green Smoothie|Food & Drink|
+0x590FF684|Bocadillos Chips|Food & Drink|
+0x016F1802|Candybox Milk Chocolate|Food & Drink|
+0xB1162090|Cappuccino|Food & Drink|
+0x40E3C482|CBD Soda|Food & Drink|
+0x507F402D|Champagne|Food & Drink|
+0x084E4017|Cheese Pasta|Food & Drink|
+0x08C43C79|Coffee|Food & Drink|
+0x422829A1|Coffee #2|Food & Drink|
+0x980A7E5E|Coffee #3|Food & Drink|
+0xEB2F2D22|Coffee #4|Food & Drink|
+0xF6F998E4|Coffee #5|Food & Drink|
+0xD36B5C2B|Coffee Grounds|Food & Drink|
+0xA3E67035|Dreich Pilsner|Food & Drink|
+0x74D97430|eCola Soda|Food & Drink|
+0x835296DD|Empanada|Food & Drink|
+0xAA685F49|Fizzazz Soda|Food & Drink|
+0xC2AF49A0|Flaming O's Chili Chips|Food & Drink|
+0x2BEDA44A|Fuel Tank Protein Bar|Food & Drink|
+0xB8399391|Glazed Donut|Food & Drink|
+0x9ACF60DC|Granola Bar|Food & Drink|
+0x342C6FB4|Hot Dog|Food & Drink|
+0xDD0AC33A|La Nuit Étoilée Champagne|Food & Drink|
+0x1B91FBFB|Lavazas 6-Pack|Food & Drink|
+0xA8B4C17A|Lavazas Beer|Food & Drink|
+0xAEF4A2D2|Logger 6-Pack|Food & Drink|
+0x1B00D542|Logger Beer|Food & Drink|
+0x5CFD3336|Mac and Cheese|Food & Drink|
+0x2A91A3B2|Macbeth Whiskey|Food & Drink|
+0xF3B3957B|Maize Balls|Food & Drink|
+0x306775F6|Meteorite Bar|Food & Drink|
+0x140FB29A|Mr Enigma Soda|Food & Drink|
+0x36E74621|Muesli|Food & Drink|
+0x24EF3D35|Mutated Strawberry|Food & Drink|
+0x65F8D66F|Médaillon Soda|Food & Drink|
+0x0C6E5DB4|Patriot 6-Pack|Food & Drink|
+0x367DE062|Patriot Beer|Food & Drink|
+0x1BFBEE46|Phat Chips|Food & Drink|
+0x5377EBC6|Pindayho 6-Pack|Food & Drink|
+0x644970A6|Pindayho Beer|Food & Drink|
+0xA97B9828|Pißwasser 6-Pack|Food & Drink|
+0x6CE9804C|Pißwasser Can|Food & Drink|
+0xF6267653|Pißwasser Pilsner|Food & Drink|
+0x559C7B9F|Protein Shake|Food & Drink|
+0xE4679774|Quads Chips|Food & Drink|
+0x69BC5388|Rainé Water|Food & Drink|
+0xF4FB87A5|Raw Meat|Food & Drink|
+0x2E232A99|Red: Crimson Harlot|Food & Drink|
+0xB34B51F9|Sandwich|Food & Drink|
+0x258B0101|Smoothie|Food & Drink|
+0xC16EC68A|Soda Bottle|Food & Drink|
+0xF1141769|Sprunk Fuel Soda|Food & Drink|
+0x3F9C09B6|Sprunk Soda|Food & Drink|
+0xBD76596E|Stronzo Beer|Food & Drink|
+0xFB46C2FD|Throb Protein Bar|Food & Drink|
+
+# Health & Boosts
+0x11B52F05|Adrenaline|Health & Boosts|
+0xBFD0C5C4|Ammo Pack|Health & Boosts|
+0x3C9C3511|Cigarettes|Health & Boosts|
+0x86C4F67D|Coke Baggie|Health & Boosts|
+0xDBECA8C0|Driip Vape|Health & Boosts|
+0x71368DCF|Energy Bar|Health & Boosts|
+0x083E46A4|Explosives Pack|Health & Boosts|
+0xD2801C3F|First Aid Kit|Health & Boosts|
+0x9323DAC4|Hors d'Oeuvres|Health & Boosts|
+0xA1DE5A95|Joint|Health & Boosts|
+0x2C9435B6|Macizo Cigar|Health & Boosts|
+0x98C9086D|Pet Snacks x10|Health & Boosts|
+0x38586BE1|Pure Manifestick|Health & Boosts|
+0x5D2BDB2E|Trauma Kit|Health & Boosts|
+0xA6D437AF|Veterinary Pills|Health & Boosts|
+0x06210773|Vitality Manifestick|Health & Boosts|
+0x2D06662E|Zombix|Health & Boosts|
+
+# Tools & Lures
+0x00829E1B|Advanced Jammer|Tools & Lures|
+0x291F11D3|Bolt Cutters|Tools & Lures|
+0xAD4C3FAF|Cable Tie|Tools & Lures|
+0x4FFA2A05|Candy Cane Lure|Tools & Lures|
+0x4585125A|Cut-Off Tool|Tools & Lures|
+0x8642D967|Dye Pack Jammer|Tools & Lures|
+0xDDFAAE18|Flash Drive|Tools & Lures|
+0x80718941|Key Cloner|Tools & Lures|
+0x145128D1|Large Saltwater Lure|Tools & Lures|
+0x54E65FBA|Lockpick|Tools & Lures|
+0xD6BB7C59|Medium Freshwater Lure|Tools & Lures|
+0x7ADE4A3F|Medium Saltwater Lure|Tools & Lures|
+0x02874CE7|Parachute|Tools & Lures|
+0x2DEC0628|Plate Changer|Tools & Lures|
+0xCBBC1170|Police Scanner|Tools & Lures|
+0x7F0AF9FE|Prybar|Tools & Lures|
+0xA15E194B|Relay Box|Tools & Lures|
+0xC7B2D735|Screwdriver|Tools & Lures|
+0xB1A3C751|Slim Jim|Tools & Lures|
+0xFDFF976A|Small Freshwater Lure|Tools & Lures|
+0x0FD29421|Small Saltwater Lure|Tools & Lures|
+0xEE916660|Snap Gun|Tools & Lures|
+0x311B5B76|Tracker Jammer|Tools & Lures|
+
+# Contraband & Cash
+0x1447376B|Acid|Contraband & Cash|
+0xAFE9DBAA|Acid Baggie|Contraband & Cash|
+0xB86E6A13|Anabolics|Contraband & Cash|
+0x0C464432|Bag of Cash|Contraband & Cash|
+0x1E04E7AF|Bag of Cash #2|Contraband & Cash|
+0xB09043FB|Cannabis Vape Oil|Contraband & Cash|
+0xCD1039BD|Cash|Contraband & Cash|
+0x700874C8|Cash Cassette|Contraband & Cash|
+0x661B9048|Cash Stacks|Contraband & Cash|
+0xE60D02F5|Cocaine|Contraband & Cash|
+0x446B2FFD|Crystal|Contraband & Cash|
+0xED5FEE9F|Ecstasy|Contraband & Cash|
+0xB6FB86ED|Gold|Contraband & Cash|
+0xC4068DE5|Half Brick Cocaine|Contraband & Cash|
+0x0E75D177|Marked Bills|Contraband & Cash|
+0x20B875FC|Marked Bills #2|Contraband & Cash|
+0x38AA25DF|Marked Bills #3|Contraband & Cash|
+0x4D394EFD|Marked Bills #4|Contraband & Cash|
+0xFAEF2A6A|Marked Bills #5|Contraband & Cash|
+0xF7E34C21|Molly|Contraband & Cash|
+0x8F9D8CFA|Pills|Contraband & Cash|
+0x2344AD8C|Purple Drank|Contraband & Cash|
+0xF60E30DB|Rare Cuban Champagne|Contraband & Cash|
+0x849EFA14|Shrooms|Contraband & Cash|
+0xD298FD10|Skimmed Brick of Cocaine|Contraband & Cash|
+0xBEFB879F|Weed|Contraband & Cash|
+
+# Hunting & Wildlife
+0x81A7F37E|Adult Green Iguana (Good)|Hunting & Wildlife|Adult Green Iguana
+0x194E64E7|Adult Green Iguana (Pristine)|Hunting & Wildlife|Adult Green Iguana
+0x4CF15671|Adult Green Iguana (Ruined)|Hunting & Wildlife|Adult Green Iguana
+0x3CEDDEA6|Albino American Alligator (Good)|Hunting & Wildlife|Albino American Alligator
+0x9F42798C|Albino American Alligator (Pristine)|Hunting & Wildlife|Albino American Alligator
+0x43CE09B9|Albino American Alligator (Ruined)|Hunting & Wildlife|Albino American Alligator
+0xF1F04A01|Albino Spectacled Caiman (Good)|Hunting & Wildlife|Albino Spectacled Caiman
+0x69905AD4|Albino Spectacled Caiman (Pristine)|Hunting & Wildlife|Albino Spectacled Caiman
+0x0E5AADEA|Albino Spectacled Caiman (Ruined)|Hunting & Wildlife|Albino Spectacled Caiman
+0x409C1922|Alpine Goat (Good)|Hunting & Wildlife|Alpine Goat
+0x3F883751|Alpine Goat (Pristine)|Hunting & Wildlife|Alpine Goat
+0x155AC00A|Alpine Goat (Ruined)|Hunting & Wildlife|Alpine Goat
+0x0B8DA305|American Alligator (Good)|Hunting & Wildlife|American Alligator
+0x55C863FF|American Alligator (Good) #2|Hunting & Wildlife|American Alligator
+0xAAB1BE19|American Alligator (Good) #3|Hunting & Wildlife|American Alligator
+0x973BB452|American Alligator (Pristine)|Hunting & Wildlife|American Alligator
+0x99AB5804|American Alligator (Pristine) #2|Hunting & Wildlife|American Alligator
+0xB0F31710|American Alligator (Pristine) #3|Hunting & Wildlife|American Alligator
+0x170A6B37|American Alligator (Ruined)|Hunting & Wildlife|American Alligator
+0xB1B75288|American Alligator (Ruined) #2|Hunting & Wildlife|American Alligator
+0xCACDDF21|American Alligator (Ruined) #3|Hunting & Wildlife|American Alligator
+0x55523EFA|American Anhinga (Good)|Hunting & Wildlife|American Anhinga
+0x22A332E8|American Anhinga (Pristine)|Hunting & Wildlife|American Anhinga
+0x44D644F7|American Anhinga (Ruined)|Hunting & Wildlife|American Anhinga
+0xE2FBD684|American Barn Owl (Good)|Hunting & Wildlife|American Barn Owl
+0xBE5DA2F3|American Barn Owl (Pristine)|Hunting & Wildlife|American Barn Owl
+0xB4CA3694|American Barn Owl (Ruined)|Hunting & Wildlife|American Barn Owl
+0xACE9D76B|American Black Bear (Good)|Hunting & Wildlife|American Black Bear
+0xD4167008|American Black Bear (Pristine)|Hunting & Wildlife|American Black Bear
+0xE5C25B99|American Black Bear (Ruined)|Hunting & Wildlife|American Black Bear
+0x8B6A7396|American Bullfrog (Good)|Hunting & Wildlife|American Bullfrog
+0xF03A6A83|American Bullfrog (Pristine)|Hunting & Wildlife|American Bullfrog
+0xA837906C|American Bullfrog (Ruined)|Hunting & Wildlife|American Bullfrog
+0x05AC10CC|American Crocodile (Good)|Hunting & Wildlife|American Crocodile
+0x0F5AACBA|American Crocodile (Good) #2|Hunting & Wildlife|American Crocodile
+0xECCF608E|American Crocodile (Good) #3|Hunting & Wildlife|American Crocodile
+0x62A1F350|American Crocodile (Pristine)|Hunting & Wildlife|American Crocodile
+0x9BB5491A|American Crocodile (Pristine) #2|Hunting & Wildlife|American Crocodile
+0xB1CFEBDC|American Crocodile (Pristine) #3|Hunting & Wildlife|American Crocodile
+0x3636BA1F|American Crocodile (Ruined)|Hunting & Wildlife|American Crocodile
+0xA41DE6B6|American Crocodile (Ruined) #2|Hunting & Wildlife|American Crocodile
+0xBE139BDD|American Crocodile (Ruined) #3|Hunting & Wildlife|American Crocodile
+0x97AC3C84|American Crow (Good)|Hunting & Wildlife|American Crow
+0x764CF8E2|American Crow (Pristine)|Hunting & Wildlife|American Crow
+0x423263A8|American Crow (Ruined)|Hunting & Wildlife|American Crow
+0x95433E38|American Flamingo (Good)|Hunting & Wildlife|American Flamingo
+0x7871EA55|American Flamingo (Pristine)|Hunting & Wildlife|American Flamingo
+0x55D584CA|American Flamingo (Ruined)|Hunting & Wildlife|American Flamingo
+0x1B8C4EA3|American Foxhound (Good)|Hunting & Wildlife|American Foxhound
+0x2AFB156F|American Foxhound (Good) #2|Hunting & Wildlife|American Foxhound
+0x8FEF410D|American Foxhound (Pristine)|Hunting & Wildlife|American Foxhound
+0xB7CBDFB3|American Foxhound (Pristine) #2|Hunting & Wildlife|American Foxhound
+0x1D2F72DF|American Foxhound (Ruined)|Hunting & Wildlife|American Foxhound
+0x652F69B0|American Foxhound (Ruined) #2|Hunting & Wildlife|American Foxhound
+0x36FDBB99|American Goldfinch (Good)|Hunting & Wildlife|American Goldfinch
+0x28658BC8|American Goldfinch (Pristine)|Hunting & Wildlife|American Goldfinch
+0x2BC2BFF7|American Goldfinch (Ruined)|Hunting & Wildlife|American Goldfinch
+0x2D626A88|American Herring Gull (Good)|Hunting & Wildlife|American Herring Gull
+0xEF58E7E7|American Herring Gull (Pristine)|Hunting & Wildlife|American Herring Gull
+0xB55414FF|American Herring Gull (Ruined)|Hunting & Wildlife|American Herring Gull
+0x5532AFEB|American Pit Bull Terrier (Good)|Hunting & Wildlife|American Pit Bull Terrier
+0x68E71B6C|American Pit Bull Terrier (Good) #2|Hunting & Wildlife|American Pit Bull Terrier
+0xEE693950|American Pit Bull Terrier (Good) #3|Hunting & Wildlife|American Pit Bull Terrier
+0x1E86503A|American Pit Bull Terrier (Pristine)|Hunting & Wildlife|American Pit Bull Terrier
+0x5B06B030|American Pit Bull Terrier (Pristine) #2|Hunting & Wildlife|American Pit Bull Terrier
+0x904EBC47|American Pit Bull Terrier (Pristine) #3|Hunting & Wildlife|American Pit Bull Terrier
+0x6F63DC66|American Pit Bull Terrier (Ruined)|Hunting & Wildlife|American Pit Bull Terrier
+0x85824F04|American Pit Bull Terrier (Ruined) #2|Hunting & Wildlife|American Pit Bull Terrier
+0xAB087744|American Pit Bull Terrier (Ruined) #3|Hunting & Wildlife|American Pit Bull Terrier
+0x34B38765|American Red Fox (Good)|Hunting & Wildlife|American Red Fox
+0x72B10959|American Red Fox (Pristine)|Hunting & Wildlife|American Red Fox
+0xE1A80411|American Red Fox (Ruined)|Hunting & Wildlife|American Red Fox
+0x98CEA404|American Robin (Good)|Hunting & Wildlife|American Robin
+0xA26E7678|American Robin (Pristine)|Hunting & Wildlife|American Robin
+0x4E31EDD4|American Robin (Ruined)|Hunting & Wildlife|American Robin
+0x6570E475|American White Ibis (Good)|Hunting & Wildlife|American White Ibis
+0x2AFEEEEE|American White Ibis (Pristine)|Hunting & Wildlife|American White Ibis
+0xA957C528|American White Ibis (Ruined)|Hunting & Wildlife|American White Ibis
+0xDCB581D4|American Yorkshire Pig (Good)|Hunting & Wildlife|American Yorkshire Pig
+0x6DE3A27A|American Yorkshire Pig (Pristine)|Hunting & Wildlife|American Yorkshire Pig
+0xABA9EB13|American Yorkshire Pig (Ruined)|Hunting & Wildlife|American Yorkshire Pig
+0x74CF0165|Australian Shepherd (Good)|Hunting & Wildlife|Australian Shepherd
+0x2FE48455|Australian Shepherd (Pristine)|Hunting & Wildlife|Australian Shepherd
+0xDFAAD4C9|Australian Shepherd (Ruined)|Hunting & Wildlife|Australian Shepherd
+0xDC7FC2CD|Bald Eagle (Good)|Hunting & Wildlife|Bald Eagle
+0x350326C7|Bald Eagle (Pristine)|Hunting & Wildlife|Bald Eagle
+0xB01B907F|Bald Eagle (Ruined)|Hunting & Wildlife|Bald Eagle
+0xC3AF40A5|Beaded Collar Bengal Tiger (Good)|Hunting & Wildlife|Beaded Collar Bengal Tiger
+0xA47D816F|Beaded Collar Bengal Tiger (Pristine)|Hunting & Wildlife|Beaded Collar Bengal Tiger
+0xC5B6ECB1|Beaded Collar Bengal Tiger (Ruined)|Hunting & Wildlife|Beaded Collar Bengal Tiger
+0xED78A12F|Beaded Collar Black Panther (Good)|Hunting & Wildlife|Beaded Collar Black Panther
+0x08983124|Beaded Collar Black Panther (Pristine)|Hunting & Wildlife|Beaded Collar Black Panther
+0x96B97330|Beaded Collar Black Panther (Ruined)|Hunting & Wildlife|Beaded Collar Black Panther
+0x29C074BB|Belgian Malinois (Good)|Hunting & Wildlife|Belgian Malinois
+0x2BAD2CC9|Belgian Malinois (Good) #2|Hunting & Wildlife|Belgian Malinois
+0x2C89127D|Belgian Malinois (Pristine)|Hunting & Wildlife|Belgian Malinois
+0x4320094F|Belgian Malinois (Pristine) #2|Hunting & Wildlife|Belgian Malinois
+0x8E1E1C2D|Belgian Malinois (Ruined)|Hunting & Wildlife|Belgian Malinois
+0xDAE99C3F|Belgian Malinois (Ruined) #2|Hunting & Wildlife|Belgian Malinois
+0x2AF4334B|Bengal Tiger (Good)|Hunting & Wildlife|Bengal Tiger
+0xEF8EBD56|Bengal Tiger (Good) #2|Hunting & Wildlife|Bengal Tiger
+0x9CE9DD1D|Bengal Tiger (Pristine)|Hunting & Wildlife|Bengal Tiger
+0xE7FC0CBD|Bengal Tiger (Pristine) #2|Hunting & Wildlife|Bengal Tiger
+0x4D934CAF|Bengal Tiger (Ruined)|Hunting & Wildlife|Bengal Tiger
+0x9D4E2B90|Bengal Tiger (Ruined) #2|Hunting & Wildlife|Bengal Tiger
+0x192C2905|Big Brown Bat (Good)|Hunting & Wildlife|Big Brown Bat
+0xC04647F5|Big Brown Bat (Pristine)|Hunting & Wildlife|Big Brown Bat
+0xCE64E4B6|Big Brown Bat (Ruined)|Hunting & Wildlife|Big Brown Bat
+0x1119AA3E|Black Fox (Good)|Hunting & Wildlife|Black Fox
+0xFC645AA7|Black Fox (Good) #2|Hunting & Wildlife|Black Fox
+0x4209CE1C|Black Fox (Pristine)|Hunting & Wildlife|Black Fox
+0x7118259E|Black Fox (Pristine) #2|Hunting & Wildlife|Black Fox
+0x67D09003|Black Fox (Ruined)|Hunting & Wildlife|Black Fox
+0xD49B9558|Black Fox (Ruined) #2|Hunting & Wildlife|Black Fox
+0x585AA4CF|Black Vulture (Good)|Hunting & Wildlife|Black Vulture
+0xADF906EF|Black Vulture (Pristine)|Hunting & Wildlife|Black Vulture
+0xDF2D4410|Black Vulture (Ruined)|Hunting & Wildlife|Black Vulture
+0x068D92FA|Blue and Yellow Macaw (Good)|Hunting & Wildlife|Blue and Yellow Macaw
+0xFE1F9989|Blue and Yellow Macaw (Pristine)|Hunting & Wildlife|Blue and Yellow Macaw
+0x06E81878|Blue and Yellow Macaw (Ruined)|Hunting & Wildlife|Blue and Yellow Macaw
+0x0BF1E8BC|Blue Axanthic Iguana (Good)|Hunting & Wildlife|Blue Axanthic Iguana
+0x586A4968|Blue Axanthic Iguana (Pristine)|Hunting & Wildlife|Blue Axanthic Iguana
+0xFDDE42DF|Blue Axanthic Iguana (Ruined)|Hunting & Wildlife|Blue Axanthic Iguana
+0x5E67DC81|Blue Jay (Good)|Hunting & Wildlife|Blue Jay
+0x1CF19F44|Blue Jay (Pristine)|Hunting & Wildlife|Blue Jay
+0x51F3BDA4|Blue Jay (Ruined)|Hunting & Wildlife|Blue Jay
+0xD02EDAF8|Blue Land Crab (Good)|Hunting & Wildlife|Blue Land Crab
+0x25079DDC|Blue Land Crab (Pristine)|Hunting & Wildlife|Blue Land Crab
+0xDC30A5F4|Blue Land Crab (Ruined)|Hunting & Wildlife|Blue Land Crab
+0x04C1338A|Border Collie (Good)|Hunting & Wildlife|Border Collie
+0x20DA7282|Border Collie (Good) #2|Hunting & Wildlife|Border Collie
+0x720FB53E|Border Collie (Good) #3|Hunting & Wildlife|Border Collie
+0x407C3682|Border Collie (Pristine)|Hunting & Wildlife|Border Collie
+0x6F05652C|Border Collie (Pristine) #2|Hunting & Wildlife|Border Collie
+0xC9555558|Border Collie (Pristine) #3|Hunting & Wildlife|Border Collie
+0x0C7CDBFF|Border Collie (Ruined)|Hunting & Wildlife|Border Collie
+0x864D26A7|Border Collie (Ruined) #2|Hunting & Wildlife|Border Collie
+0xA6D5A02A|Border Collie (Ruined) #3|Hunting & Wildlife|Border Collie
+0xCBABAA56|Box Turtle (Good)|Hunting & Wildlife|Box Turtle
+0x50031AF3|Box Turtle (Pristine)|Hunting & Wildlife|Box Turtle
+0xE9C6E55F|Box Turtle (Ruined)|Hunting & Wildlife|Box Turtle
+0x02DDD71D|Boxer (Good)|Hunting & Wildlife|Boxer
+0x41F753A0|Boxer (Good) #2|Hunting & Wildlife|Boxer
+0xC133AD03|Boxer (Good) #3|Hunting & Wildlife|Boxer
+0x6BFD5138|Boxer (Pristine)|Hunting & Wildlife|Boxer
+0x7AD79BBB|Boxer (Pristine) #2|Hunting & Wildlife|Boxer
+0xDAD63783|Boxer (Pristine) #3|Hunting & Wildlife|Boxer
+0x5CBBCE75|Boxer (Ruined)|Hunting & Wildlife|Boxer
+0x92507446|Boxer (Ruined) #2|Hunting & Wildlife|Boxer
+0xD604D4DC|Boxer (Ruined) #3|Hunting & Wildlife|Boxer
+0x55A6A0C5|Brown Rat (Good)|Hunting & Wildlife|Brown Rat
+0xCE1DCA8B|Brown Rat (Pristine)|Hunting & Wildlife|Brown Rat
+0x75DDABAA|Brown Rat (Ruined)|Hunting & Wildlife|Brown Rat
+0xADC37EFA|Burmese Python (Good)|Hunting & Wildlife|Burmese Python
+0x653AE39A|Burmese Python (Pristine)|Hunting & Wildlife|Burmese Python
+0x6B480746|Burmese Python (Ruined)|Hunting & Wildlife|Burmese Python
+0x15DBAE83|Canada Goose (Good)|Hunting & Wildlife|Canada Goose
+0xA73CBBBA|Canada Goose (Pristine)|Hunting & Wildlife|Canada Goose
+0xEFD975EF|Canada Goose (Ruined)|Hunting & Wildlife|Canada Goose
+0x8E31FB26|Cane Toad (Good)|Hunting & Wildlife|Cane Toad
+0x39FC3289|Cane Toad (Pristine)|Hunting & Wildlife|Cane Toad
+0x68075DD6|Cane Toad (Ruined)|Hunting & Wildlife|Cane Toad
+0x8A697AFC|Capuchin (Good)|Hunting & Wildlife|Capuchin
+0xA2728436|Capuchin (Pristine)|Hunting & Wildlife|Capuchin
+0xBF02531A|Capuchin (Ruined)|Hunting & Wildlife|Capuchin
+0x633A8736|Carolina Chickadee (Good)|Hunting & Wildlife|Carolina Chickadee
+0x1AD93AFA|Carolina Chickadee (Pristine)|Hunting & Wildlife|Carolina Chickadee
+0x0261E1F8|Carolina Chickadee (Ruined)|Hunting & Wildlife|Carolina Chickadee
+0xFFF411F2|Caspian Tern (Good)|Hunting & Wildlife|Caspian Tern
+0xB61721D0|Caspian Tern (Pristine)|Hunting & Wildlife|Caspian Tern
+0x30467D03|Caspian Tern (Ruined)|Hunting & Wildlife|Caspian Tern
+0x77F1007C|Cat (Good)|Hunting & Wildlife|Cat
+0x21F0A646|Cat (Pristine)|Hunting & Wildlife|Cat
+0xB621215D|Cat (Ruined)|Hunting & Wildlife|Cat
+0xAF6A2C20|Catahoula Cur (Good)|Hunting & Wildlife|Catahoula Cur
+0xBE577588|Catahoula Cur (Good) #2|Hunting & Wildlife|Catahoula Cur
+0xE9ECF970|Catahoula Cur (Good) #3|Hunting & Wildlife|Catahoula Cur
+0x31113C63|Catahoula Cur (Pristine)|Hunting & Wildlife|Catahoula Cur
+0x6D3F6AF0|Catahoula Cur (Pristine) #2|Hunting & Wildlife|Catahoula Cur
+0x85D74F76|Catahoula Cur (Pristine) #3|Hunting & Wildlife|Catahoula Cur
+0x2DAE788B|Catahoula Cur (Ruined)|Hunting & Wildlife|Catahoula Cur
+0x8A9DB53B|Catahoula Cur (Ruined) #2|Hunting & Wildlife|Catahoula Cur
+0x8D7684DF|Catahoula Cur (Ruined) #3|Hunting & Wildlife|Catahoula Cur
+0x3B4DC843|Chihuahua (Good)|Hunting & Wildlife|Chihuahua
+0x68FBE30D|Chihuahua (Good) #2|Hunting & Wildlife|Chihuahua
+0x6E3110A7|Chihuahua (Good) #3|Hunting & Wildlife|Chihuahua
+0x50E8A28E|Chihuahua (Pristine)|Hunting & Wildlife|Chihuahua
+0x72E844BD|Chihuahua (Pristine) #2|Hunting & Wildlife|Chihuahua
+0xF23E0726|Chihuahua (Pristine) #3|Hunting & Wildlife|Chihuahua
+0x4B96D127|Chihuahua (Ruined)|Hunting & Wildlife|Chihuahua
+0x9225655B|Chihuahua (Ruined) #2|Hunting & Wildlife|Chihuahua
+0x9BF3BF62|Chihuahua (Ruined) #3|Hunting & Wildlife|Chihuahua
+0x26298ADD|Chimpanzee (Good)|Hunting & Wildlife|Chimpanzee
+0x5AE98B10|Chimpanzee (Pristine)|Hunting & Wildlife|Chimpanzee
+0xF5AE1730|Chimpanzee (Ruined)|Hunting & Wildlife|Chimpanzee
+0xCC630FC9|Common Loon (Good)|Hunting & Wildlife|Common Loon
+0xC4BE6CF4|Common Loon (Pristine)|Hunting & Wildlife|Common Loon
+0xC9D13123|Common Loon (Ruined)|Hunting & Wildlife|Common Loon
+0x8804EF7C|Corn Snake (Good)|Hunting & Wildlife|Corn Snake
+0x41E9A07C|Corn Snake (Pristine)|Hunting & Wildlife|Corn Snake
+0x553F2157|Corn Snake (Ruined)|Hunting & Wildlife|Corn Snake
+0x01FD3213|Crested Caracara (Good)|Hunting & Wildlife|Crested Caracara
+0x80A1F7AB|Crested Caracara (Pristine)|Hunting & Wildlife|Crested Caracara
+0xE0165BCF|Crested Caracara (Ruined)|Hunting & Wildlife|Crested Caracara
+0x8ADF2F0A|Cubalaya Hen (Good)|Hunting & Wildlife|Cubalaya Hen
+0x02E6BAF7|Cubalaya Hen (Pristine)|Hunting & Wildlife|Cubalaya Hen
+0xA90B7EAD|Cubalaya Hen (Ruined)|Hunting & Wildlife|Cubalaya Hen
+0x4A9BE3B1|Cubalaya Rooster (Good)|Hunting & Wildlife|Cubalaya Rooster
+0xDA053CD0|Cubalaya Rooster (Pristine)|Hunting & Wildlife|Cubalaya Rooster
+0xD4653183|Cubalaya Rooster (Ruined)|Hunting & Wildlife|Cubalaya Rooster
+0xA7DDC4CC|Diamond Collar Bengal Tiger (Good)|Hunting & Wildlife|Diamond Collar Bengal Tiger
+0x2EC408AF|Diamond Collar Bengal Tiger (Pristine)|Hunting & Wildlife|Diamond Collar Bengal Tiger
+0x0C989A10|Diamond Collar Bengal Tiger (Ruined)|Hunting & Wildlife|Diamond Collar Bengal Tiger
+0x0B08A79E|Doberman Pinscher (Good)|Hunting & Wildlife|Doberman Pinscher
+0x189FAB15|Doberman Pinscher (Good) #2|Hunting & Wildlife|Doberman Pinscher
+0x7727497A|Doberman Pinscher (Pristine)|Hunting & Wildlife|Doberman Pinscher
+0xF21D047A|Doberman Pinscher (Pristine) #2|Hunting & Wildlife|Doberman Pinscher
+0x1BE78FB6|Doberman Pinscher (Ruined)|Hunting & Wildlife|Doberman Pinscher
+0x3D4B7106|Doberman Pinscher (Ruined) #2|Hunting & Wildlife|Doberman Pinscher
+0xEC7AEFC9|Domestic Cat (Good)|Hunting & Wildlife|Domestic Cat
+0xD155B507|Domestic Cat (Pristine)|Hunting & Wildlife|Domestic Cat
+0x9E667E8F|Domestic Cat (Ruined)|Hunting & Wildlife|Domestic Cat
+0xE161592E|Double-Crested Cormorant (Good)|Hunting & Wildlife|Double-Crested Cormorant
+0x85C60446|Double-Crested Cormorant (Pristine)|Hunting & Wildlife|Double-Crested Cormorant
+0x9951AB32|Double-Crested Cormorant (Ruined)|Hunting & Wildlife|Double-Crested Cormorant
+0x5A26D323|Eastern Brown Pelican (Good)|Hunting & Wildlife|Eastern Brown Pelican
+0x34FAF06A|Eastern Brown Pelican (Pristine)|Hunting & Wildlife|Eastern Brown Pelican
+0x9ACDBE7C|Eastern Brown Pelican (Ruined)|Hunting & Wildlife|Eastern Brown Pelican
+0x57E72B27|Eastern Coral Snake (Good)|Hunting & Wildlife|Eastern Coral Snake
+0x8BF0E6D7|Eastern Coral Snake (Pristine)|Hunting & Wildlife|Eastern Coral Snake
+0x7E5D3074|Eastern Coral Snake (Ruined)|Hunting & Wildlife|Eastern Coral Snake
+0xCF9F134D|Eastern Cottontail Rabbit (Good)|Hunting & Wildlife|Eastern Cottontail Rabbit
+0x7371EDB4|Eastern Cottontail Rabbit (Pristine)|Hunting & Wildlife|Eastern Cottontail Rabbit
+0x6448B886|Eastern Cottontail Rabbit (Ruined)|Hunting & Wildlife|Eastern Cottontail Rabbit
+0xC94920D1|Eastern Diamondback Rattlesnake (Good)|Hunting & Wildlife|Eastern Diamondback Rattlesnake
+0x447E8C62|Eastern Diamondback Rattlesnake (Pristine)|Hunting & Wildlife|Eastern Diamondback Rattlesnake
+0xED9061E1|Eastern Diamondback Rattlesnake (Ruined)|Hunting & Wildlife|Eastern Diamondback Rattlesnake
+0x781B6DD0|Eastern Gray Squirrel (Good)|Hunting & Wildlife|Eastern Gray Squirrel
+0x4E24C179|Eastern Gray Squirrel (Pristine)|Hunting & Wildlife|Eastern Gray Squirrel
+0x4ECEFD22|Eastern Gray Squirrel (Ruined)|Hunting & Wildlife|Eastern Gray Squirrel
+0x4BE72C62|Eastern Great Horned Owl (Good)|Hunting & Wildlife|Eastern Great Horned Owl
+0x3E7F3ABD|Eastern Great Horned Owl (Pristine)|Hunting & Wildlife|Eastern Great Horned Owl
+0xDC4BCC11|Eastern Great Horned Owl (Ruined)|Hunting & Wildlife|Eastern Great Horned Owl
+0x18CADCFB|Eastern Spotted Skunk (Good)|Hunting & Wildlife|Eastern Spotted Skunk
+0x0B4AD810|Eastern Spotted Skunk (Pristine)|Hunting & Wildlife|Eastern Spotted Skunk
+0xAF6CD6D2|Eastern Spotted Skunk (Ruined)|Hunting & Wildlife|Eastern Spotted Skunk
+0x2B73B3DF|French Bulldog (Good)|Hunting & Wildlife|French Bulldog
+0x96B588F1|French Bulldog (Good) #2|Hunting & Wildlife|French Bulldog
+0xD9A47FF3|French Bulldog (Good) #3|Hunting & Wildlife|French Bulldog
+0x3F43A35B|French Bulldog (Pristine)|Hunting & Wildlife|French Bulldog
+0x7687160B|French Bulldog (Pristine) #2|Hunting & Wildlife|French Bulldog
+0x8FA8084C|French Bulldog (Pristine) #3|Hunting & Wildlife|French Bulldog
+0x902B57EA|French Bulldog (Ruined)|Hunting & Wildlife|French Bulldog
+0xB85F6772|French Bulldog (Ruined) #2|Hunting & Wildlife|French Bulldog
+0xD8577304|French Bulldog (Ruined) #3|Hunting & Wildlife|French Bulldog
+0x13A5F2D0|Gary the Alligator (Good)|Hunting & Wildlife|Gary the Alligator
+0x3006E604|Gary the Alligator (Pristine)|Hunting & Wildlife|Gary the Alligator
+0x94266F62|Gary the Alligator (Ruined)|Hunting & Wildlife|Gary the Alligator
+0x7A11B40F|German Shepherd (Good)|Hunting & Wildlife|German Shepherd
+0xDB9A03CF|German Shepherd (Good) #2|Hunting & Wildlife|German Shepherd
+0xFE8096A3|German Shepherd (Good) #3|Hunting & Wildlife|German Shepherd
+0x80B8C5E3|German Shepherd (Pristine)|Hunting & Wildlife|German Shepherd
+0x924216D1|German Shepherd (Pristine) #2|Hunting & Wildlife|German Shepherd
+0x96BBE0E9|German Shepherd (Pristine) #3|Hunting & Wildlife|German Shepherd
+0x2E965BB4|German Shepherd (Ruined)|Hunting & Wildlife|German Shepherd
+0x33B07E17|German Shepherd (Ruined) #2|Hunting & Wildlife|German Shepherd
+0x8A517244|German Shepherd (Ruined) #3|Hunting & Wildlife|German Shepherd
+0x69696860|Gloriana Dog (Good)|Hunting & Wildlife|Gloriana Dog
+0x853CFD5E|Gloriana Dog (Good) #2|Hunting & Wildlife|Gloriana Dog
+0xA85DBE6E|Gloriana Dog (Good) #3|Hunting & Wildlife|Gloriana Dog
+0xAC88A4E4|Gloriana Dog (Good) #4|Hunting & Wildlife|Gloriana Dog
+0x324FF6AB|Gloriana Dog (Pristine)|Hunting & Wildlife|Gloriana Dog
+0x3290AAD8|Gloriana Dog (Pristine) #2|Hunting & Wildlife|Gloriana Dog
+0x4581640F|Gloriana Dog (Pristine) #3|Hunting & Wildlife|Gloriana Dog
+0x6332B9ED|Gloriana Dog (Pristine) #4|Hunting & Wildlife|Gloriana Dog
+0x0E9E176F|Gloriana Dog (Ruined)|Hunting & Wildlife|Gloriana Dog
+0x50ED12B5|Gloriana Dog (Ruined) #2|Hunting & Wildlife|Gloriana Dog
+0xB0262734|Gloriana Dog (Ruined) #3|Hunting & Wildlife|Gloriana Dog
+0xD24AE398|Gloriana Dog (Ruined) #4|Hunting & Wildlife|Gloriana Dog
+0x208149F1|Gloriana Opossum (Good)|Hunting & Wildlife|Gloriana Opossum
+0x473878BB|Gloriana Opossum (Pristine)|Hunting & Wildlife|Gloriana Opossum
+0xE55F43BF|Gloriana Opossum (Ruined)|Hunting & Wildlife|Gloriana Opossum
+0x7BCB2FAF|Glossy Ibis (Good)|Hunting & Wildlife|Glossy Ibis
+0x40D72F47|Glossy Ibis (Pristine)|Hunting & Wildlife|Glossy Ibis
+0x0FF0AD43|Glossy Ibis (Ruined)|Hunting & Wildlife|Glossy Ibis
+0x766EF169|Golden Eagle (Good)|Hunting & Wildlife|Golden Eagle
+0x78072F69|Golden Eagle (Pristine)|Hunting & Wildlife|Golden Eagle
+0xCC3124FA|Golden Eagle (Ruined)|Hunting & Wildlife|Golden Eagle
+0x8F67F7ED|Golden Fox (Good)|Hunting & Wildlife|Golden Fox
+0x21DC283C|Golden Fox (Pristine)|Hunting & Wildlife|Golden Fox
+0xACC8672D|Golden Fox (Ruined)|Hunting & Wildlife|Golden Fox
+0x3E8FD52A|Golf Course Alligator (Good)|Hunting & Wildlife|Golf Course Alligator
+0xFB0A3C1E|Golf Course Alligator (Pristine)|Hunting & Wildlife|Golf Course Alligator
+0xF8A4C121|Golf Course Alligator (Ruined)|Hunting & Wildlife|Golf Course Alligator
+0xFA11EE60|Gopher Tortoise (Good)|Hunting & Wildlife|Gopher Tortoise
+0x451D01CA|Gopher Tortoise (Pristine)|Hunting & Wildlife|Gopher Tortoise
+0x45767AE1|Gopher Tortoise (Ruined)|Hunting & Wildlife|Gopher Tortoise
+0xEEEFBE1E|Gray Fox (Good)|Hunting & Wildlife|Gray Fox
+0xD94724EB|Gray Fox (Pristine)|Hunting & Wildlife|Gray Fox
+0x356B09E0|Gray Fox (Ruined)|Hunting & Wildlife|Gray Fox
+0xD812B88A|Great Blue Heron (Good)|Hunting & Wildlife|Great Blue Heron
+0xC752E146|Great Blue Heron (Pristine)|Hunting & Wildlife|Great Blue Heron
+0xDDA6E1B0|Great Blue Heron (Ruined)|Hunting & Wildlife|Great Blue Heron
+0x9574487E|Great Egret (Good)|Hunting & Wildlife|Great Egret
+0xC4780311|Great Egret (Pristine)|Hunting & Wildlife|Great Egret
+0xFDAE0DC6|Great Egret (Ruined)|Hunting & Wildlife|Great Egret
+0x55427BA0|Green Tree Frog (Good)|Hunting & Wildlife|Green Tree Frog
+0x32BADAB2|Green Tree Frog (Pristine)|Hunting & Wildlife|Green Tree Frog
+0x299674A5|Green Tree Frog (Ruined)|Hunting & Wildlife|Green Tree Frog
+0x11D67023|Gulf Coast Box Turtle (Good)|Hunting & Wildlife|Gulf Coast Box Turtle
+0x940697DD|Gulf Coast Box Turtle (Pristine)|Hunting & Wildlife|Gulf Coast Box Turtle
+0x8C2A4BB4|Gulf Coast Box Turtle (Ruined)|Hunting & Wildlife|Gulf Coast Box Turtle
+0x61A71CC2|Gulf Coast Sheep (Good)|Hunting & Wildlife|Gulf Coast Sheep
+0xB6976C1C|Gulf Coast Sheep (Pristine)|Hunting & Wildlife|Gulf Coast Sheep
+0xC8CF3F42|Gulf Coast Sheep (Ruined)|Hunting & Wildlife|Gulf Coast Sheep
+0x842C527B|Holstein Bull (Good)|Hunting & Wildlife|Holstein Bull
+0xFFF47D7F|Holstein Bull (Pristine)|Hunting & Wildlife|Holstein Bull
+0x331F9D34|Holstein Bull (Ruined)|Hunting & Wildlife|Holstein Bull
+0x0EF97238|Holstein Heifer (Good)|Hunting & Wildlife|Holstein Heifer
+0x6BA3323F|Holstein Heifer (Pristine)|Hunting & Wildlife|Holstein Heifer
+0xDD11FC12|Holstein Heifer (Ruined)|Hunting & Wildlife|Holstein Heifer
+0x917C77FE|Horse (Good)|Hunting & Wildlife|Horse
+0x53601DC7|Horse (Pristine)|Hunting & Wildlife|Horse
+0x5704D61A|Horse (Ruined)|Hunting & Wildlife|Horse
+0xA75C70B1|House Mouse (Good)|Hunting & Wildlife|House Mouse
+0x0ACA4D56|House Mouse (Pristine)|Hunting & Wildlife|House Mouse
+0xB16797A8|House Mouse (Ruined)|Hunting & Wildlife|House Mouse
+0x2FC9AE32|House Sparrow (Good)|Hunting & Wildlife|House Sparrow
+0xBAD81097|House Sparrow (Pristine)|Hunting & Wildlife|House Sparrow
+0x22160BE6|House Sparrow (Ruined)|Hunting & Wildlife|House Sparrow
+0x2D7B29B9|Housefinch (Good)|Hunting & Wildlife|Housefinch
+0x4501F96E|Housefinch (Pristine)|Hunting & Wildlife|Housefinch
+0x9CC0648C|Housefinch (Ruined)|Hunting & Wildlife|Housefinch
+0x661CB1FD|Indian Peacock (Good)|Hunting & Wildlife|Indian Peacock
+0x06F9797F|Indian Peacock (Pristine)|Hunting & Wildlife|Indian Peacock
+0xC3763A79|Indian Peacock (Ruined)|Hunting & Wildlife|Indian Peacock
+0x322B3CB7|Jumbo the Alligator (Good)|Hunting & Wildlife|Jumbo the Alligator
+0xD3AD4CFA|Jumbo the Alligator (Pristine)|Hunting & Wildlife|Jumbo the Alligator
+0xC40EF0B8|Jumbo the Alligator (Ruined)|Hunting & Wildlife|Jumbo the Alligator
+0xF8095E97|Juvenile Green Iguana (Good)|Hunting & Wildlife|Juvenile Green Iguana
+0x86669F41|Juvenile Green Iguana (Pristine)|Hunting & Wildlife|Juvenile Green Iguana
+0x300CCFBA|Juvenile Green Iguana (Ruined)|Hunting & Wildlife|Juvenile Green Iguana
+0x661D1D51|Karkinos (Good)|Hunting & Wildlife|Karkinos
+0xDE7184AA|Karkinos (Pristine)|Hunting & Wildlife|Karkinos
+0xADECD2C7|Karkinos (Ruined)|Hunting & Wildlife|Karkinos
+0x4748277B|Killdeer (Good)|Hunting & Wildlife|Killdeer
+0xEDFD4107|Killdeer (Pristine)|Hunting & Wildlife|Killdeer
+0xBDEEA936|Killdeer (Ruined)|Hunting & Wildlife|Killdeer
+0x2AD2880A|Labrador Retriever (Good)|Hunting & Wildlife|Labrador Retriever
+0x6B8EB45A|Labrador Retriever (Good) #2|Hunting & Wildlife|Labrador Retriever
+0xF3BEB433|Labrador Retriever (Good) #3|Hunting & Wildlife|Labrador Retriever
+0xF8B1F3A6|Labrador Retriever (Good) #4|Hunting & Wildlife|Labrador Retriever
+0x07EB064D|Labrador Retriever (Pristine)|Hunting & Wildlife|Labrador Retriever
+0x0F826992|Labrador Retriever (Pristine) #2|Hunting & Wildlife|Labrador Retriever
+0x17730ABB|Labrador Retriever (Pristine) #3|Hunting & Wildlife|Labrador Retriever
+0xE2B60959|Labrador Retriever (Pristine) #4|Hunting & Wildlife|Labrador Retriever
+0x67CB02BD|Labrador Retriever (Ruined)|Hunting & Wildlife|Labrador Retriever
+0x9D77F66B|Labrador Retriever (Ruined) #2|Hunting & Wildlife|Labrador Retriever
+0xCA442FC2|Labrador Retriever (Ruined) #3|Hunting & Wildlife|Labrador Retriever
+0xFDE5B051|Labrador Retriever (Ruined) #4|Hunting & Wildlife|Labrador Retriever
+0x182B6CB2|Laughing Gull (Good)|Hunting & Wildlife|Laughing Gull
+0xAE5686E6|Laughing Gull (Pristine)|Hunting & Wildlife|Laughing Gull
+0x3246432E|Laughing Gull (Ruined)|Hunting & Wildlife|Laughing Gull
+0xC4F0BE95|Leghorn Hen (Good)|Hunting & Wildlife|Leghorn Hen
+0x31C5AFF4|Leghorn Hen (Pristine)|Hunting & Wildlife|Leghorn Hen
+0xC4C0FF32|Leghorn Hen (Ruined)|Hunting & Wildlife|Leghorn Hen
+0x51C9EE0C|Leghorn Rooster (Good)|Hunting & Wildlife|Leghorn Rooster
+0x616D6B35|Leghorn Rooster (Pristine)|Hunting & Wildlife|Leghorn Rooster
+0x53840943|Leghorn Rooster (Ruined)|Hunting & Wildlife|Leghorn Rooster
+0xAFA24201|Leonida Black Bobcat (Good)|Hunting & Wildlife|Leonida Black Bobcat
+0xBFE29971|Leonida Black Bobcat (Pristine)|Hunting & Wildlife|Leonida Black Bobcat
+0xCC4B456C|Leonida Black Bobcat (Ruined)|Hunting & Wildlife|Leonida Black Bobcat
+0xA570F661|Leonida Black Panther (Good)|Hunting & Wildlife|Leonida Black Panther
+0xD44AFE72|Leonida Black Panther (Pristine)|Hunting & Wildlife|Leonida Black Panther
+0x08093524|Leonida Black Panther (Ruined)|Hunting & Wildlife|Leonida Black Panther
+0x096C6EE5|Leonida Bobcat (Good)|Hunting & Wildlife|Leonida Bobcat
+0x1B818486|Leonida Bobcat (Pristine)|Hunting & Wildlife|Leonida Bobcat
+0x8C4EEA8C|Leonida Bobcat (Ruined)|Hunting & Wildlife|Leonida Bobcat
+0x79143356|Leonida Cottonmouth (Good)|Hunting & Wildlife|Leonida Cottonmouth
+0xD66C9E94|Leonida Cottonmouth (Pristine)|Hunting & Wildlife|Leonida Cottonmouth
+0x2CBAE24A|Leonida Cottonmouth (Ruined)|Hunting & Wildlife|Leonida Cottonmouth
+0x87CDB8A7|Leonida Kingsnake (Good)|Hunting & Wildlife|Leonida Kingsnake
+0x6314B21E|Leonida Kingsnake (Pristine)|Hunting & Wildlife|Leonida Kingsnake
+0x83ED2A03|Leonida Kingsnake (Ruined)|Hunting & Wildlife|Leonida Kingsnake
+0x038FB580|Leonida Panther (Good)|Hunting & Wildlife|Leonida Panther
+0x3676B702|Leonida Panther (Pristine)|Hunting & Wildlife|Leonida Panther
+0x6C304DEC|Leonida Panther (Ruined)|Hunting & Wildlife|Leonida Panther
+0x7B39993C|Leonida Stone Crab (Good)|Hunting & Wildlife|Leonida Stone Crab
+0xF1DE6477|Leonida Stone Crab (Pristine)|Hunting & Wildlife|Leonida Stone Crab
+0xACA3CBF9|Leonida Stone Crab (Ruined)|Hunting & Wildlife|Leonida Stone Crab
+0xE4EC8C90|Leonida Wild Hen (Good)|Hunting & Wildlife|Leonida Wild Hen
+0x4086E9C5|Leonida Wild Hen (Pristine)|Hunting & Wildlife|Leonida Wild Hen
+0x7AE2B7E9|Leonida Wild Hen (Ruined)|Hunting & Wildlife|Leonida Wild Hen
+0x5C4FCAA1|Leonida Wild Tom (Good)|Hunting & Wildlife|Leonida Wild Tom
+0xA24D73CF|Leonida Wild Tom (Pristine)|Hunting & Wildlife|Leonida Wild Tom
+0x4EF89DBF|Leonida Wild Tom (Ruined)|Hunting & Wildlife|Leonida Wild Tom
+0x4665F945|Leonida Wild White Tom (Good)|Hunting & Wildlife|Leonida Wild White Tom
+0x625543AF|Leonida Wild White Tom (Pristine)|Hunting & Wildlife|Leonida Wild White Tom
+0x89DEA2DA|Leonida Wild White Tom (Ruined)|Hunting & Wildlife|Leonida Wild White Tom
+0x5CDD86A0|Magnificent Frigatebird (Good)|Hunting & Wildlife|Magnificent Frigatebird
+0xDDB1CFF3|Magnificent Frigatebird (Pristine)|Hunting & Wildlife|Magnificent Frigatebird
+0xC2AC452D|Magnificent Frigatebird (Ruined)|Hunting & Wildlife|Magnificent Frigatebird
+0x68EF7C9A|Maltese (Good)|Hunting & Wildlife|Maltese
+0xA15F1C25|Maltese (Good) #2|Hunting & Wildlife|Maltese
+0x3D448996|Maltese (Pristine)|Hunting & Wildlife|Maltese
+0x4ADA1A8A|Maltese (Pristine) #2|Hunting & Wildlife|Maltese
+0xF2014DF6|Maltese (Ruined)|Hunting & Wildlife|Maltese
+0xF7DCAB3F|Maltese (Ruined) #2|Hunting & Wildlife|Maltese
+0x7DA7F0B3|Marsh Rabbit (Good)|Hunting & Wildlife|Marsh Rabbit
+0x33312427|Marsh Rabbit (Pristine)|Hunting & Wildlife|Marsh Rabbit
+0x636FB5C4|Marsh Rabbit (Ruined)|Hunting & Wildlife|Marsh Rabbit
+0x0159B8A4|Monk Parakeet (Good)|Hunting & Wildlife|Monk Parakeet
+0x8A95548B|Monk Parakeet (Pristine)|Hunting & Wildlife|Monk Parakeet
+0x6DB472B5|Monk Parakeet (Ruined)|Hunting & Wildlife|Monk Parakeet
+0x3380BA6B|Mosaic Mottled Duck (Good)|Hunting & Wildlife|Mosaic Mottled Duck
+0x5ED4FE5F|Mosaic Mottled Duck (Pristine)|Hunting & Wildlife|Mosaic Mottled Duck
+0xDD76B36D|Mosaic Mottled Duck (Ruined)|Hunting & Wildlife|Mosaic Mottled Duck
+0xB83DD765|Mottled Duck (Good)|Hunting & Wildlife|Mottled Duck
+0xBD484D48|Mottled Duck (Pristine)|Hunting & Wildlife|Mottled Duck
+0x49A1A0E6|Mottled Duck (Ruined)|Hunting & Wildlife|Mottled Duck
+0xC9E2A79C|Mutated Duck (Good)|Hunting & Wildlife|Mutated Duck
+0xCE5F3BCA|Mutated Duck (Pristine)|Hunting & Wildlife|Mutated Duck
+0xD4618156|Mutated Duck (Ruined)|Hunting & Wildlife|Mutated Duck
+0x269AF734|Mutated Gull (Good)|Hunting & Wildlife|Mutated Gull
+0x809DC0E5|Mutated Gull (Pristine)|Hunting & Wildlife|Mutated Gull
+0xCAD2D00F|Mutated Gull (Ruined)|Hunting & Wildlife|Mutated Gull
+0xB3694F4D|Mutated Pelican (Good)|Hunting & Wildlife|Mutated Pelican
+0x94B9F2AC|Mutated Pelican (Pristine)|Hunting & Wildlife|Mutated Pelican
+0xCEFFD976|Mutated Pelican (Ruined)|Hunting & Wildlife|Mutated Pelican
+0xD8128EE1|New World Oriole (Good)|Hunting & Wildlife|New World Oriole
+0x7E4C38FB|New World Oriole (Pristine)|Hunting & Wildlife|New World Oriole
+0x1DE2929D|New World Oriole (Ruined)|Hunting & Wildlife|New World Oriole
+0x95006FC5|Nile Monitor (Good)|Hunting & Wildlife|Nile Monitor
+0x63FA4B11|Nile Monitor (Pristine)|Hunting & Wildlife|Nile Monitor
+0xD2BE1EEB|Nile Monitor (Ruined)|Hunting & Wildlife|Nile Monitor
+0x65F4FC6E|Nine-Banded Armadillo (Good)|Hunting & Wildlife|Nine-Banded Armadillo
+0x173F20C9|Nine-Banded Armadillo (Pristine)|Hunting & Wildlife|Nine-Banded Armadillo
+0xD9F7FD32|Nine-Banded Armadillo (Ruined)|Hunting & Wildlife|Nine-Banded Armadillo
+0x871A26E1|North American River Otter (Good)|Hunting & Wildlife|North American River Otter
+0x72A41D15|North American River Otter (Pristine)|Hunting & Wildlife|North American River Otter
+0x999B5F07|North American River Otter (Ruined)|Hunting & Wildlife|North American River Otter
+0xF14B782D|Northern Albino Raccoon (Good)|Hunting & Wildlife|Northern Albino Raccoon
+0x053BD42A|Northern Albino Raccoon (Pristine)|Hunting & Wildlife|Northern Albino Raccoon
+0x4559B740|Northern Albino Raccoon (Ruined)|Hunting & Wildlife|Northern Albino Raccoon
+0xE29743D5|Northern Black Coyote (Good)|Hunting & Wildlife|Northern Black Coyote
+0xF73807F3|Northern Black Coyote (Pristine)|Hunting & Wildlife|Northern Black Coyote
+0x11A568E2|Northern Black Coyote (Ruined)|Hunting & Wildlife|Northern Black Coyote
+0xFC2E5E5B|Northern Cardinal (Good)|Hunting & Wildlife|Northern Cardinal
+0x71890B93|Northern Cardinal (Pristine)|Hunting & Wildlife|Northern Cardinal
+0x09820BF0|Northern Cardinal (Ruined)|Hunting & Wildlife|Northern Cardinal
+0x4E1152EF|Northern Coyote (Good)|Hunting & Wildlife|Northern Coyote
+0xE2356A5D|Northern Coyote (Pristine)|Hunting & Wildlife|Northern Coyote
+0xDA7F42BF|Northern Coyote (Ruined)|Hunting & Wildlife|Northern Coyote
+0xA8B5319E|Northern Gannet (Good)|Hunting & Wildlife|Northern Gannet
+0x30368055|Northern Gannet (Pristine)|Hunting & Wildlife|Northern Gannet
+0x84A54796|Northern Gannet (Ruined)|Hunting & Wildlife|Northern Gannet
+0x29801686|Northern Mockingbird (Good)|Hunting & Wildlife|Northern Mockingbird
+0xCBC692DC|Northern Mockingbird (Pristine)|Hunting & Wildlife|Northern Mockingbird
+0x49E0CA79|Northern Mockingbird (Ruined)|Hunting & Wildlife|Northern Mockingbird
+0x948803E3|Northern Raccoon (Good)|Hunting & Wildlife|Northern Raccoon
+0xD20B64E9|Northern Raccoon (Pristine)|Hunting & Wildlife|Northern Raccoon
+0x25A6422B|Northern Raccoon (Ruined)|Hunting & Wildlife|Northern Raccoon
+0xE5AF5BBB|Northern Silver Coyote (Good)|Hunting & Wildlife|Northern Silver Coyote
+0x92337282|Northern Silver Coyote (Pristine)|Hunting & Wildlife|Northern Silver Coyote
+0xE744EEB5|Northern Silver Coyote (Ruined)|Hunting & Wildlife|Northern Silver Coyote
+0xCC2DF1A9|Nutria (Good)|Hunting & Wildlife|Nutria
+0x1464EC4F|Nutria (Pristine)|Hunting & Wildlife|Nutria
+0x418358A9|Nutria (Ruined)|Hunting & Wildlife|Nutria
+0x60AD292B|Orchard Oriole (Good)|Hunting & Wildlife|Orchard Oriole
+0x9A54F91B|Orchard Oriole (Pristine)|Hunting & Wildlife|Orchard Oriole
+0xF137D28A|Orchard Oriole (Ruined)|Hunting & Wildlife|Orchard Oriole
+0xBA2CCAEA|Pekin Duck (Good)|Hunting & Wildlife|Pekin Duck
+0x1FC67D87|Pekin Duck (Pristine)|Hunting & Wildlife|Pekin Duck
+0xA0551A82|Pekin Duck (Ruined)|Hunting & Wildlife|Pekin Duck
+0x675F954B|Peregrine Falcon (Good)|Hunting & Wildlife|Peregrine Falcon
+0xFA7E463F|Peregrine Falcon (Pristine)|Hunting & Wildlife|Peregrine Falcon
+0x349C6E7A|Peregrine Falcon (Ruined)|Hunting & Wildlife|Peregrine Falcon
+0x230CD064|Piebald Whitetail Buck (Good)|Hunting & Wildlife|Piebald Whitetail Buck
+0xAB8E7B8F|Piebald Whitetail Buck (Pristine)|Hunting & Wildlife|Piebald Whitetail Buck
+0x4C317B63|Piebald Whitetail Buck (Ruined)|Hunting & Wildlife|Piebald Whitetail Buck
+0x4A760078|Polar Bear (Good)|Hunting & Wildlife|Polar Bear
+0x72F5A84C|Polar Bear (Pristine)|Hunting & Wildlife|Polar Bear
+0x62A3DF50|Polar Bear (Ruined)|Hunting & Wildlife|Polar Bear
+0xF1BB0EFA|Purple Gallinule (Good)|Hunting & Wildlife|Purple Gallinule
+0x5F01EFD9|Purple Gallinule (Pristine)|Hunting & Wildlife|Purple Gallinule
+0xC06D9504|Purple Gallinule (Ruined)|Hunting & Wildlife|Purple Gallinule
+0x0C835E5A|Red-Bellied Woodpecker (Good)|Hunting & Wildlife|Red-Bellied Woodpecker
+0x8B1C9C35|Red-Bellied Woodpecker (Pristine)|Hunting & Wildlife|Red-Bellied Woodpecker
+0xB433A1D9|Red-Bellied Woodpecker (Ruined)|Hunting & Wildlife|Red-Bellied Woodpecker
+0x5A160776|Red-Cockaded Woodpecker (Good)|Hunting & Wildlife|Red-Cockaded Woodpecker
+0x1847FA5D|Red-Cockaded Woodpecker (Pristine)|Hunting & Wildlife|Red-Cockaded Woodpecker
+0x6972EF55|Red-Cockaded Woodpecker (Ruined)|Hunting & Wildlife|Red-Cockaded Woodpecker
+0xF60165B3|Red-Crowned Parrot (Good)|Hunting & Wildlife|Red-Crowned Parrot
+0x91D15854|Red-Crowned Parrot (Pristine)|Hunting & Wildlife|Red-Crowned Parrot
+0xB9F59561|Red-Crowned Parrot (Ruined)|Hunting & Wildlife|Red-Crowned Parrot
+0x9D2E38C2|Red-Shouldered Hawk (Good)|Hunting & Wildlife|Red-Shouldered Hawk
+0xAF6D5E0A|Red-Shouldered Hawk (Pristine)|Hunting & Wildlife|Red-Shouldered Hawk
+0x3391AB1E|Red-Shouldered Hawk (Ruined)|Hunting & Wildlife|Red-Shouldered Hawk
+0x32FFA2E0|Red-Tailed Hawk (Good)|Hunting & Wildlife|Red-Tailed Hawk
+0x892958DF|Red-Tailed Hawk (Pristine)|Hunting & Wildlife|Red-Tailed Hawk
+0x29B9E837|Red-Tailed Hawk (Ruined)|Hunting & Wildlife|Red-Tailed Hawk
+0xED979774|Rhesus Macaque (Good)|Hunting & Wildlife|Rhesus Macaque
+0xD2924BE0|Rhesus Macaque (Pristine)|Hunting & Wildlife|Rhesus Macaque
+0x79090918|Rhesus Macaque (Ruined)|Hunting & Wildlife|Rhesus Macaque
+0xCB8CF0B7|Rock Pigeon (Good)|Hunting & Wildlife|Rock Pigeon
+0xB4B52227|Rock Pigeon (Pristine)|Hunting & Wildlife|Rock Pigeon
+0xC79EF18A|Rock Pigeon (Ruined)|Hunting & Wildlife|Rock Pigeon
+0x0AA3D286|Roseate Spoonbill (Good)|Hunting & Wildlife|Roseate Spoonbill
+0x1C890878|Roseate Spoonbill (Pristine)|Hunting & Wildlife|Roseate Spoonbill
+0x00014CF8|Roseate Spoonbill (Ruined)|Hunting & Wildlife|Roseate Spoonbill
+0x3CF0F699|Rottweiler (Good)|Hunting & Wildlife|Rottweiler
+0x74F1C68C|Rottweiler (Good) #2|Hunting & Wildlife|Rottweiler
+0xB04CD4A1|Rottweiler (Good) #3|Hunting & Wildlife|Rottweiler
+0x3ECBFD63|Rottweiler (Pristine)|Hunting & Wildlife|Rottweiler
+0x7F98D212|Rottweiler (Pristine) #2|Hunting & Wildlife|Rottweiler
+0xBDD92939|Rottweiler (Pristine) #3|Hunting & Wildlife|Rottweiler
+0x759183A7|Rottweiler (Ruined)|Hunting & Wildlife|Rottweiler
+0xA9CC4B87|Rottweiler (Ruined) #2|Hunting & Wildlife|Rottweiler
+0xBBED0C5A|Rottweiler (Ruined) #3|Hunting & Wildlife|Rottweiler
+0x75FBC9D2|Round-Tailed Muskrat (Good)|Hunting & Wildlife|Round-Tailed Muskrat
+0xB8B10B61|Round-Tailed Muskrat (Pristine)|Hunting & Wildlife|Round-Tailed Muskrat
+0x64111107|Round-Tailed Muskrat (Ruined)|Hunting & Wildlife|Round-Tailed Muskrat
+0x735AE34E|Sanderling (Good)|Hunting & Wildlife|Sanderling
+0x79F28E31|Sanderling (Pristine)|Hunting & Wildlife|Sanderling
+0xB9CC03AC|Sanderling (Ruined)|Hunting & Wildlife|Sanderling
+0x8DF880FE|Scarlett Macaw (Good)|Hunting & Wildlife|Scarlett Macaw
+0xEBBA5B70|Scarlett Macaw (Pristine)|Hunting & Wildlife|Scarlett Macaw
+0x09DD4E2D|Scarlett Macaw (Ruined)|Hunting & Wildlife|Scarlett Macaw
+0xF6CA20BE|Scrub Jay (Good)|Hunting & Wildlife|Scrub Jay
+0xC302F3EB|Scrub Jay (Pristine)|Hunting & Wildlife|Scrub Jay
+0xE22320A4|Scrub Jay (Ruined)|Hunting & Wildlife|Scrub Jay
+0xF760A65E|Snapping Turtle (Good)|Hunting & Wildlife|Snapping Turtle
+0x3A35A301|Snapping Turtle (Pristine)|Hunting & Wildlife|Snapping Turtle
+0xDB22ABD2|Snapping Turtle (Ruined)|Hunting & Wildlife|Snapping Turtle
+0x8A56500B|Softshell Turtle (Good)|Hunting & Wildlife|Softshell Turtle
+0xD038A801|Softshell Turtle (Pristine)|Hunting & Wildlife|Softshell Turtle
+0x32A8C832|Softshell Turtle (Ruined)|Hunting & Wildlife|Softshell Turtle
+0x30942078|Soot-Spotted Cottontail Rabbit (Good)|Hunting & Wildlife|Soot-Spotted Cottontail Rabbit
+0x6B60B454|Soot-Spotted Cottontail Rabbit (Pristine)|Hunting & Wildlife|Soot-Spotted Cottontail Rabbit
+0x6023F867|Soot-Spotted Cottontail Rabbit (Ruined)|Hunting & Wildlife|Soot-Spotted Cottontail Rabbit
+0x43A0E625|Southern Leopard Frog (Good)|Hunting & Wildlife|Southern Leopard Frog
+0x5BE830A7|Southern Leopard Frog (Pristine)|Hunting & Wildlife|Southern Leopard Frog
+0x8CEEF694|Southern Leopard Frog (Ruined)|Hunting & Wildlife|Southern Leopard Frog
+0xDC993929|Southern Toad (Good)|Hunting & Wildlife|Southern Toad
+0xE2BE53FD|Southern Toad (Pristine)|Hunting & Wildlife|Southern Toad
+0x0CFC032F|Southern Toad (Ruined)|Hunting & Wildlife|Southern Toad
+0x9D46DDCD|Spectacled Caiman (Good)|Hunting & Wildlife|Spectacled Caiman
+0xB9545B53|Spectacled Caiman (Pristine)|Hunting & Wildlife|Spectacled Caiman
+0x8E3E0B4D|Spectacled Caiman (Ruined)|Hunting & Wildlife|Spectacled Caiman
+0xD34D66A4|Spot-Breasted Oriole (Good)|Hunting & Wildlife|Spot-Breasted Oriole
+0xB24E671E|Spot-Breasted Oriole (Pristine)|Hunting & Wildlife|Spot-Breasted Oriole
+0x88403760|Spot-Breasted Oriole (Ruined)|Hunting & Wildlife|Spot-Breasted Oriole
+0xE79AAD68|Spotted Sandpiper (Good)|Hunting & Wildlife|Spotted Sandpiper
+0x4F40563C|Spotted Sandpiper (Pristine)|Hunting & Wildlife|Spotted Sandpiper
+0x955D982A|Spotted Sandpiper (Ruined)|Hunting & Wildlife|Spotted Sandpiper
+0xAB6C1985|Spotted Wild Boar (Good)|Hunting & Wildlife|Spotted Wild Boar
+0x80EA8646|Spotted Wild Boar (Pristine)|Hunting & Wildlife|Spotted Wild Boar
+0x1B136009|Spotted Wild Boar (Ruined)|Hunting & Wildlife|Spotted Wild Boar
+0x616C52C0|Standard Poodle (Good)|Hunting & Wildlife|Standard Poodle
+0x63ACBA32|Standard Poodle (Good) #2|Hunting & Wildlife|Standard Poodle
+0x20BA1C23|Standard Poodle (Pristine)|Hunting & Wildlife|Standard Poodle
+0x6DFA96F9|Standard Poodle (Pristine) #2|Hunting & Wildlife|Standard Poodle
+0x4DF57D36|Standard Poodle (Ruined)|Hunting & Wildlife|Standard Poodle
+0xC5A32AAA|Standard Poodle (Ruined) #2|Hunting & Wildlife|Standard Poodle
+0x4B0FC783|Super Red Iguana (Good)|Hunting & Wildlife|Super Red Iguana
+0x08F159F4|Super Red Iguana (Pristine)|Hunting & Wildlife|Super Red Iguana
+0x6392773C|Super Red Iguana (Ruined)|Hunting & Wildlife|Super Red Iguana
+0x32B530C7|Tricolored Heron (Good)|Hunting & Wildlife|Tricolored Heron
+0xBF3680C5|Tricolored Heron (Pristine)|Hunting & Wildlife|Tricolored Heron
+0xC9204318|Tricolored Heron (Ruined)|Hunting & Wildlife|Tricolored Heron
+0xF7BF525B|Trumpeter Swan (Good)|Hunting & Wildlife|Trumpeter Swan
+0x0BD20141|Trumpeter Swan (Pristine)|Hunting & Wildlife|Trumpeter Swan
+0xB4B6CB4A|Trumpeter Swan (Ruined)|Hunting & Wildlife|Trumpeter Swan
+0x7F3C706F|Turkey Vulture (Good)|Hunting & Wildlife|Turkey Vulture
+0xD66E5693|Turkey Vulture (Pristine)|Hunting & Wildlife|Turkey Vulture
+0x30E48E8D|Turkey Vulture (Ruined)|Hunting & Wildlife|Turkey Vulture
+0x440E0AD1|Unique Alligator (Good)|Hunting & Wildlife|Unique Alligator
+0x2D531DAF|Unique Alligator (Pristine)|Hunting & Wildlife|Unique Alligator
+0x069B06B6|Unique Alligator (Ruined)|Hunting & Wildlife|Unique Alligator
+0x05F42C33|Unique Bear (Good)|Hunting & Wildlife|Unique Bear
+0x5A01468D|Unique Bear (Pristine)|Hunting & Wildlife|Unique Bear
+0xE96D377B|Unique Bear (Ruined)|Hunting & Wildlife|Unique Bear
+0x6E0569A3|Unique Boar (Good)|Hunting & Wildlife|Unique Boar
+0xB37B58CB|Unique Boar (Pristine)|Hunting & Wildlife|Unique Boar
+0xDBD5E588|Unique Boar (Ruined)|Hunting & Wildlife|Unique Boar
+0x2DAAD74E|Unique Coyote (Good)|Hunting & Wildlife|Unique Coyote
+0x8136266C|Unique Coyote (Pristine)|Hunting & Wildlife|Unique Coyote
+0x443A8E19|Unique Coyote (Ruined)|Hunting & Wildlife|Unique Coyote
+0x842DAA30|Unique Crocodile (Good)|Hunting & Wildlife|Unique Crocodile
+0x8F4972F5|Unique Crocodile (Pristine)|Hunting & Wildlife|Unique Crocodile
+0x2A103E5E|Unique Crocodile (Ruined)|Hunting & Wildlife|Unique Crocodile
+0xB7F0046F|Unique Deer (Good)|Hunting & Wildlife|Unique Deer
+0x74E81F6B|Unique Deer (Pristine)|Hunting & Wildlife|Unique Deer
+0x837E8BF1|Unique Deer (Ruined)|Hunting & Wildlife|Unique Deer
+0xE5FC56D3|Unique Fox (Good)|Hunting & Wildlife|Unique Fox
+0xB4C09BBE|Unique Fox (Pristine)|Hunting & Wildlife|Unique Fox
+0x16561AB5|Unique Fox (Ruined)|Hunting & Wildlife|Unique Fox
+0xC424E7DA|Unique Panther (Good)|Hunting & Wildlife|Unique Panther
+0x997B218D|Unique Panther (Pristine)|Hunting & Wildlife|Unique Panther
+0x6EA164AB|Unique Panther (Ruined)|Hunting & Wildlife|Unique Panther
+0x3B65BA35|Western Osprey (Good)|Hunting & Wildlife|Western Osprey
+0xA1CB619F|Western Osprey (Pristine)|Hunting & Wildlife|Western Osprey
+0x24AEAAD1|Western Osprey (Ruined)|Hunting & Wildlife|Western Osprey
+0x29F8A4B6|White Pelican (Good)|Hunting & Wildlife|White Pelican
+0x36790A9F|White Pelican (Pristine)|Hunting & Wildlife|White Pelican
+0x4D84504F|White Pelican (Ruined)|Hunting & Wildlife|White Pelican
+0x3CA65183|White River Otter (Good)|Hunting & Wildlife|White River Otter
+0x78A0F8D9|White River Otter (Pristine)|Hunting & Wildlife|White River Otter
+0x478C29EF|White River Otter (Ruined)|Hunting & Wildlife|White River Otter
+0x548A74A3|Whitetail Buck (Good)|Hunting & Wildlife|Whitetail Buck
+0x1384C816|Whitetail Buck (Pristine)|Hunting & Wildlife|Whitetail Buck
+0xEB66AEBD|Whitetail Buck (Ruined)|Hunting & Wildlife|Whitetail Buck
+0x81CD863A|Whitetail Doe (Good)|Hunting & Wildlife|Whitetail Doe
+0x8595D1DC|Whitetail Doe (Pristine)|Hunting & Wildlife|Whitetail Doe
+0xBAB4BCEB|Whitetail Doe (Ruined)|Hunting & Wildlife|Whitetail Doe
+0xC6265909|Whooping Crane (Good)|Hunting & Wildlife|Whooping Crane
+0x6FFE8280|Whooping Crane (Pristine)|Hunting & Wildlife|Whooping Crane
+0xFFF1C04B|Whooping Crane (Ruined)|Hunting & Wildlife|Whooping Crane
+0x538E7429|Wild Boar (Good)|Hunting & Wildlife|Wild Boar
+0x4C65DBE6|Wild Boar (Pristine)|Hunting & Wildlife|Wild Boar
+0x13C07312|Wild Boar (Ruined)|Hunting & Wildlife|Wild Boar
+0x28947E5F|Wood Stork (Good)|Hunting & Wildlife|Wood Stork
+0x2C3B15A8|Wood Stork (Pristine)|Hunting & Wildlife|Wood Stork
+0x894F4DDC|Wood Stork (Ruined)|Hunting & Wildlife|Wood Stork
+0x2A282091|Yellow-Crested Cockatoo (Good)|Hunting & Wildlife|Yellow-Crested Cockatoo
+0x8DF6CFBE|Yellow-Crested Cockatoo (Pristine)|Hunting & Wildlife|Yellow-Crested Cockatoo
+0xB5C6814B|Yellow-Crested Cockatoo (Ruined)|Hunting & Wildlife|Yellow-Crested Cockatoo
+0x745BED9C|Yorkshire Terrier (Good)|Hunting & Wildlife|Yorkshire Terrier
+0x8C1E8596|Yorkshire Terrier (Good) #2|Hunting & Wildlife|Yorkshire Terrier
+0x45C2B7AE|Yorkshire Terrier (Pristine)|Hunting & Wildlife|Yorkshire Terrier
+0x8F8DB036|Yorkshire Terrier (Pristine) #2|Hunting & Wildlife|Yorkshire Terrier
+0x0E6B2292|Yorkshire Terrier (Ruined)|Hunting & Wildlife|Yorkshire Terrier
+0x50D07D1E|Yorkshire Terrier (Ruined) #2|Hunting & Wildlife|Yorkshire Terrier
+
+# Supplies & Salvage
+0x6CC40F2C|Airbag|Supplies & Salvage|
+0x25AE7E2E|Alabaster Paint|Supplies & Salvage|
+0x09B0EC87|Bag of Drugs|Supplies & Salvage|
+0xF772480A|Bag of Drugs #2|Supplies & Salvage|
+0xE03C56BA|Car Battery|Supplies & Salvage|
+0x92E263E5|Coolant|Supplies & Salvage|
+0x22E270EF|Document Tube|Supplies & Salvage|
+0x9CE8D88D|Engine Oil|Supplies & Salvage|
+0x8DF809C7|Fertilizer|Supplies & Salvage|
+0x0043FA87|Fuel|Supplies & Salvage|
+0xB9118460|Grocery Bag|Supplies & Salvage|
+0x2D3B4F13|Handbag|Supplies & Salvage|
+0xE31BB532|Hardware|Supplies & Salvage|
+0xE7E30298|Mist Gray Paint|Supplies & Salvage|
+0xAF8C8D6D|Propane|Supplies & Salvage|
+0xE3248CD4|Propane Tank|Supplies & Salvage|
+0xF8A4A41B|Regal Blue Paint|Supplies & Salvage|
+0x6DD5A792|Stash Bag of Cash|Supplies & Salvage|
+0x49128045|Stash Bag of Narcotics|Supplies & Salvage|
+0x9A821808|Tub of Chemicals|Supplies & Salvage|
+
+# Hidden & Unused
+0x4C3A3065|Unnamed Consumable 1|Hidden & Unused|
+0xB04826AD|Unnamed Consumable 2|Hidden & Unused|
+0xC6D70677|Unnamed Consumable 3|Hidden & Unused|
+0xCFA0513A|Unnamed Consumable 4|Hidden & Unused|
+0x075E9769|Unnamed Document 1|Hidden & Unused|
+0x2413A45E|Unnamed Document 2|Hidden & Unused|
+0x2F610EEF|Unnamed Document 3|Hidden & Unused|
+0x3B419EE6|Unnamed Document 4|Hidden & Unused|
+0x3C157F76|Unnamed Document 5|Hidden & Unused|
+0x5A4C3D43|Unnamed Document 6|Hidden & Unused|
+0x6ABDDE26|Unnamed Document 7|Hidden & Unused|
+0x8035A8D9|Unnamed Document 8|Hidden & Unused|
+0x82EB0D24|Unnamed Document 9|Hidden & Unused|
+0x8352C629|Unnamed Document 10|Hidden & Unused|
+0x9DAAEB85|Unnamed Document 11|Hidden & Unused|
+0xA92FDB0D|Unnamed Document 12|Hidden & Unused|
+0xAD3B127E|Unnamed Document 13|Hidden & Unused|
+0xC617937C|Unnamed Document 14|Hidden & Unused|
+0xD84A37E1|Unnamed Document 15|Hidden & Unused|
+0xDB37CB97|Unnamed Document 16|Hidden & Unused|
+0xF17A6A41|Unnamed Document 17|Hidden & Unused|
+0x1D212B37|Unnamed Loot 1|Hidden & Unused|
+0x3E0C42F6|Unnamed Loot 2|Hidden & Unused|
+0x9E86B6B5|Unnamed Loot 3|Hidden & Unused|
+0xA7F4187B|Unnamed Loot 4|Hidden & Unused|
+0xE9B7B1C7|Unnamed Loot 5|Hidden & Unused|
+0x0780158E|Unnamed Relic 1|Hidden & Unused|
+0x09FEF24A|Unnamed Relic 2|Hidden & Unused|
+0x0A9FB112|Unnamed Relic 3|Hidden & Unused|
+0x192F4DBC|Unnamed Relic 4|Hidden & Unused|
+0x2165B1A0|Unnamed Relic 5|Hidden & Unused|
+0x31D2E670|Unnamed Relic 6|Hidden & Unused|
+0x4102D558|Unnamed Relic 7|Hidden & Unused|
+0x4B9CE64E|Unnamed Relic 8|Hidden & Unused|
+0x4C16303A|Unnamed Relic 9|Hidden & Unused|
+0x4F1B0C8B|Unnamed Relic 10|Hidden & Unused|
+0x5FB07737|Unnamed Relic 11|Hidden & Unused|
+0x71932370|Unnamed Relic 12|Hidden & Unused|
+0x7B0035A5|Unnamed Relic 13|Hidden & Unused|
+0x9D378023|Unnamed Relic 14|Hidden & Unused|
+0xA7038922|Unnamed Relic 15|Hidden & Unused|
+0xBCDAE87B|Unnamed Relic 16|Hidden & Unused|
+0xE25F6CC1|Unnamed Relic 17|Hidden & Unused|
+0x27316890|Unnamed Story Item 1|Hidden & Unused|
+0xCF9DE583|Unnamed Story Item 2|Hidden & Unused|
+0x012A6404|Unnamed Tool 1|Hidden & Unused|
+0x2CEBBB86|Unnamed Tool 2|Hidden & Unused|
+0xB84A523D|Unnamed Tool 3|Hidden & Unused|
+0xE065DBFB|Unnamed Tool 4|Hidden & Unused|
+0xE5D7AD5F|Unnamed Tool 5|Hidden & Unused|
+0x2D4E4656|Unnamed Valuable 1|Hidden & Unused|
+0x1AEA9365|Unnamed Voucher 1|Hidden & Unused|
+0x35F2E4F3|Unnamed Voucher 2|Hidden & Unused|
+0x8F9CA2BC|Unnamed Voucher 3|Hidden & Unused|
+0xA2BFE70A|Unnamed Voucher 4|Hidden & Unused|
+0xB746FE3B|Unnamed Voucher 5|Hidden & Unused|
+0xBD68BA40|Unnamed Voucher 6|Hidden & Unused|
+0xEEC1D4F2|Unnamed Voucher 7|Hidden & Unused|
+0xFBDE4412|Unnamed Voucher 8|Hidden & Unused|
+0xFC39A6DB|Unnamed Voucher 9|Hidden & Unused|

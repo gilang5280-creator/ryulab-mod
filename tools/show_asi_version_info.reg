@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; Show version info (description, version, publisher, copyright) in Explorer's Properties > Details for .asi files.
+; Windows reads it only for .dll, .exe, .sys, .ocx, .cpl and .rll unless an extension is registered here.
+; This points .asi at Windows' own version reader (the same one .dll files use). For this PC only; needs admin.
+; To undo: delete the key below in regedit.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\PropertySystem\PropertyHandlers\.asi]
+@="{66742402-F9B9-11D1-A202-0000F81FEDEE}"

@@ -1,0 +1,328 @@
+# model	texture	name64	size	format	tile	codec(0x20 zlib,0x1c BCPack-BC7)	chunk file offset	stored bytes	match
+emerus	GRID_SML_L_VEH_EMERUS	bb19b32e7e3ee2f5	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x24722100	stored=106240	direct
+furia	GRID_SML_L_VEH_FURIA	873bb9be58b1f5f7	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1a834000	stored=104960	direct
+tempesta	GRID_SML_L_VEH_TEMPESTA	853c533a000297c5	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1a2ef000	stored=106496	direct
+thrax	GRID_SML_L_VEH_THRAX	28c4c20d17bacb7f	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x8025a00	stored=106240	direct
+vitello	GRID_SML_L_VEH_VITELLO	f58a649e2e0d28e3	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x3033d000	stored=106496	direct
+zorrusso	GRID_SML_L_VEH_ZORRUSSO	2e50f6b872d2a33b	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x93cd900	stored=105984	direct
+coquette4	GRID_SML_L_VEH_COQUETTE4	17f8f577dafcd23b	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x4b52500	stored=107008	direct
+banshee	GRID_SML_L_VEH_BANSHEE	9678230fe6c3d7a9	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1d45ba00	stored=105728	direct
+carbonizzare	GRID_SML_L_VEH_CARBONIZZARE	b5d0341ee4172cf3	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x234a0900	stored=105472	direct
+comet7	GRID_SML_L_VEH_COMET7_EXCON_MOTEL_SALTON_PRESET1	a994ec7e1dcb1cec	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x20ffe000	stored=104448	preset
+cometretro	GRID_SML_L_VEH_COMET_RETRO	b2169b2a71f6d359	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x22a4c000	stored=103936	fuzzy
+coquette	GRID_SML_L_VEH_COQUETTE	87f4ce6a6418b95e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1aa23400	stored=105728	direct
+elegy	GRID_SML_L_VEH_ELEGY	1d8d36576c77b53f	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x5eac000	stored=103936	direct
+growler	GRID_SML_L_VEH_GROWLER	e493f173e8cf0d15	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2cca4400	stored=105472	direct
+italirsx	GRID_SML_L_VEH_ITALI_RSX	a491a453bc5e0d15	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1fe58c00	stored=107520	fuzzy
+jugular	GRID_SML_L_VEH_JUGULAR	bd826844dc65723a	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x25018c00	stored=103424	direct
+neon	GRID_SML_L_VEH_NEON	1dd60a0adf98ebe1	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x5f3cb00	stored=107776	direct
+cheetah2	GRID_SML_L_VEH_CHEETAH2	3e135f3f74f00dc4	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xc6e0000	stored=106496	direct
+coquette2	GRID_SML_L_VEH_COQUETTE2	a6a22e3347a558b6	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2066d400	stored=105472	direct
+devanity	GRID_SML_L_VEH_DEVANITY	6f1688521f0494cb	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x161ff500	stored=105216	direct
+impaler6	GRID_SML_L_VEH_IMPALER6	69f4f05f23ec664e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x153d3300	stored=105728	direct
+infernus2	GRID_SML_L_VEH_INFERNUS2	8b60dce962589e28	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1b5ab600	stored=105984	direct
+lasso	GRID_SML_L_VEH_LASSO	18a79b369f4af4c2	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x4e17400	stored=102912	direct
+mambagt	GRID_SML_L_VEH_MAMBAGT	a347dca7cd8948ce	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1fa61700	stored=104704	direct
+manana	GRID_SML_L_VEH_MANANA	83d3cbf4ffa1291a	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x19ea3000	stored=105216	direct
+parkland	GRID_SML_L_VEH_PARKLAND	d73e4b47e6268620	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2a2cb000	stored=104960	direct
+sentinelclassic2	GRID_SML_L_VEH_SENTINELCLASSIC2	d75b81c62f6a350f	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2a2e4a00	stored=104192	direct
+stanier55	GRID_SML_L_VEH_STANIER55	2c0fb1b1206440c4	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x8dc7500	stored=109312	direct
+sungrazer	GRID_SML_L_VEH_SUNGRAZER	023c1a15ea019a24	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x7ff200	stored=104192	direct
+woodland	GRID_SML_L_VEH_WOODLAND	82aa28447aa0a0a7	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1985f500	stored=105216	direct
+wymankitcar	GRID_SML_L_VEH_WYMAN_KITCAR	cee835474b3fe2dc	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2886f600	stored=104960	fuzzy
+buccaneer	GRID_SML_L_VEH_BUCCANEER	c1770b2c34d20bcc	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x25b76100	stored=105216	direct
+chino	GRID_SML_L_VEH_CHINO	fcb93d9e4bc7ca87	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x31cb8000	stored=105216	direct
+deviant	GRID_SML_L_VEH_DEVIANT	b3de70322eb43d6f	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x22ff0200	stored=105984	direct
+dominator	GRID_SML_L_VEH_DOMINATOR	7821029302eebfbf	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1796b200	stored=105984	direct
+dominator9	GRID_SML_L_VEH_DOMINATOR9	0af4efb6c20a0e02	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x212d300	stored=105728	direct
+dominatorclassic	GRID_SML_L_VEH_DOMINATORCLASSIC	73e72509f3601bfb	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x16f35600	stored=104960	direct
+gauntlet4	GRID_SML_L_VEH_GAUNTLET4	85de1b8a2d8dd8f8	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1a429300	stored=105728	direct
+gauntlet5	GRID_SML_L_VEH_GAUNTLET5_EXCON_SHIPPINGCONTAINER_PRESET1	9a76702c6ecb1be5	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1df15000	stored=103424	preset
+phoenix	GRID_SML_L_VEH_PHOENIX	18eaa9cc84132056	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x4f05000	stored=104960	direct
+ruiner	GRID_SML_L_VEH_RUINER	59dc9ebd26985f11	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x11da3800	stored=104448	direct
+stallion	GRID_SML_L_VEH_STALLION	534f0124a16be9dc	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x106d9000	stored=106496	direct
+transgressor	GRID_SML_L_VEH_TRANSGRESSOR	5a6dc0a74c993307	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x11f42900	stored=108288	direct
+tulip	GRID_SML_L_VEH_TULIP	376e3d8b79810991	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xb260000	stored=105472	direct
+tulip2	GRID_SML_L_VEH_TULIP2_CMP_S4S_IMPORTGARAGE_PRESET01	c66b22908d366f2c	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x26e78900	stored=104448	preset
+vamos	GRID_SML_L_VEH_VAMOS	20ea1c37bcda2a37	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x685f000	stored=105216	direct
+akane	GRID_SML_L_VEH_AKANE	78174323d9ebe922	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x17924000	stored=103168	direct
+animus	GRID_SML_L_VEH_ANIMUS	1b8d1928ad999fda	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x583b300	stored=109824	direct
+arcturus	GRID_SML_L_VEH_ARCTURUS	1fb6cf299e47d033	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x640bc00	stored=105472	direct
+asterope2	GRID_SML_L_VEH_ASTEROPE2	5a87d86d145d8491	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x11fc0200	stored=104704	direct
+blista2	GRID_SML_L_VEH_BLISTA2	4881acd5e4acea93	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0xe552300	stored=105728	direct
+bogan	GRID_SML_L_VEH_BOGAN	b5f0e151f2b431a2	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2352e900	stored=105216	direct
+buffalo	GRID_SML_L_VEH_BUFFALO	ae8bd287a5d6183d	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x22073c00	stored=107520	direct
+buffalo6	GRID_SML_L_VEH_BUFFALO6	f8ac2f42d43bf9ed	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x30f0a700	stored=107008	direct
+chavosxs	GRID_SML_L_VEH_CHAVOSXS	57e21ac6a764ea89	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x116bc400	stored=105984	direct
+cypher	GRID_SML_L_VEH_CYPHER	2d8b15ba4c0b230e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x9191700	stored=104704	direct
+dominator7	GRID_SML_L_VEH_DOMINATOR7	01575ff7bc2afd7f	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x4e5a00	stored=103936	direct
+drafter	GRID_SML_L_VEH_DRAFTER	7f1c54eec04fbe2a	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x18f5f200	stored=105984	direct
+emperor	GRID_SML_L_VEH_EMPEROR	2a3ac67b27a789c6	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x86c3500	stored=109312	direct
+feroci	GRID_SML_L_VEH_FEROCI	7dc19e9c1da5e666	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x18ba8800	stored=104960	direct
+fr36	GRID_SML_L_VEH_FR36	28a4d90cf4b05c12	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x7f65500	stored=105216	direct
+futo	GRID_SML_L_VEH_FUTO	8dcaf737ba1eedc0	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1bb17a00	stored=102912	direct
+greta	GRID_SML_L_VEH_GRETA	acfb638e4eae5bcf	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x21c1fb00	stored=103936	direct
+grouse	GRID_SML_L_VEH_GROUSE	095c97e7401f872a	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1bd7700	stored=104704	direct
+hermes	GRID_SML_L_VEH_HERMES	13e82077fda345f7	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x3ec3000	stored=105472	direct
+hustler	GRID_SML_L_VEH_HUSTLER	24d8944d7d9cf792	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x7436000	stored=103936	direct
+impaler5	GRID_SML_L_VEH_IMPALER5	4682c9e7d535967d	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xe10a000	stored=104704	direct
+intruder	GRID_SML_L_VEH_INTRUDER	810c508b1c19910c	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1945f400	stored=105472	direct
+jubilee	GRID_SML_L_VEH_JUBILEE	e9828af1bc8a58c1	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2dd8a000	stored=103936	direct
+lowline	GRID_SML_L_VEH_LOWLINE	4123c1146355777c	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0xcfe6400	stored=105472	direct
+meritlx	GRID_SML_L_VEH_MERITLX	6f33c427052e94da	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x16232100	stored=104192	direct
+paragon	GRID_SML_L_VEH_PARAGON	32973823b26242c6	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xa3bc600	stored=104960	direct
+penumbra	GRID_SML_L_VEH_PENUMBRA	efa213c6724397fe	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2f08f200	stored=102912	direct
+penumbraff	GRID_SML_L_VEH_PENUMBRAFF	8322cfb2342df1d1	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x19b8ca00	stored=103936	direct
+pmp700	GRID_SML_L_VEH_PMP700	c58eec78618dfb1c	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x26b91b00	stored=107776	direct
+primo	GRID_SML_L_VEH_PRIMO	9c614c2015971b7c	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1e4b7000	stored=103680	direct
+raiden	GRID_SML_L_VEH_RAIDEN	60a63d3f771da9b2	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1369f000	stored=103424	direct
+schafter3	GRID_SML_L_VEH_SCHAFTER3	f75b5de6429e66fb	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x30ab1400	stored=105728	direct
+schafters	GRID_SML_L_VEH_SCHAFTERS	d88be6b046b055e2	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2a756500	stored=102912	direct
+schutzen	GRID_SML_L_VEH_SCHUTZEN	7d4c6f847e91b3b4	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x189fb000	stored=104704	direct
+slamvan	GRID_SML_L_VEH_SLAMVAN	4fbfd91978e44b12	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xfa85900	stored=108800	direct
+stanier	GRID_SML_L_VEH_STANIER	fe40a7af083690ec	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x32253b00	stored=107776	direct
+stanierg2	GRID_SML_L_VEH_STANIERG2	3853b5f5fe6869b9	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0xb48e000	stored=109568	direct
+sugoi	GRID_SML_L_VEH_SUGOI	4a794af790cfcae2	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xebe2a00	stored=104704	direct
+sultan	GRID_SML_L_VEH_SULTAN	d10c3d2e29d30b1f	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x28e62500	stored=105216	direct
+tailgater2	GRID_SML_L_VEH_TAILGATER2	fd4eb2bcb2a8f1bd	512x256	dxgi=71	tile=1	codec=0x20	file_off=0x31eee000	stored=39424	direct
+vectre	GRID_SML_L_VEH_VECTRE	d10a177c2a69b23b	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x28e49000	stored=103680	direct
+vigero3	GRID_SML_L_VEH_VIGERO3	3ce02300d5c8e8d3	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xc315000	stored=105472	direct
+vstr	GRID_SML_L_VEH_VSTR	a41721d77da63eee	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1fc7f000	stored=104448	direct
+willard	GRID_SML_L_VEH_WILLARD	24c8e34264944c58	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x7412000	stored=103936	direct
+windsor2	GRID_SML_L_VEH_WINDSOR2	5973c6c68482d630	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x11c8dc00	stored=105472	direct
+zion2	GRID_SML_L_VEH_ZION2	776be63cd3e8b89b	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x177ec000	stored=104704	direct
+aleutian	GRID_SML_L_VEH_ALEUTIAN	aef3a5a1a27e3590	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x22185a00	stored=105472	direct
+allander	GRID_SML_L_VEH_ALLANDER	dcbac36969d2de5a	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2b431b00	stored=105216	direct
+astron	GRID_SML_L_VEH_ASTRON	2576316ea732fe1f	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x7616000	stored=104192	direct
+baller2	GRID_SML_L_VEH_BALLER2	95e4b6e18df4dc7c	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1d326000	stored=106496	direct
+baller8	GRID_SML_L_VEH_BALLER8_UNIQUE_WASHINGTONBEACH_BLACK_PRESET1	85d9ec78f449610e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1a3f8000	stored=103936	preset
+bison	GRID_SML_L_VEH_BISON	6ab445efc00127d8	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x155b1000	stored=105216	direct
+bison1800	GRID_SML_L_VEH_BISON1800	61a0f57149b92388	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1392d000	stored=105216	direct
+bison3800	GRID_SML_L_VEH_BISON3800	00e4d44b9673e9bb	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x33c100	stored=106240	direct
+bison900	GRID_SML_L_VEH_BISON900	a0a363cc859c0a55	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1f294400	stored=105472	direct
+bobcatxl	GRID_SML_L_VEH_BOBCATXL	8cc23f3c45d751e7	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1b8f7000	stored=106496	direct
+caracara4x4	GRID_SML_L_VEH_CARACARA4X4	51afcb471ddf2709	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x102d4a00	stored=105728	direct
+cavalcade3	GRID_SML_L_VEH_CAVALCADE3	1da8f9f5f51d275a	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x5eee200	stored=105984	direct
+contender	GRID_SML_L_VEH_CONTENDER	6ecd94725e4d3878	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x15fdb600	stored=105216	direct
+crawler	GRID_SML_L_VEH_CRAWLER	c32ce95e31dae025	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x262ad300	stored=105728	direct
+declasse500	GRID_SML_L_VEH_DECLASSE500	262573a0e878a0ed	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x77edb00	stored=105216	direct
+dorado	GRID_SML_L_VEH_DORADO	e5722a66ecb141c2	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2cfa1600	stored=104960	direct
+dubsta	GRID_SML_L_VEH_DUBSTA	744da06784376c77	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1705e500	stored=109312	direct
+ganado	GRID_SML_L_VEH_GANADO	693066450f7f8f42	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x15127a00	stored=106240	direct
+granger	GRID_SML_L_VEH_GRANGER	a1e49ac290da8242	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1f598000	stored=106496	direct
+granger3600lx	GRID_SML_L_VEH_GRANGER3600LX	8285b5e0cfdca409	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1982cb00	stored=105216	direct
+gresleyxt	GRID_SML_L_VEH_GRESLEYXT	193adc17a8bdc898	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x5111500	stored=105216	direct
+hellion	GRID_SML_L_VEH_HELLION	6284ba226e5c3a29	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x13b9e600	stored=104960	direct
+kamacho	GRID_SML_L_VEH_KAMACHO	3e4cbf457e7a76e1	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xc74e100	stored=106240	direct
+landstalker2	GRID_SML_L_VEH_LANDSTALKER2	a9ea4b826d2952d9	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x211ba300	stored=106496	direct
+montagne	GRID_SML_L_VEH_MONTAGNE	60d831f7ce23a0a5	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x13711000	stored=105472	direct
+montagnepu	GRID_SML_L_VEH_MONTAGNEPU	28a7ecf7735accec	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x7faf700	stored=104960	direct
+montagnexl	GRID_SML_L_VEH_MONTAGNEXL	84d519f2942cb271	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1a1e3200	stored=105984	direct
+picador	GRID_SML_L_VEH_PICADOR	22253f26a934241b	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x6b7d000	stored=104704	direct
+rancher	GRID_SML_L_VEH_RANCHER	1e3a594acaa273e8	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x60d8100	stored=105216	direct
+rebel	GRID_SML_L_VEH_REBEL	0178ae3400f42223	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x5f3000	stored=105216	direct
+reblagts	GRID_SML_L_VEH_REBLAGTS	3a18cbf462e46495	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xba58c00	stored=104704	direct
+reclaimer	GRID_SML_L_VEH_RECLAIMER	5c7d88a340663474	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1269e400	stored=104448	direct
+reclaimerclassic	GRID_SML_L_VEH_RECLAIMERCLASSIC	f1083ba4d35a48cc	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2f3d0000	stored=106496	direct
+riata	GRID_SML_L_VEH_RIATA	d1643b18325888d5	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x28f4d000	stored=106496	direct
+riataclassic	GRID_SML_L_VEH_RIATACLASSIC	e568dae7ab872b9b	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2cf5cc00	stored=107520	direct
+sandking_4dr	GRID_SML_L_VEH_SANDKING_4DR	e37070fbae1e9766	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2c939a00	stored=106240	direct
+sandkingxt	GRID_SML_L_VEH_SANDKINGXT	ea4675bdac07b013	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2df56700	stored=106496	direct
+toros	GRID_SML_L_VEH_TOROS	7a20f213587fad86	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x180c1500	stored=105472	direct
+walton	GRID_SML_L_VEH_WALTON	237635b1a097b72c	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x7051000	stored=104192	direct
+xls	GRID_SML_L_VEH_XLS	ba112e47040fdbd6	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x24372c00	stored=105472	direct
+yosemite	GRID_SML_L_VEH_YOSEMITE	0ac6ef210606f494	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2087800	stored=108544	direct
+yosemite1500	GRID_SML_L_VEH_YOSEMITE1500	727f00b3cb5e4804	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x16b5c500	stored=105472	direct
+bandito	GRID_SML_L_VEH_BANDITO	6b20ea5f297ae86e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x15746000	stored=104448	direct
+bfinjection4	GRID_SML_L_VEH_BFINJECTION4	67b9b9ba78f40de7	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x14be6b00	stored=103680	direct
+bison4	GRID_SML_L_VEH_BISON4	b938d0064a2097ac	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x23fddc00	stored=107520	direct
+blast	GRID_SML_L_VEH_BLAST	7c85024a25967e75	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x18821000	stored=102656	direct
+blazer4	GRID_SML_L_VEH_BLAZER4	e7af903ca0e4efd6	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2d71d200	stored=102656	direct
+dominatorbuggy	GRID_SML_L_VEH_DOMINATORBUGGY	6ff6247219cc7612	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x16382c00	stored=104448	direct
+marshall	GRID_SML_L_VEH_MARSHALL	53d68b4585299ce4	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x109c7300	stored=106240	direct
+mesa	GRID_SML_L_VEH_MESA	0fdbde65ea418f0c	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x31ee400	stored=105472	direct
+outlaw	GRID_SML_L_VEH_OUTLAW	3bfb83cf9df3214d	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xc0a0000	stored=102656	direct
+swamp	GRID_SML_L_VEH_SWAMP	cda49fdfaf5a280e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2848ea00	stored=107008	direct
+verus	GRID_SML_L_VEH_VERUS	a42b01ff4e15c714	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1fd0e500	stored=103680	direct
+wastelander	GRID_SML_L_VEH_WASTELANDER	db27db89d4a2a6c8	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2b049600	stored=105984	direct
+alvinov1	GRID_SML_L_VEH_ALVINOV1	97e7c783fe617b71	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1d7ec900	stored=101120	direct
+aphid	GRID_SML_L_VEH_APHID	2d7d03fd721d0ec1	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x9152b00	stored=99584	direct
+avarus	GRID_SML_L_VEH_AVARUS	6bad6797e951930b	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x15888600	stored=100864	direct
+bmx	GRID_SML_L_VEH_BMX	44bfe17729806005	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xdc0e700	stored=98304	direct
+carbonrs	GRID_SML_L_VEH_CARBONRS	e9103e5ab7b52195	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2dc79000	stored=100864	direct
+cliffhanger	GRID_SML_L_VEH_CLIFFHANGER	ee8ef9672b32fd39	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2ee0ea00	stored=100352	direct
+cruiser	GRID_SML_L_VEH_CRUISER	298c691077215a0c	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x8569000	stored=98816	direct
+crusher	GRID_SML_L_VEH_CRUSHER	28cefc2e57d92b45	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x8080000	stored=98304	direct
+double	GRID_SML_L_VEH_DOUBLE	6f7138c81e60baa8	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x16288800	stored=100864	direct
+eboost	GRID_SML_L_VEH_EBOOST	418e173bd1f1477e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xd15d400	stored=96256	direct
+enduro	GRID_SML_L_VEH_ENDURO	2e2ea7b404420292	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x9331a00	stored=99840	direct
+erode	GRID_SML_L_VEH_ERODE	9fea4420c4a42429	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1f048000	stored=99328	direct
+esskey	GRID_SML_L_VEH_ESSKEY	15655578517ed372	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x43de800	stored=104448	direct
+fcr	GRID_SML_L_VEH_FCR	735985b517d3e3fb	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x16d59b00	stored=103680	direct
+lectro	GRID_SML_L_VEH_LECTRO	ba208ef5fc4ad903	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2438c800	stored=104448	direct
+lombike	GRID_SML_L_VEH_LOMBIKE	f5bd2fbb60b54a3e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x30477100	stored=98816	direct
+manchez	GRID_SML_L_VEH_MANCHEZ	79ef1f43e5408a71	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x17fa7400	stored=101376	direct
+mobilityscooter	GRID_SML_L_VEH_MOBILITYSCOOTER	debb26b3ecdd1e10	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2b921000	stored=101120	direct
+nightblade2	GRID_SML_L_VEH_NIGHTBLADE2	9c8f9d56c42882b5	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1e55b100	stored=100608	direct
+nimbe	GRID_SML_L_VEH_NIMBE	c0660595a8df5b46	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2587ba00	stored=103936	direct
+pulsebike	-	-
+ragno	GRID_SML_L_VEH_RAGNO	c576e1f6d9b7656a	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x26b2a000	stored=100352	direct
+sanchez	GRID_SML_L_VEH_SANCHEZ	d3bcc902cb930eaf	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x296fc000	stored=100096	direct
+scorcher	GRID_SML_L_VEH_SCORCHER	9fb72255d7bbe28a	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1ef8a100	stored=100608	direct
+sfb1000	GRID_SML_L_VEH_SFB1000	eec416d748b8a810	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2ee67000	stored=101120	direct
+sovereign107	GRID_SML_L_VEH_SOVEREIGN107	aee49ef6eb7c61a7	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2212f000	stored=100352	direct
+tribike	GRID_SML_L_VEH_TRIBIKE	9d3964cf9bc82fdb	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1e726000	stored=99840	direct
+wheelchair	-	-
+zombieb	GRID_SML_L_VEH_ZOMBIEB	1544feb7dcbf72e0	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x431ea00	stored=99840	direct
+ambulance	GRID_SML_L_VEH_AMBULANCE	50437e356b071f77	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xfb76800	stored=106752	direct
+ambulance2	GRID_SML_L_VEH_AMBULANCE2	e6a1758463e42e95	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2d417500	stored=106752	direct
+apc	GRID_SML_L_VEH_APC	04514f31b1cf2288	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xe2d400	stored=107776	direct
+brigade	GRID_SML_L_VEH_BRIGADE	11b50dd4179eca1d	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x384c200	stored=110080	direct
+cargobob	GRID_SML_L_VEH_CARGOBOB	d67c6be4b9734d6c	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2a063000	stored=101120	direct
+coastguard	GRID_SML_L_VEH_COASTGUARD_POLICE	39c1df701a8334e9	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xb8c2c00	stored=107520	preset
+crake	GRID_SML_L_VEH_CRAKE	fc391e00bf6aaf06	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x31ba6000	stored=97280	direct
+firetruk2	GRID_SML_L_VEH_FIRETRUK2	e1e6612ec40baba8	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2c209900	stored=107008	direct
+lazer	GRID_SML_L_VEH_LAZER	40d7ed7920b9848e	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0xcf1c000	stored=98304	direct
+patriot3	GRID_SML_L_VEH_PATRIOT3	10c16efcc9dca08d	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x352e900	stored=105728	direct
+polmav	GRID_SML_L_VEH_POLMAV_UNIQUE_POLICESPECIAL_PRESET1	9a5df77ee39dc183	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1defd000	stored=98304	preset
+rhino	GRID_SML_L_VEH_RHINO	fa8e98671003479c	512x256	dxgi=71	tile=1	codec=0x20	file_off=0x315ea700	stored=36864	direct
+ridgway	GRID_SML_L_VEH_RIDGWAY	49dddaca2dc040b6	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xe983800	stored=105472	direct
+riot	GRID_SML_L_VEH_RIOT	34b25d8611dab705	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xaabd000	stored=107520	direct
+stockade	GRID_SML_L_VEH_STOCKADE	486dc86c5d5c20a9	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xe4ec600	stored=107520	direct
+valkyrie	GRID_SML_L_VEH_VALKYRIE	a350048b87202b51	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1fa7e800	stored=97792	direct
+buzzard	GRID_SML_L_VEH_BUZZARD	54cecdfba76dae6e	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x10d27c00	stored=97280	direct
+maverick	GRID_SML_L_VEH_MAVERICK	95bae73d6b7c3d13	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1d2c8000	stored=96512	direct
+seasparrow	GRID_SML_L_VEH_SEASPARROW	514ace6d9de0cabe	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1017a800	stored=97280	direct
+supervolito	GRID_SML_L_VEH_SUPERVOLITO	0f1b9bf35a7f806d	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2e4e800	stored=98816	direct
+swift	GRID_SML_L_VEH_SWIFT	0d11c8236143a297	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x27d7400	stored=97280	direct
+volatus	GRID_SML_L_VEH_VOLATUS	8b00f3f7690fad78	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1b369900	stored=98048	direct
+216cstreamer	GRID_SML_L_VEH_216C_STREAMER	ade834ac154a4417	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x21e8c600	stored=95488	fuzzy
+dodo	GRID_SML_L_VEH_DODO	5959143d4071847a	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x11c55300	stored=97536	direct
+duster	GRID_SML_L_VEH_DUSTER	6ddfdd2827fabeed	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x15e89000	stored=100096	direct
+duster2	GRID_SML_L_VEH_DUSTER2	9cb00cb26dd8c128	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1e5dca00	stored=95744	direct
+dzy200	-	-
+dzy80	-	-
+jet	GRID_SML_L_VEH_JET	b84bcb20677fbd48	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x23d51000	stored=97280	direct
+jet2	GRID_SML_L_VEH_JET2	f19bdce10530c1dd	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2f54f200	stored=97792	direct
+mallard	GRID_SML_L_VEH_MALLARD	1289ed0c5e9ea714	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x3a7e700	stored=100608	direct
+mammatus	GRID_SML_L_VEH_MAMMATUS	189ca285992c730a	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x4ddda00	stored=94720	direct
+nimbus	GRID_SML_L_VEH_NIMBUS	781eedb06aec8141	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x17940c00	stored=96000	direct
+shamal	GRID_SML_L_VEH_SHAMAL	7a32ee7265bbd2cd	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x180fa000	stored=97024	direct
+airgator	GRID_SML_L_VEH_AIRGATOR	963a23713ccb1d03	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1d3be000	stored=107520	direct
+azure	GRID_SML_L_VEH_AZURE	771e370b420ba952	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1772e400	stored=113664	direct
+blade500	GRID_SML_L_VEH_BLADE500	2854e940ce791294	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x7e8bb00	stored=108288	direct
+bombora	GRID_SML_L_VEH_BOMBORA	4a6d207aa7e9c858	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xebaf000	stored=110592	direct
+calder	GRID_SML_L_VEH_CALDER	bf44e2be0c6332a2	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2543f000	stored=99840	direct
+clarion	GRID_SML_L_VEH_CLARION	f2d3f7dcedd09798	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2f9f4300	stored=107264	direct
+cretacean	GRID_SML_L_VEH_CRETACEAN	e51eff0ec961425e	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2ce71100	stored=98048	direct
+dibnah	GRID_SML_L_VEH_DIBNAH	22a839a614c9da78	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x6db4800	stored=100352	direct
+dinghy	GRID_SML_L_VEH_DINGHY	abd8cdf6f3fb7394	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x218e5a00	stored=105216	direct
+flatdeck	GRID_SML_L_VEH_FLATDECK	8e9f3ebb5289b5b5	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1bd1f000	stored=99072	direct
+fortune	GRID_SML_L_VEH_FORTUNE	3d3f586c16662534	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xc464a00	stored=99840	direct
+hemming	GRID_SML_L_VEH_HEMMING	8214d7daa4a409c9	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x19730b00	stored=102656	direct
+inflatableflamingo	-	-
+inflatabletowring	-	-
+kayak	GRID_SML_L_VEH_KAYAK	a2cc04ce926e9e50	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1f8e2000	stored=109056	direct
+lurepredator	GRID_SML_L_VEH_LUREPREDATOR	6add33cf16bc626c	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x156ae100	stored=107264	direct
+marquis	GRID_SML_L_VEH_MARQUIS	464d2e0e08f74e13	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xe039000	stored=98304	direct
+nepa	GRID_SML_L_VEH_NEPA	9c1806b8b62e3bf4	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1e40d300	stored=109824	direct
+pontoon	GRID_SML_L_VEH_PONTOON	e66be3809c642890	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2d2da200	stored=103680	direct
+rhode	GRID_SML_L_VEH_RHODE	73b7175376f0ab33	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x16e8c000	stored=101376	direct
+seacab	GRID_SML_L_VEH_SEACAB	23dcea5250091bbe	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x7164c00	stored=107776	direct
+seaenchantress	GRID_SML_L_VEH_SEAENCHANTRESS	9425710d0003d2e9	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1ce6f000	stored=102400	direct
+seashark	GRID_SML_L_VEH_SEASHARK	61b52dc549c351d6	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x13974000	stored=110592	direct
+sedna	GRID_SML_L_VEH_SEDNA	854c77144fd73170	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1a340000	stored=112128	direct
+shasa	GRID_SML_L_VEH_SHASA	32263b7a4b7698f1	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xa1e2000	stored=104192	direct
+skivvy	GRID_SML_L_VEH_SKIVVY	779dad3593b9f8d7	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x17847900	stored=114432	direct
+speeder700gt	GRID_SML_L_VEH_SPEEDER700GT	558dc01db750195d	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x10f67b00	stored=111872	direct
+squalo	GRID_SML_L_VEH_SQUALO	ed9453e424f718c9	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2ead1400	stored=105472	direct
+tao	GRID_SML_L_VEH_TAO	7536c20c5082c193	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1728a900	stored=109056	direct
+torlan	GRID_SML_L_VEH_TORLAN	0aaa0f30ee326bac	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2030300	stored=103936	direct
+yakuruna	GRID_SML_L_VEH_YAKURUNA	72073f00f89defad	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x16aac600	stored=101376	direct
+airtug	GRID_SML_L_VEH_AIRTUG	f50ea1fb9a705d46	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x300ce000	stored=102656	direct
+baletrailer	-	-
+benson	GRID_SML_L_VEH_BENSON	d556cfd92981ccd6	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x29baf600	stored=106496	direct
+biff	GRID_SML_L_VEH_BIFF	51895ed160aa3b74	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1024f600	stored=109056	direct
+bulldozer	GRID_SML_L_VEH_BULLDOZER	fc2def19a29235ee	512x256	dxgi=71	tile=1	codec=0x20	file_off=0x31b58b00	stored=34560	direct
+caddy	GRID_SML_L_VEH_CADDY	ad6c7ef92bd5d213	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x21d23000	stored=102400	direct
+caddy2	GRID_SML_L_VEH_CADDY2	9f9b1a7a4841ddc6	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1ef21700	stored=104704	direct
+crane	GRID_SML_L_VEH_CRANE	ebbdab4fcaae4c9a	512x256	dxgi=71	tile=1	codec=0x20	file_off=0x2e433800	stored=38912	direct
+digger	GRID_SML_L_VEH_DIGGER_BUCKET	7c4ccea8f85f9eaf	512x256	dxgi=71	tile=1	codec=0x20	file_off=0x187f8600	stored=36352	preset
+dump	GRID_SML_L_VEH_DUMP	583c180ad20632d7	512x256	dxgi=71	tile=1	codec=0x20	file_off=0x118aba00	stored=38400	direct
+forklift	GRID_SML_L_VEH_FORKLIFT	79ba11e014ba3b6f	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x17f09000	stored=100352	direct
+furrowtc2350	GRID_SML_L_VEH_FURROWTC2350	f7ea9d3860b2ea81	512x256	dxgi=71	tile=1	codec=0x20	file_off=0x30c86a00	stored=35584	direct
+golfcarthotrod	GRID_SML_L_VEH_GOLFCARTHOTROD	8c5a6d1c49d9bd36	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1b81a000	stored=104448	direct
+graintrailer	-	-
+guardiantx2	GRID_SML_L_VEH_GUARDIANTX2	f482e9c8f6f2145b	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2ffbdb00	stored=107776	direct
+hauler	GRID_SML_L_VEH_HAULER	1900910ed7861535	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x4fd5000	stored=110592	direct
+iota	GRID_SML_L_VEH_IOTA	2406b39f6a343a08	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x71cb400	stored=106752	direct
+mb210	GRID_SML_L_VEH_MB210	bf5cfcfee29fd081	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2549e000	stored=106496	direct
+muckspreader	-	-
+mule	GRID_SML_L_VEH_MULE	1a94b9ffe8712a54	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x5569000	stored=104704	direct
+packer	GRID_SML_L_VEH_PACKER	500cba3aab7bb130	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0xfb12700	stored=108800	direct
+phantom3	GRID_SML_L_VEH_PHANTOM3	b77d381b92e639ad	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x23acc000	stored=109312	direct
+ripley	GRID_SML_L_VEH_RIPLEY	9f121eb4f4020ab2	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1ee1f000	stored=105472	direct
+rubble	GRID_SML_L_VEH_RUBBLE	91ed6b03273c13c6	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1c63d600	stored=105984	direct
+sprayer	-	-
+spreader	-	-
+telehandler	GRID_SML_L_VEH_TELEHANDLER	368d623e298d70f6	512x256	dxgi=98	tile=0	codec=0x20	file_off=0xafce800	stored=104448	direct
+tiptruck	GRID_SML_L_VEH_TIPTRUCK	b1e47556569199c3	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x229c2a00	stored=105984	direct
+towtruck	GRID_SML_L_VEH_TOWTRUCK	93ab0629af378128	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x1cbb0a00	stored=108032	direct
+tractor2	GRID_SML_L_VEH_TRACTOR2	007664933954b154	512x256	dxgi=71	tile=1	codec=0x20	file_off=0x1d1400	stored=35840	direct
+airbus	GRID_SML_L_VEH_AIRBUS	91534a0cb8d2b283	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1c455500	stored=109312	direct
+boxville	GRID_SML_L_VEH_BOXVILLE	ef4cf891bebf89d0	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2f042100	stored=103936	direct
+burrito	GRID_SML_L_VEH_BURRITO	6029ba0be491c80b	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1320c000	stored=105472	direct
+bus2	GRID_SML_L_VEH_BUS2	ea598e5a69fc2461	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2dfee800	stored=112640	direct
+bus2_dmg	-	-
+bus2_frag	-	-
+coach	GRID_SML_L_VEH_COACH	ff8f11caae944731	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x324cd600	stored=107776	direct
+journey	GRID_SML_L_VEH_JOURNEY	7ceb31568d396f95	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x18913000	stored=106496	direct
+minivan	GRID_SML_L_VEH_MINIVAN	732303335c72c5e2	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x16cff000	stored=104960	direct
+moocher	GRID_SML_L_VEH_MOOCHER	e38f78e1196b2dac	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2c97e000	stored=107520	direct
+rentalbus	GRID_SML_L_VEH_RENTALBUS	5de62a6b0418c077	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x12a66100	stored=107520	direct
+rumpo	GRID_SML_L_VEH_RUMPO	94f22612f4be79b4	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x1d104700	stored=104960	direct
+shifter	GRID_SML_L_VEH_SHIFTER	e6a650e439897cbc	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x2d435600	stored=104960	direct
+shuttle	GRID_SML_L_VEH_SHUTTLE	b27e83fc64aebdb3	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x22b80200	stored=105984	direct
+speedo	GRID_SML_L_VEH_SPEEDO	2eeb79f92c815492	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x9631c00	stored=105216	direct
+spritz	GRID_SML_L_VEH_SPRITZ	1a3f038acf2bd608	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x54b4000	stored=105216	direct
+taco	GRID_SML_L_VEH_TACO_TRUCK	1a49b5639db158fe	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x54d8000	stored=104960	preset
+trotter	GRID_SML_L_VEH_TROTTER	5439e9f2b5569dd8	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x10b4a900	stored=107008	direct
+vivanite	GRID_SML_L_VEH_VIVANITE	f600d42783bd65d3	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x304e8000	stored=104960	direct
+voyager	-	-
+youga2	GRID_SML_L_VEH_YOUGA2	2de631e4959be9a1	512x256	dxgi=98	tile=0	codec=0x1c	file_off=0x9295c00	stored=104960	direct
+yougaxl	GRID_SML_L_VEH_YOUGAXL	e95ef90aff3106ab	512x256	dxgi=98	tile=0	codec=0x20	file_off=0x2dd29000	stored=106496	direct
+airmule	-	-
+freight	-	-
+freightcar	-	-
+freightgrain	-	-
+freighttrailer	-	-
+metromule	-	-
+metrotrain2	-	-
+quadtrailer	-	-
+tankercar	-	-
+traileradvert	-	-
+trailerbaggage1	-	-
+trailerbaggage2	-	-
+trailerboats1	-	-
+trailerboats2	-	-
+trailerboats3	-	-
+trailerboats4	-	-
+trailerboats5	-	-
+trailerbox	-	-
+trailercar	-	-
+trailerfood	-	-
+trailerfuel	-	-
+trailergenerator	-	-
+trailergooseneck	-	-
+trailerjetfuel	-	-
+trailerlivestock	-	-
+trailermotorbike	-	-
+trailers	-	-
+trailersmall	-	-
+trailersmoker	-	-
+trailertip	-	-
+traileruld1	-	-
+traileruld2	-	-
+trailerwyman	-	-
+train	-	-
+traincar2	-	-

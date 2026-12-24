@@ -1,0 +1,300 @@
+# Kerosene weapon catalog (0.13.0): every weapon of GTA VI 1.0.2.1, from the game's item catalog
+# (tools/re/gen_weapons.py, research/weapons/CATALOG.md). For reading only: the menu uses src/weapons_catalog.inc.
+# Weapons: 0xHASH|name|category|maker|class|caliber
+# Unique variants: variant|0xPART|name|0xWEAPON|weapon|0xSLOT|shop exclusive (where) / story signature / named
+
+# Pistols
+0x63701876|Duke 1922|Pistols|Duke|Heavy Pistol|.45 Cal
+0x29EB8AE0|Fairview Kalinga .50|Pistols|Fairview Firearms|.50 Cal Pistol|.50 Magnum
+0x362C337E|Girardi ES9|Pistols|Girardi|Military Pistol|9mm
+0xB46F4EFE|Girardi ES18|Pistols|Girardi|Burst Pistol|9mm
+0x5875B5DC|Klose K17|Pistols|Klose|Service Pistol|9mm
+0x58A6DAA2|Klose K17 MCD|Pistols|Klose|Automatic Pistol|9mm
+0x9FCAD864|Schlamm DRX|Pistols|Schlamm|Tactical Pistol|9mm
+0xA0F6D6A7|Scorpio Nipper .38|Pistols|Scorpio|Compact Pistol|.380 Cal
+
+# Revolvers
+0x63900E61|Duke Mustang .357|Revolvers|Duke|Magnum Revolver|.357 Magnum
+0xB0942FB7|Hawk & Little .38|Revolvers|Hawk & Little|Double Action Revolver|.38 Special
+0x796A1F2A|Hawk & Little Morgan|Revolvers|Hawk & Little|Special Revolver|.44 Magnum
+0xA96D4140|Scorpio Akulus|Revolvers|Scorpio|Heavy Revolver|.44 Magnum
+0x40C2BFB8|Wortham WCR1|Revolvers|Wortham|Compact Revolver|.38 Special
+
+# SMGs
+0x78F78BAD|AdB PD-90|SMGs|Armurerie de Belgique|Assault SMG|5.7×28mm
+0x5EA6E528|BZI Vatra|SMGs|Bohemia Zbraň Industries|Heavy SMG|9mm
+0x3B209582|Deever Tech DSG|SMGs|Deever Tech|Tactical SMG|9mm
+0x42A2194A|Schlamm DW-9|SMGs|Schlamm|Combat SMG|9mm
+0x9B877501|Vom Feuer VF5|SMGs|Vom Feuer|Military SMG|9mm
+0xEDDA1BF8|Vom Feuer VF5C|SMGs|Vom Feuer|Compact Military SMG|9mm
+0x241C85A2|Wortham W-10|SMGs|Wortham|Micro SMG|9mm
+0x817F229B|Zhang Wu Type 9|SMGs|Zhang Wu|Machine Pistol|9mm
+
+# Assault Rifles
+0xD20C3144|AdB FRA|Assault Rifles|Armurerie de Belgique|Battle Rifle|7.62×51mm
+0x298D4E30|Duke 556|Assault Rifles|Duke|Carbine Rifle|5.56×45mm
+0x1CDD313E|Hillinger Heathen|Assault Rifles|Hillinger|Bullpup Rifle|5.56×45mm
+0x01B42DD9|Kozlov Hind|Assault Rifles|Kozlov|Compact Assault Rifle|7.62×39mm
+0x5DD5E66D|Kozlov KZ-59|Assault Rifles|Kozlov|Assault Rifle|7.62×39mm
+0xB371B958|Vom Feuer VF-G1|Assault Rifles|Vom Feuer|Special Carbine|5.56×45mm
+
+# Rifles
+0xE685E32F|Hawk & Little Mediator|Rifles|Hawk & Little|Tactical Rifle|9mm
+0xACBF3E81|Hillinger M306|Rifles|Hillinger|Marksman Rifle|7.62×51mm
+0xCF339C0D|Hillinger M306 TMR|Rifles|Hillinger|Marksman Elite Rifle|7.62×51mm
+0x77080F3E|Wortham W-14|Rifles|Wortham|Combat Rifle|5.56×45mm
+0x5694B416|Wortham W-22|Rifles|Wortham|Small Game Rifle|.22 LR
+
+# Shotguns
+0x73C0E6BD|Fortune & Son Gorse 425|Shotguns|Fortune & Son|Stubby Shotgun|12-Gauge
+0xF238661C|Fortune & Son Moreland 850|Shotguns|Fortune & Son|Pump Action Shotgun|12-Gauge
+0x2E40179C|Girardi AZ1200|Shotguns|Girardi|Semi-Auto Shotgun|12-Gauge
+0xA4C51AAE|Girardi Super400|Shotguns|Girardi|Heavy Shotgun|12-Gauge
+0x218CBD7D|Girardi Verro|Shotguns|Girardi|Semi-Auto Stubby Shotgun|12-Gauge
+0x8A47693C|Goodwin Comshot 12|Shotguns|Goodwin|Combat Shotgun|12-Gauge
+0x62315124|Kozlov KVGA-12|Shotguns|Kozlov|Auto Shotgun|12-Gauge
+0x6EE185AC|Mason & Keen Longshot|Shotguns|Mason & Keen|Sporting Shotgun|12-Gauge
+0xDD26FA33|Mason & Keen Shortstraw|Shotguns|Mason & Keen|Sporting Sawed-Off|12-Gauge
+0x3A7F4DE1|Shrewsbury Drifter|Shotguns|Shrewsbury|Double Barrel Shotgun|12-Gauge
+0xF6A49C8C|Shrewsbury Hobo|Shotguns|Shrewsbury|Double Barrel Sawed-Off|12-Gauge
+
+# Sniper Rifles
+0xF6F083A9|Fairview FF-50|Sniper Rifles|Fairview Firearms|Heavy Sniper Rifle|.50 BFG
+0x2F824957|Fairview FF-SR|Sniper Rifles|Fairview Firearms|Combat Sniper Rifle|.338 Magnum
+0x13A8DC79|Fortune & Son Laird 350|Sniper Rifles|Fortune & Son|Sporting Sniper Rifle|6.5mm
+0x3DB03763|Shrewsbury SM-69|Sniper Rifles|Shrewsbury|Hunting Sniper Rifle|7.62×51mm
+0xC4E9D4ED|Shrewsbury SMS-01|Sniper Rifles|Shrewsbury|Advanced Sniper Rifle|7.62×51mm
+
+# Machine Guns
+0xD1882243|AdB M350|Machine Guns|Armurerie de Belgique|Combat Machine Gun|5.56×45mm
+0xF2FB85F4|Goodwin LMG 6|Machine Guns|Goodwin|Assault Machine Gun|7.62×51mm
+
+# Launchers
+0x7115D13A|Deever Tech GLR40|Launchers|Deever Tech|Rotary Grenade Launcher|40mm Grenade
+0x1FEF3CBD|Hauners H-AT|Launchers|Hauners Industries|Rocket Launcher|66mm Rocket
+0x9A605B86|Hillinger Boomer|Launchers|Hillinger|Compact Grenade Launcher|40mm Grenade
+
+# Special Guns
+0x9C7767FE|Arras Bullhead|Special Guns|Arras||
+0xCECD88AB|Arras Flasher|Special Guns|Arras||
+0xF591E1D5|Coil Shocker|Special Guns|Coil||
+
+# Throwables
+0x82ACE2D4|Flash Grenade|Throwables|||
+0xC24E18BF|Frag Grenade|Throwables|||
+0x517AB3F0|Molotov|Throwables|||
+0x25EAE03C|Sticky Bomb|Throwables|||
+
+# Knives & Blades
+0x8D6185FC|Bushcraft Knife|Knives & Blades|||
+0x98E79C22|Chef's Knife|Knives & Blades|||
+0xD5B28DE0|Cleaver|Knives & Blades|||
+0x4969611C|Combat Knife|Knives & Blades|||
+0xEC26DA4A|Diving Knife|Knives & Blades|||
+0xBB98E9A9|EDC Knife|Knives & Blades|||
+0x1F1A340C|Fillet Knife|Knives & Blades|||
+0x6B992EEE|Hunting Knife|Knives & Blades|||
+0xED6E6008|Machete|Knives & Blades|||
+0xA17B7528|Survival Knife|Knives & Blades|||
+0x3DEF9F33|Switchblade|Knives & Blades|||
+0x8A545EC9|Vegetable Knife|Knives & Blades|||
+
+# Bats, Clubs & Tools
+0xA856495A|Aluminum Bat|Bats, Clubs & Tools|||
+0x29E48687|Baseball Bat|Bats, Clubs & Tools|||
+0x304358ED|Baton|Bats, Clubs & Tools|||
+0xE9578D10|Brass Knuckles|Bats, Clubs & Tools|||
+0x3BB4EDF6|Claw Hammer|Bats, Clubs & Tools|||
+0x573FE73A|Claw Hammer #2|Bats, Clubs & Tools|||
+0xF59F9D17|Claw Hammer #3|Bats, Clubs & Tools|||
+0x92B24A47|Club Hammer|Bats, Clubs & Tools|||
+0xD39BACD9|Crowbar|Bats, Clubs & Tools|||
+0x72E7B75C|Mallet|Bats, Clubs & Tools|||
+0x2EDAFB4B|Pipe|Bats, Clubs & Tools|||
+0x2ADA4BA0|Pipe Wrench|Bats, Clubs & Tools|||
+0xDC972F17|Pipe Wrench #2|Bats, Clubs & Tools|||
+0x25DCBACC|Pool Cue|Bats, Clubs & Tools|||
+0xFB1F3128|Shovel|Bats, Clubs & Tools|||
+0x57DF654F|Shovel #2|Bats, Clubs & Tools|||
+0xCD41EFD4|Shovel #3|Bats, Clubs & Tools|||
+0x027DF103|Sledgehammer|Bats, Clubs & Tools|||
+0x44B3E022|Spade|Bats, Clubs & Tools|||
+0xC64CC482|Torque Wrench|Bats, Clubs & Tools|||
+0x535741A4|Wrench|Bats, Clubs & Tools|||
+0x6531E559|Wrench #2|Bats, Clubs & Tools|||
+
+# Sports & Toys
+0x665A20B5|Basketball|Sports & Toys|||
+0xB77A8708|Easter Egg|Sports & Toys|||
+0x300AEA9F|Football|Sports & Toys|||
+0x0208AC5F|Golf Club (Driver)|Sports & Toys|||
+0x2B14D923|Golf Club (Iron)|Sports & Toys|||
+0x74FBF8D2|Golf Club (Mini Putter)|Sports & Toys|||
+0x1D1EABBB|Golf Club (Putter)|Sports & Toys|||
+0x6D3C24F6|Golf Club (Wedge)|Sports & Toys|||
+0x9BFBEA47|Mini Football|Sports & Toys|||
+0x7B806ACE|Tennis Racket|Sports & Toys|||
+0xC35C9BF1|Volleyball|Sports & Toys|||
+0x48281305|Wheee Disc|Sports & Toys|||
+
+# Gadgets
+0x9B1C613C|Binoculars|Gadgets|||
+0xA120AF7B|Binoculars #2|Gadgets|||
+0xA6023444|Camera|Gadgets|||
+0xCCCA787D|Fishing Rod|Gadgets|||
+0xEBA4BBDE|Flashlight|Gadgets|||
+0xA2FB1CAE|Gas Can|Gadgets|||
+0xD17E2826|Metal Detector|Gadgets|||
+
+# Story & NPC Versions
+0xA13BCF8E|Assault Rifle (Story Version)|Story & NPC Versions|||
+0x5DDF8E20|Hauners H-AT (Story Version)|Story & NPC Versions|Hauners Industries|Rocket Launcher|66mm Rocket
+0x7F0243FE|Pistol (Story Version)|Story & NPC Versions|||
+0xE33BF980|Shotgun (Story Version)|Story & NPC Versions|||
+
+# Hidden & Unused
+0x117C38E9|Unarmed Variant 1|Hidden & Unused|||
+0x36570765|Unarmed Variant 2|Hidden & Unused|||
+0x49D27B05|Unarmed Variant 3|Hidden & Unused|||
+0x51F46B13|Unarmed Variant 4|Hidden & Unused|||
+0x7CE5574E|Unarmed Variant 5|Hidden & Unused|||
+0xAA9A07A0|Unarmed Variant 6|Hidden & Unused|||
+0xCA18897A|Unarmed Variant 7|Hidden & Unused|||
+0xD09C7B82|Unarmed Variant 8|Hidden & Unused|||
+0xE55C5763|Unarmed Variant 9|Hidden & Unused|||
+0xE7A06CE9|Unarmed Variant 10|Hidden & Unused|||
+0xED1CDFF9|Unarmed Variant 11|Hidden & Unused|||
+0xF0C8AEDA|Unarmed Variant 12|Hidden & Unused|||
+0x7834603F|Unnamed Throwable|Hidden & Unused|||
+
+# Unique variants (a weapon with its one-of-a-kind part fitted)
+variant|0x0094BE96|The Silver 1922|0x63701876|Duke 1922|0x5EA59A44|Big Shots
+variant|0x5A297B68|Brainwasher 1922|0x63701876|Duke 1922|0x5EA59A44|named
+variant|0xDA248785|Brian's 1922|0x63701876|Duke 1922|0x5EA59A44|named
+variant|0xA8151FF9|Deadringer 1922|0x63701876|Duke 1922|0x5EA59A44|named
+variant|0x017F9FED|Martha's 1922|0x63701876|Duke 1922|0x5EA59A44|named
+variant|0x95CE7B6C|Money Bag 1922|0x63701876|Duke 1922|0x5EA59A44|named
+variant|0x95587C52|Monty's 1922|0x63701876|Duke 1922|0x5EA59A44|named
+variant|0x70C4D65D|Raul's 1922|0x63701876|Duke 1922|0x5EA59A44|named
+variant|0xE60B1C1F|Russo's 1922|0x63701876|Duke 1922|0x5EA59A44|named
+variant|0x9D09B5D0|Black Eagle Import Kalinga .50|0x29EB8AE0|Fairview Kalinga .50|0xE21F83C8|named
+variant|0x51D3A2E9|Convict Kalinga .50|0x29EB8AE0|Fairview Kalinga .50|0xE21F83C8|named
+variant|0x64572C77|Gil's Kalinga .50|0x29EB8AE0|Fairview Kalinga .50|0xE21F83C8|named
+variant|0x026F10C5|Sand Storm ES9|0x362C337E|Girardi ES9|0x8FC3C407|Big Shots
+variant|0x599A84FE|Duval Signature ES9|0x362C337E|Girardi ES9|0x8FC3C407|story signature
+variant|0xF823D5F4|Quarter Mile ES9|0x362C337E|Girardi ES9|0x8FC3C407|named
+variant|0xAB657CD9|The Guardian ES18|0xB46F4EFE|Girardi ES18|0x8DD79903|named
+variant|0x64C5A615|Nite Raptor K17|0x5875B5DC|Klose K17|0xBE0CA251|Black Eagle
+variant|0x818F19BC|Caminos Signature K17|0x5875B5DC|Klose K17|0xBE0CA251|story signature
+variant|0x520E3438|DWNPLY's K17|0x5875B5DC|Klose K17|0xBE0CA251|named
+variant|0x4E1CCD51|EJ's K17|0x5875B5DC|Klose K17|0xBE0CA251|named
+variant|0x97E22C2F|PTT Youngin$ K17|0x5875B5DC|Klose K17|0xBE0CA251|named
+variant|0xC8DB537A|San4San K17|0x5875B5DC|Klose K17|0xBE0CA251|named
+variant|0x9E7557A0|Dumpster K17 MCD|0x58A6DAA2|Klose K17 MCD|0x7E3A4EBE|named
+variant|0x0EB9AEDE|Stoner K17 MCD|0x58A6DAA2|Klose K17 MCD|0x7E3A4EBE|named
+variant|0x20F85842|Rogue Alpha DRX|0x9FCAD864|Schlamm DRX|0x8F9ED57C|Quickscope
+variant|0xFA45F3CF|The Patriarch DRX|0x9FCAD864|Schlamm DRX|0x8F9ED57C|named
+variant|0x3A6BBCFC|Mahi Nipper .38|0xA0F6D6A7|Scorpio Nipper .38|0xF9C2DF2E|Chuck's Tackle & Shot
+variant|0xB1AC303B|Assassin Nipper .38|0xA0F6D6A7|Scorpio Nipper .38|0xF9C2DF2E|named
+variant|0xF71DD6DE|Low Point Nipper .38|0xA0F6D6A7|Scorpio Nipper .38|0xF9C2DF2E|named
+variant|0xE467D276|Turnt Nipper .38|0xA0F6D6A7|Scorpio Nipper .38|0xF9C2DF2E|named
+variant|0x4B76ED28|Zodiac Nipper .38|0xA0F6D6A7|Scorpio Nipper .38|0xF9C2DF2E|named
+variant|0x1FFF4D15|Honky Tonk Mustang .357|0x63900E61|Duke Mustang .357|0x31F89F84|Phil's Ammu-Nation
+variant|0x56D31B70|Couch Potato Mustang .357|0x63900E61|Duke Mustang .357|0x31F89F84|named
+variant|0xE7A27CDF|Jack Sheepe H&L .38|0xB0942FB7|Hawk & Little .38|0x27608C92|Biff's Gun Supply
+variant|0x24708D4A|Cargo H&L .38|0xB0942FB7|Hawk & Little .38|0x27608C92|named
+variant|0xD6587A06|Donnie's H&L .38|0xB0942FB7|Hawk & Little .38|0x27608C92|named
+variant|0xB45B016E|Lyle's H&L .38|0xB0942FB7|Hawk & Little .38|0x27608C92|named
+variant|0xDD6A1FB3|Ride Free H&L .38|0xB0942FB7|Hawk & Little .38|0x27608C92|named
+variant|0xCFE4614A|Kingfishers Akulus|0xA96D4140|Scorpio Akulus|0x2522B031|named
+variant|0x4B9FC780|Swamp Bait Akulus|0xA96D4140|Scorpio Akulus|0x2522B031|named
+variant|0x3761EB13|Iron & Oak WCR1|0x40C2BFB8|Wortham WCR1|0xA87EA342|Iron & Oak
+variant|0x0A9F3C6B|Spangled Vatra|0x5EA6E528|BZI Vatra|0x7FD4B26A|Jackson Firearms
+variant|0x7AC01354|Chronic Vatra|0x5EA6E528|BZI Vatra|0x7FD4B26A|named
+variant|0xC40F3EC4|Double Cross Vatra|0x5EA6E528|BZI Vatra|0x7FD4B26A|named
+variant|0x2734929A|Kolt & Associates Vatra|0x5EA6E528|BZI Vatra|0x7FD4B26A|named
+variant|0x21C5830F|Pocketblast DSG|0x3B209582|Deever Tech DSG|0x7AC9B65D|Griffin Shooting Range
+variant|0x0BFAB262|Eris Fresh DSG|0x3B209582|Deever Tech DSG|0x7AC9B65D|named
+variant|0x53371ED1|Dazzler DW-9|0x42A2194A|Schlamm DW-9|0xDA649DB4|Iron & Oak
+variant|0x879291FC|Furry DW-9|0x42A2194A|Schlamm DW-9|0xDA649DB4|named
+variant|0x9DA186B7|Crabshack VF5|0x9B877501|Vom Feuer VF5|0xA67D2C84|named
+variant|0x6856D78E|Guardia Brothers VF5|0x9B877501|Vom Feuer VF5|0xA67D2C84|named
+variant|0xE0FB4976|Midlife Crisis VF5|0x9B877501|Vom Feuer VF5|0xA67D2C84|named
+variant|0xE2E00556|Scrapper VF5C|0xEDDA1BF8|Vom Feuer VF5C|0xB548F796|named
+variant|0x7334A196|Moneymaker W-10|0x241C85A2|Wortham W-10|0xFE5D2084|Tequesta Guns & Ammo
+variant|0x9B775A81|Bae-Luxe's W-10|0x241C85A2|Wortham W-10|0xFE5D2084|named
+variant|0x38065D83|Chromium W-10|0x241C85A2|Wortham W-10|0xFE5D2084|named
+variant|0x555E2464|Little Friend W-10|0x241C85A2|Wortham W-10|0xFE5D2084|named
+variant|0x71500633|Roxy's W-10|0x241C85A2|Wortham W-10|0xFE5D2084|named
+variant|0x71CE2F14|Tyrone's W-10|0x241C85A2|Wortham W-10|0xFE5D2084|named
+variant|0x4C727943|Neon Sunset Type 9|0x817F229B|Zhang Wu Type 9|0x9AABA63A|Vice City Firearms
+variant|0xF7D3F9B2|Conspiracist Type 9|0x817F229B|Zhang Wu Type 9|0x9AABA63A|named
+variant|0xFFB3151D|Marabunta Grande Type 9|0x817F229B|Zhang Wu Type 9|0x9AABA63A|named
+variant|0xE2D331AF|Guardia Brothers FRA|0xD20C3144|AdB FRA|0xCE7B3DBB|named
+variant|0x5F754AA1|Star Spangled 556|0x298D4E30|Duke 556|0x57D30765|Phil's Ammu-Nation
+variant|0x2F1C94E7|Clunker 556|0x298D4E30|Duke 556|0x57D30765|named
+variant|0xD127A8DF|Cockroach Xtreme 556|0x298D4E30|Duke 556|0x57D30765|named
+variant|0x62DD0D81|Cold War 556|0x298D4E30|Duke 556|0x57D30765|named
+variant|0x00E292B5|GRX 556|0x298D4E30|Duke 556|0x57D30765|named
+variant|0x60DAF863|Kolt & Associates 556|0x298D4E30|Duke 556|0x57D30765|named
+variant|0x2D4B3165|Raul's CQB 556|0x298D4E30|Duke 556|0x57D30765|named
+variant|0x8AF6ECB7|Raul's Heist 556|0x298D4E30|Duke 556|0x57D30765|named
+variant|0x1CDB2CBB|Vice City Heathen|0x1CDD313E|Hillinger Heathen|0xA4DBD8CA|Prestige Firearms
+variant|0x4CD636AC|Kingpin Heathen|0x1CDD313E|Hillinger Heathen|0xA4DBD8CA|named
+variant|0xDAE3171D|Little Cuba Hind|0x01B42DD9|Kozlov Hind|0x20CBEDC5|Martez Empeños
+variant|0x619A96E0|Nightmare KZ-59|0x5DD5E66D|Kozlov KZ-59|0x055BAF0C|Rodgers Ranch
+variant|0xEC0BDC6A|Drug Mule KZ-59|0x5DD5E66D|Kozlov KZ-59|0x055BAF0C|named
+variant|0xC487DB86|La Polilla Negra KZ-59|0x5DD5E66D|Kozlov KZ-59|0x055BAF0C|named
+variant|0x6FF3DB61|Marabunta Grande KZ-59|0x5DD5E66D|Kozlov KZ-59|0x055BAF0C|named
+variant|0x2C65966E|Pete's KZ-59|0x5DD5E66D|Kozlov KZ-59|0x055BAF0C|named
+variant|0xE4E24E72|San4San KZ-59|0x5DD5E66D|Kozlov KZ-59|0x055BAF0C|named
+variant|0x9F65ABB0|La Polilla Negra VF-G1|0xB371B958|Vom Feuer VF-G1|0x28C55020|named
+variant|0x0616263A|Mossy Mediator|0xE685E32F|Hawk & Little Mediator|0x96FAC192|Barrage Gun Supply
+variant|0xD6856F41|Black Eagle Import M306 TMR|0xCF339C0D|Hillinger M306 TMR|0x15CAB0CF|named
+variant|0x6980D289|Shack Attack W-14|0x77080F3E|Wortham W-14|0x6AFFFCD6|Richardson Hunting Supplies
+variant|0x5E50E4E2|Copperheads W-14|0x77080F3E|Wortham W-14|0x6AFFFCD6|named
+variant|0x0CB1AC53|Kingfishers W-22|0x5694B416|Wortham W-22|0xCC276EE2|named
+variant|0xDBCADD80|Redneck W-22|0x5694B416|Wortham W-22|0xCC276EE2|named
+variant|0x6DBBEA37|Basher Gorse 425|0x73C0E6BD|Fortune & Son Gorse 425|0x04603BFB|Pawn & Gun in Port Gellhorn
+variant|0x1EAC0CE3|San4San Gorse 425|0x73C0E6BD|Fortune & Son Gorse 425|0x04603BFB|named
+variant|0xF1652289|Smuggler Gorse 425|0x73C0E6BD|Fortune & Son Gorse 425|0x04603BFB|named
+variant|0xFC3C459D|Watcher Pro Moreland 850|0xF238661C|Fortune & Son Moreland 850|0x8840974A|Tactical Outlet Guns
+variant|0xA9D4522F|CPD Moreland 850|0xF238661C|Fortune & Son Moreland 850|0x8840974A|named
+variant|0xA0BB0FA6|Gutterball Moreland 850|0xF238661C|Fortune & Son Moreland 850|0x8840974A|named
+variant|0xFE7650AC|Nitepower AZ1200|0x2E40179C|Girardi AZ1200|0x8272885D|Black Eagle
+variant|0x4024A027|Bruiser Super400|0xA4C51AAE|Girardi Super400|0x2026EBBB|Vice City Gun & Pawn
+variant|0x0D6F81AE|Hostile Super400|0xA4C51AAE|Girardi Super400|0x2026EBBB|named
+variant|0x92AC39DC|Throttler Verro|0x218CBD7D|Girardi Verro|0x36F489AD|named
+variant|0xEC552A26|Hellspawn Comshot 12|0x8A47693C|Goodwin Comshot 12|0x6D6A06CF|named
+variant|0xA634A68B|Unpacked Comshot 12|0x8A47693C|Goodwin Comshot 12|0x6D6A06CF|named
+variant|0x79E5735B|Final Chapter KVGA-12|0x62315124|Kozlov KVGA-12|0x55C29E75|named
+variant|0xD93F5080|Woodhatch Longshot|0x6EE185AC|Mason & Keen Longshot|0x9F690BD6|Woodhatch
+variant|0xE6E3A4E2|Final Chapter Shortstraw|0xDD26FA33|Mason & Keen Shortstraw|0xAB6E01BD|named
+variant|0x80CDCB78|Darknite Drifter|0x3A7F4DE1|Shrewsbury Drifter|0xF21BD861|Gellhorn Outfitters
+variant|0x11A1B24A|Dirty Drifter|0x3A7F4DE1|Shrewsbury Drifter|0xF21BD861|named
+variant|0x8BE3AA44|Backdoor Hobo|0xF6A49C8C|Shrewsbury Hobo|0xB0516924|Zenon's Pawn Shop
+variant|0xD7979F08|Marabunta Grande Hobo|0xF6A49C8C|Shrewsbury Hobo|0xB0516924|named
+variant|0x811509A3|Island Poacher FF-50|0xF6F083A9|Fairview FF-50|0x3339B2CD|named
+variant|0xE96513DC|Internal Affairs FF-SR|0x2F824957|Fairview FF-SR|0xA09E1E6F|named
+variant|0x0369E5C7|Fincredible Laird 350|0x13A8DC79|Fortune & Son Laird 350|0x6A05D6BC|Guns Aplenty
+variant|0x50B817D4|Hunter's Laird 350|0x13A8DC79|Fortune & Son Laird 350|0x6A05D6BC|named
+variant|0x639CA278|Kingfishers Laird 350|0x13A8DC79|Fortune & Son Laird 350|0x6A05D6BC|named
+variant|0x9D587F85|Mister Mangrove Laird 350|0x13A8DC79|Fortune & Son Laird 350|0x6A05D6BC|named
+variant|0xB042CA80|Twin's Laird 350|0x13A8DC79|Fortune & Son Laird 350|0x6A05D6BC|named
+variant|0x1D0118BB|Firebreak SM-69|0x3DB03763|Shrewsbury SM-69|0xE6700882|Rusty Willis Jr. Hunting Supplies
+variant|0xD1F59B29|Cruel Huntsman's SM-69|0x3DB03763|Shrewsbury SM-69|0xE6700882|named
+variant|0x73196453|FIB SM-69|0x3DB03763|Shrewsbury SM-69|0xE6700882|named
+variant|0xF2ABAE5D|Killtelligence SM-69|0x3DB03763|Shrewsbury SM-69|0xE6700882|named
+variant|0x9BA43839|Gun Nut SMS-01|0xC4E9D4ED|Shrewsbury SMS-01|0xE865FAB8|named
+variant|0xF80BFC1E|IAA SMS-01|0xC4E9D4ED|Shrewsbury SMS-01|0xE865FAB8|named
+variant|0x9C1BF672|Francisco's LMG 6|0xF2FB85F4|Goodwin LMG 6|0x44FDAD6B|named
+variant|0x0DCC553C|Mercenary LMG 6|0xF2FB85F4|Goodwin LMG 6|0x44FDAD6B|named
+variant|0xB8C92E0F|Cursed Knife|0x8D6185FC|Bushcraft Knife|0x4E4E82C8|named
+variant|0x50F88A6E|Donnie's Knife|0x8D6185FC|Bushcraft Knife|0x4E4E82C8|named
+variant|0x83C4ECC5|Tallaloko Knife|0x8D6185FC|Bushcraft Knife|0x4E4E82C8|named
+variant|0x6E8770BA|Soldier's Combat Knife|0x4969611C|Combat Knife|0xC486CE2B|named
+variant|0x02679E44|Explorer's Knife|0xEC26DA4A|Diving Knife|0xC42B23AF|named
+variant|0x8D73E454|Shark Knife|0xEC26DA4A|Diving Knife|0xC42B23AF|named
+variant|0x65761B58|Bae-Luxe's Bat|0xA856495A|Aluminum Bat|0x733BBFF2|named
+variant|0xDB02C2BC|Buntosaurus Bat|0xA856495A|Aluminum Bat|0x733BBFF2|named
+variant|0x6267136C|Candy Suxxx Bat|0x29E48687|Baseball Bat|0x89CBC678|named

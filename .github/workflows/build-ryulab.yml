@@ -1,0 +1,14 @@
+name: Build RYULAB
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Kerosene.asi (RYULAB)
+        shell: cmd
+        run: build.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ryulab-asi
+          path: build/Kerosene.asi
