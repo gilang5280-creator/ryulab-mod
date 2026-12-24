@@ -1286,6 +1286,16 @@ int buildWorld(int timeM) {
                 "kata, tanpa API) dan menampilkannya sebagai subtitle di atas aslinya. Subtitle dialog NPC belum bisa "
                 "diintersepsi lewat SDK ViceHook, jadi cakupannya baris tujuan dan teks yang terbaca.",
                 [] { subtitleid::onToggled(); })
+        .action("Mod: Radial Menu (tahan \\)",
+                "RYULAB bundle: Kingys Keybinds to Radial Mod by Kingy420 (RadialMenu.asi). Tahan \\ (keyboard) atau RB+D-pad Kanan "
+                "(controller), arahkan mouse/stick ke slot, lepas untuk membuka menu mod itu. Perhatian: mod ini memberi key tersembunyi "
+                "ke menu mod lain sehingga key menu lama bisa berhenti bekerja — kembalikan lewat Radial Menu > Old keys.",
+                [] { util::notify("RYULAB: Radial Menu — tahan \\ lalu arahkan & lepas (Kingy420)"); })
+        .action("Mod: Superman Ability",
+                "RYULAB bundle: SUPERMAN v1 by DannyMZ (ViceHook Lua superman_pose + superman_fov/gore.asi + stream animasi). "
+                "Buka menu Superman dari menu Lua ViceHook, nyalakan Powers: terbang, heat vision/laser, super punch/throw/grab, "
+                "invincible/Super HP, super speed. Key bisa diubah di menu Superman > Keys/Controller.",
+                [] { util::notify("RYULAB: Superman — buka menu Lua SUPERMAN, nyalakan Powers (DannyMZ)"); })
         .action("Reveal Map",
                 "Clears the fog from the whole pause map. Press twice: it's saved with your game and can't be "
                 "undone.",
