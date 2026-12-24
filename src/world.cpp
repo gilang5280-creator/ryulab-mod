@@ -233,7 +233,7 @@ void tickWater(double now) {
 
 // RYULAB fork: Ambil & Lempar (grab & throw anything), realistic carry edition.
 // Toggle on: nearest object/ped/animal within 5 m (no minimum distance) is marked with a
-// green light + [E] AMBIL prompt, and E grabs exactly that marked entity. There is no
+// green light + [T] AMBIL prompt, and T grabs exactly that marked entity. There is no
 // TASK_PLAY_ANIM in this build, so the pickup/carry/throw animation is procedural: ViceHook's
 // pedBoneRotationSet bends spine + right arm through a lift arc, holds a carry pose while walking,
 // and swings through on throw. The entity is attached to the right-hand bone, so it stays carried
@@ -752,7 +752,7 @@ void dropHeld(bool thrown) {
 }
 // Nearest grabbable entity: NO minimum distance (a bottle at your feet counts), radius 5 m in
 // every direction; camera direction only prioritises, small props get a bonus so a bottle on a
-// towel wins over the bench behind it. Shared by the AMBIL marker and the E key, so what is
+// towel wins over the bench behind it. Shared by the AMBIL marker and the T key, so what is
 // marked is exactly what E grabs.
 Entity g_marked; bool g_markedPed = false;
 uint32_t g_ambilHandle = 0; double g_ambilNext = 0; Entity g_ambilShown;
@@ -782,7 +782,7 @@ Entity findGrabbable(Ped me, bool& isPedOut) {
     isPedOut = bestPed;
     return best;
 }
-// "AMBIL" marker: pulsing green light above the marked entity + [E] AMBIL prompt through the
+// "AMBIL" marker: pulsing green light above the marked entity + [T] AMBIL prompt through the
 // game's subtitle renderer (hudSubtitle), refreshed throttled, cleared when nothing is marked.
 void tickAmbilMarker(Ped me, double now) {
     using FnSubtitle = uint32_t (*)(const char*, int);
@@ -802,7 +802,7 @@ void tickAmbilMarker(Ped me, double now) {
     GRAPHICS::DRAW_LIGHT_WITH_RANGE({p.x, p.y, p.z + 0.9f}, 40, 255, 90, 1.6f, 260.f * pulse);
     if (sub && (g_marked != g_ambilShown || now >= g_ambilNext)) {
         if (g_ambilHandle && subClear) subClear(g_ambilHandle);
-        g_ambilHandle = sub("[E] AMBIL", 1400);
+        g_ambilHandle = sub("[T] AMBIL", 1400);
         g_ambilShown = g_marked; g_ambilNext = now + 1.2;
     }
 }
@@ -849,7 +849,7 @@ void tickGrab(double now) {
     if (!g_grabEnabled) { g_marked = Entity{}; tickAmbilMarker(me, now); if (g_held.valid()) dropHeld(false); return; }
     if (ui::isOpen()) return;
     tickGrabAnim(me);
-    const bool ePressed = ui::keyPressed('E');
+    const bool tPressed = ui::keyPressed('T');
     const bool click = ui::keyPressed(0x01);  // VK_LBUTTON
     if (g_held.valid()) {
         if (!game::exists(g_held)) { g_held = Entity{}; boneClear(me); return; }
@@ -866,7 +866,7 @@ void tickGrab(double now) {
             if (aim.valid() && aim != g_lastAimNotified && now - g_lastAimNotify >= 4.0) {
                 g_lastAimNotified = aim; g_lastAimNotify = now;
                 const float d = game::dist(game::coords(me), game::coords(aim));
-                util::notify("RYULAB: target NPC terkunci %.0f m, bidik %s — E/klik lempar %s ke dia (R ganti titik bidik)",
+                util::notify("RYULAB: target NPC terkunci %.0f m, bidik %s — T/klik lempar %s ke dia (R ganti titik bidik)",
                              double(d), g_aimHead ? "kepala" : "dada", kindName(g_heldKind));
             }
         }
@@ -881,16 +881,16 @@ void tickGrab(double now) {
             if (now - g_throwAnimT >= kindReleaseDelay(g_heldKind)) dropHeld(true);
             return;
         }
-        if (ePressed || click) { g_throwPending = true; g_throwAnimT = now; }
+        if (tPressed || click) { g_throwPending = true; g_throwAnimT = now; }
         return;
     }
     if (!game::exists(me) || PED::IS_PED_IN_ANY_VEHICLE(me, FALSE, FALSE, FALSE)) {
         g_marked = Entity{}; tickAmbilMarker(me, now); return;
     }
-    // Mark the nearest grabbable every frame (green light + [E] AMBIL prompt); E grabs exactly it.
+    // Mark the nearest grabbable every frame (green light + [T] AMBIL prompt); T grabs exactly it.
     g_marked = findGrabbable(me, g_markedPed);
     tickAmbilMarker(me, now);
-    if (!ePressed) return;
+    if (!tPressed) return;
     Entity best = g_marked; const bool bestPed = g_markedPed;
     if (!best.valid()) { util::notify("RYULAB Ambil & Lempar: tidak ada benda/hewan di sekitar (maks 5 m)"); return; }
     g_marked = Entity{}; tickAmbilMarker(me, now);
@@ -903,7 +903,7 @@ void tickGrab(double now) {
     ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(me, best, TRUE);
     ENTITY::FREEZE_ENTITY_POSITION(best, TRUE);  // manual placement; physics cannot push the player
     placeHeld(me);
-    util::notify("RYULAB: diambil (%s) — arahkan ke NPC, R bidik dada/kepala, E/klik kiri untuk melempar",
+    util::notify("RYULAB: diambil (%s) — arahkan ke NPC, R bidik dada/kepala, T/klik kiri untuk melempar",
                  kindName(g_heldKind));
     util::log("ryulab grab: ambil %s jenis %s (animasi angkat + carry sesuai jenis)",
               bestPed ? "ped/hewan" : "objek", kindName(g_heldKind));
@@ -1313,11 +1313,11 @@ int buildWorld(int timeM) {
         .action("Kuras Air: Kuras Maksimal 300 m", "RYULAB: permukaan air -300 m.", [] { setWaterTarget(-300.f); })
         .action("Kuras Air: Banjir +15 m", "RYULAB: permukaan air +15 m.", [] { setWaterTarget(15.f); })
         .action("Kuras Air: Pulihkan Normal", "RYULAB: permukaan air kembali normal.", [] { setWaterTarget(0.f); })
-        .toggle("Ambil & Lempar (E)", &g_grabEnabled,
+        .toggle("Ambil & Lempar (T)", &g_grabEnabled,
                 "RYULAB: benda/hewan terdekat di sekitarmu (maks 5 m, sedekat apa pun bisa) ditandai lampu hijau + "
-                "prompt [E] AMBIL, tekan E untuk mengambil yang ditandai itu. Posisi pegang & lempar sesuai jenisnya: "
+                "prompt [T] AMBIL, tekan T untuk mengambil yang ditandai itu. Posisi pegang & lempar sesuai jenisnya: "
                 "botol kecil satu tangan, bola dua tangan di dada, furnitur besar di atas kepala, hewan digendong. "
-                "Arahkan kamera ke NPC untuk mengunci target (penanda merah), R ganti bidik dada/kepala, E lagi/klik kiri "
+                "Arahkan kamera ke NPC untuk mengunci target (penanda merah), R ganti bidik dada/kepala, T lagi/klik kiri "
                 "melempar — kena NPC berdampak ragdoll/knockback+damage sesuai massa & kecepatan. Kendaraan tidak bisa diambil.")
         .noSave()
         .toggle("Subtitle Bahasa Indonesia", &subtitleid::enabled(),
@@ -1522,7 +1522,7 @@ void tick(double now) {
     }
 
     tickWater(now);  // RYULAB Kuras Air (Alt+K), re-applied every frame
-    tickGrab(now);  // RYULAB Ambil & Lempar (E)
+    tickGrab(now);  // RYULAB Ambil & Lempar (T)
     subtitleid::tick(now);  // RYULAB Subtitle Bahasa Indonesia
     tickSuperman(now);  // RYULAB Mode Superman radial wheel
     weather::tick(now);
