@@ -615,6 +615,7 @@ void applyImpact(Ped me, Entity npc, const Vector3& vel, float speed) {
         ENTITY::SET_ENTITY_VELOCITY(g_flight.ent, game::vec(vel.x * 0.3f, vel.y * 0.3f, std::abs(vel.z) * 0.25f));
     g_flight = Flight{};
 }
+double g_nextFlightScan = 0;  // throttle: full ped-pool scan at 10 Hz, not every frame (lag)
 void tickFlight(Ped me, double now) {
     if (!g_flight.ent.valid()) return;
     if (now > g_flight.until || !game::exists(g_flight.ent)) { g_flight = Flight{}; return; }
@@ -635,7 +636,8 @@ void tickFlight(Ped me, double now) {
             }
             return false;
         };
-        if (!check(g_flight.target)) {  // also anyone else standing in the flight path
+        if (!check(g_flight.target) && now >= g_nextFlightScan) {  // anyone else in flight path, 10 Hz
+            g_nextFlightScan = now + 0.1;
             static Entity pool[2048];
             const int n = worldGetAll(VH_WORLD_PEDS, pool, 2048);
             for (int i = 0; i < n && i < 2048; ++i) if (check(pool[i])) break;
@@ -848,7 +850,6 @@ void tickGrab(double now) {
     tickFlight(me, now);  // impact on NPC, even if the toggle was switched off mid-flight
     if (!g_grabEnabled) { g_marked = Entity{}; tickAmbilMarker(me, now); if (g_held.valid()) dropHeld(false); return; }
     if (ui::isOpen()) return;
-    tickGrabAnim(me);
     const bool tPressed = ui::keyPressed('T');
     const bool click = ui::keyPressed(0x01);  // VK_LBUTTON
     if (g_held.valid()) {
@@ -859,7 +860,10 @@ void tickGrab(double now) {
             g_aimHead = !g_aimHead;
             util::notify("RYULAB: bidik %s NPC (R untuk ganti)", g_aimHead ? "KEPALA" : "DADA");
         }
-        const Entity aim = findAimTarget(me);
+        // Aim scan walks the whole ped pool: 8 Hz is plenty for a lock, every frame was lag.
+        static double nextAimScan = 0;
+        Entity aim = g_aimTarget;
+        if (now >= nextAimScan) { nextAimScan = now + 0.12; aim = findAimTarget(me); }
         if (aim != g_aimTarget) {
             g_aimTarget = aim;
             // Notify once per genuinely new target, at most every 4 s: no more x31 spam.
@@ -884,11 +888,19 @@ void tickGrab(double now) {
         if (tPressed || click) { g_throwPending = true; g_throwAnimT = now; }
         return;
     }
+    if (g_throwAnimT >= 0) tickGrabAnim(me);  // throw follow-through after release
     if (!game::exists(me) || PED::IS_PED_IN_ANY_VEHICLE(me, FALSE, FALSE, FALSE)) {
         g_marked = Entity{}; tickAmbilMarker(me, now); return;
     }
-    // Mark the nearest grabbable every frame (green light + [T] AMBIL prompt); T grabs exactly it.
-    g_marked = findGrabbable(me, g_markedPed);
+    // Mark nearest grabbable: pool scan (objects+pickups+peds) throttled to 8 Hz and cached;
+    // marker light/prompt still draw every frame from the cache. T grabs exactly the marked one.
+    static double nextGrabScan = 0;
+    if (now >= nextGrabScan || (tPressed && !g_marked.valid())) {
+        nextGrabScan = now + 0.12;
+        g_marked = findGrabbable(me, g_markedPed);
+    } else if (g_marked.valid() && !game::exists(g_marked)) {
+        g_marked = Entity{};
+    }
     tickAmbilMarker(me, now);
     if (!tPressed) return;
     Entity best = g_marked; const bool bestPed = g_markedPed;
@@ -1458,10 +1470,38 @@ int buildMission() {
 // dengan hotkey Alt+1..6 atau toggle skill di menu World; label menu menunjukkan keybind-nya.
 const char* const kSuperNames[6]={"Terbang","Super Speed","Kekuatan Super","Kebal (Invincible)","Laser Mata","Super Jump"};
 bool* superFlag(int i){ bool* f[6]={&g_superFly,&g_superSpeed,&g_superStrength,&g_superInv,&g_superLaser,&g_superJump}; return f[i]; }
+// Superman fly state: velocity-based flight made the ped enter fall/ragdoll animation and
+// the game crash (user report). Fly like Kerosene's proven noclip instead: frozen, no
+// collision, invincible, position integrated by us and teleported, speed capped. No
+// SET_ENTITY_VELOCITY on the player, no gravity, no ragdoll while flying; on exit velocity
+// is zeroed and collision/ragdoll restored, invincible kept briefly until landing.
+bool g_flyActive = false;
+Vector3 g_flyPos{0,0,0};
+double g_flyLast = 0, g_flyLandUntil = 0;
+void flyStop(Ped me, bool keepInvincible) {
+  if (!g_flyActive) return;
+  g_flyActive = false;
+  if (game::exists(me)) {
+    ENTITY::FREEZE_ENTITY_POSITION(me, FALSE);
+    ENTITY::SET_ENTITY_COLLISION(me, TRUE, TRUE, FALSE);
+    ENTITY::SET_ENTITY_HAS_GRAVITY(me, TRUE);
+    ENTITY::SET_ENTITY_VELOCITY(me, game::vec(0,0,0));
+    PED::SET_PED_CAN_RAGDOLL(me, TRUE);
+    PED::SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT(me, TRUE);
+    if (!keepInvincible && !g_superInv) ENTITY::SET_ENTITY_INVINCIBLE(me, FALSE);
+  }
+  g_flyLandUntil = keepInvincible ? g_flyLast + 6.0 : 0;
+  util::log("ryulab superman: terbang berhenti (aman, velocity dinolkan)");
+}
 void tickSuperman(double now){
   Ped me=PLAYER::PLAYER_PED_ID(); if(!game::exists(me)) return;
+  const double dtRaw = g_flyLast > 0 ? now - g_flyLast : 0.016;
+  g_flyLast = now;
+  const float dt = float(std::clamp(dtRaw, 0.0, 0.05));  // cap: a hitch must not teleport far
   if(!g_superMode){
+    flyStop(me, true);
     if(g_superInv) ENTITY::SET_ENTITY_INVINCIBLE(me,FALSE);
+    g_superFly=false;
     return;
   }
   if(!ui::isOpen() && ui::keyDown(0x12)){  // Alt+1..6 toggle skill langsung
@@ -1471,24 +1511,53 @@ void tickSuperman(double now){
       util::log("ryulab superman: %s %s", kSuperNames[i], *f?"ON":"OFF");
       if(i==3 && !g_superInv) ENTITY::SET_ENTITY_INVINCIBLE(me,FALSE);
       if(i==1 && !g_superSpeed) PED::SET_PED_MOVE_RATE_OVERRIDE(me,1.0f);
+      if(i==0 && !g_superFly) flyStop(me, true);
     }
   }
-  if(g_superInv) ENTITY::SET_ENTITY_INVINCIBLE(me,TRUE);
+  if(g_superInv || g_flyActive) ENTITY::SET_ENTITY_INVINCIBLE(me,TRUE);
+  else if (g_flyLandUntil && now >= g_flyLandUntil && !ENTITY::IS_ENTITY_IN_AIR(me)) {
+    ENTITY::SET_ENTITY_INVINCIBLE(me,FALSE); g_flyLandUntil = 0;
+  }
   if(g_superSpeed) PED::SET_PED_MOVE_RATE_OVERRIDE(me,1.15f);
   Vector3 cam=CAM::GET_GAMEPLAY_CAM_COORD(); Vector3 pc=ENTITY::GET_ENTITY_COORDS(me,FALSE);
-  float fx=pc.x-cam.x, fy=pc.y-cam.y; float fl=std::sqrt(fx*fx+fy*fy); if(fl>0.01f){fx/=fl;fy/=fl;}
-  if(g_superFly){ float vx=0,vy=0,vz=0; const float sp=ui::keyDown(0x10)?45.f:18.f;
-    if(ui::keyDown('W')){vx+=fx*sp;vy+=fy*sp;} if(ui::keyDown('S')){vx-=fx*sp;vy-=fy*sp;}
-    if(ui::keyDown('A')){vx+=fy*sp;vy-=fx*sp;} if(ui::keyDown('D')){vx-=fy*sp;vy+=fx*sp;}
-    if(ui::keyDown(0x20)) vz=sp*0.7f; if(ui::keyDown(0x11)) vz=-sp*0.7f;
-    ENTITY::SET_ENTITY_VELOCITY(me, game::vec(vx,vy,vz)); }
-  if(g_superJump && ui::keyPressed(0x20) && !g_superFly)
-    ENTITY::SET_ENTITY_VELOCITY(me, game::vec(fx*8.f,fy*8.f,22.f));
+  float fx=pc.x-cam.x, fy=pc.y-cam.y; float fl=std::sqrt(fx*fx+fy*fy); if(fl>0.01f){fx/=fl;fy/=fl;} else {fx=0;fy=1;}
+  if(g_superFly && !PED::IS_PED_IN_ANY_VEHICLE(me,FALSE,FALSE,FALSE)){
+    if(!g_flyActive){
+      g_flyActive = true; g_flyPos = pc;
+      TASK::CLEAR_PED_TASKS(me, FALSE, FALSE);  // out of fall/ragdoll tasks before freezing
+      util::log("ryulab superman: terbang mulai (mode aman noclip, tanpa velocity/ragdoll)");
+    }
+    // Something else moved us (teleport/bookmark): continue from there.
+    if (game::dist(pc, g_flyPos) > 4.0f) g_flyPos = pc;
+    const float sp = ui::keyDown(0x10) ? 24.f : 11.f;  // capped (was 45 m/s velocity)
+    float vx=0,vy=0,vz=0;
+    if(!ui::isOpen()){
+      if(ui::keyDown('W')){vx+=fx*sp;vy+=fy*sp;} if(ui::keyDown('S')){vx-=fx*sp;vy-=fy*sp;}
+      if(ui::keyDown('A')){vx+=fy*sp;vy-=fx*sp;} if(ui::keyDown('D')){vx-=fy*sp;vy+=fx*sp;}
+      if(ui::keyDown(0x20)) vz=sp*0.6f; if(ui::keyDown(0x11)) vz=-sp*0.6f;
+    }
+    const float vl = std::sqrt(vx*vx+vy*vy+vz*vz);
+    if (vl > sp) { vx*=sp/vl; vy*=sp/vl; vz*=sp/vl; }  // diagonal not faster than cap
+    g_flyPos.x += vx*dt; g_flyPos.y += vy*dt; g_flyPos.z += vz*dt;
+    PED::SET_PED_CAN_RAGDOLL(me, FALSE);              // no fall/ragdoll animation while flying
+    PED::SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT(me, FALSE);
+    ENTITY::SET_ENTITY_HAS_GRAVITY(me, FALSE);
+    ENTITY::SET_ENTITY_COLLISION(me, FALSE, FALSE, FALSE);
+    ENTITY::FREEZE_ENTITY_POSITION(me, TRUE);
+    ENTITY::SET_ENTITY_VELOCITY(me, game::vec(0,0,0));
+    game::teleport(me, g_flyPos);  // SET_ENTITY_COORDS path noclip uses in game
+    const float heading = std::atan2(-fx, fy);
+    ENTITY::SET_ENTITY_HEADING(me, heading);
+  } else if (g_flyActive) {
+    flyStop(me, true);
+  }
+  if(g_superJump && ui::keyPressed(0x20) && !g_superFly && !ENTITY::IS_ENTITY_IN_AIR(me))
+    ENTITY::SET_ENTITY_VELOCITY(me, game::vec(fx*6.f,fy*6.f,15.f));  // capped (was 22)
   if(g_superLaser && ui::keyDown(0x01)){
-    for(int i=1;i<=12;i++){ float t=float(i)*2.5f;
-      GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x+fx*t,pc.y+fy*t,pc.z+1.6f},255,45,45,3.f,400.f); }
-    static double nextBlast=0; if(now>=nextBlast){ nextBlast=now+0.35;
-      FIRE::ADD_EXPLOSION(game::vec(pc.x+fx*25.f,pc.y+fy*25.f,pc.z+1.2f),0,1.2f,TRUE,FALSE,0.2f); } }
+    for(int i=1;i<=8;i++){ float t=float(i)*3.f;
+      GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x+fx*t,pc.y+fy*t,pc.z+1.6f},255,45,45,3.f,300.f); }
+    static double nextBlast=0; if(now>=nextBlast){ nextBlast=now+0.5;
+      FIRE::ADD_EXPLOSION(game::vec(pc.x+fx*25.f,pc.y+fy*25.f,pc.z+1.2f),0,1.0f,TRUE,FALSE,0.2f); } }
   if(g_superStrength && ui::keyPressed(0x01) && !g_superLaser){
     FIRE::ADD_EXPLOSION(game::vec(pc.x+fx*3.f,pc.y+fy*3.f,pc.z+0.5f),0,0.8f,FALSE,FALSE,0.5f); }
 }
