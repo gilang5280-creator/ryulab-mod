@@ -314,10 +314,10 @@ void load() {
             util::log("settings: %s = %s is not a key Kerosene can use; using %s", ui::hotkeyIniKey(h), v.c_str(),
                       ui::keyName(ui::autoHotkey(h)).c_str());
     }
-    // RYULAB fork: the menu is Ctrl+F3, always. A menu_key from an old Kerosene settings.ini is dropped
+    // RYULAB fork: the menu is plain F3, always. A menu_key from an old Kerosene settings.ini is dropped
     // (and rewritten as auto on the next save) so it can't silently move the menu back to plain F4.
     if (s.keys[int(ui::Hotkey::Menu)] != 0) {
-        util::log("ryulab: settings menu_key = %s ignored; the menu opens on Ctrl+F3",
+        util::log("ryulab: settings menu_key = %s ignored; the menu opens on F3",
                   ui::keyName(s.keys[int(ui::Hotkey::Menu)]).c_str());
         s.keys[int(ui::Hotkey::Menu)] = 0;
     }

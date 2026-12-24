@@ -1,7 +1,7 @@
 # RYULAB (fork of Kerosene)
 
 RYULAB is a fork of [Kerosene](https://github.com/ACDevkit/Kerosene) by ACDevkit and contributors (MIT License, see LICENSE).
-Changes: RYULAB branding/logo and red theme, menu opens with **Ctrl+F3** (plain F4 stays free), and **Kuras Air**
+Changes: RYULAB branding/logo and red theme, menu opens with **F3** (F4 stays free), and **Kuras Air**
 (World menu / Alt+K) to drain all water (-30/-60/-120/-200 m, flood +15 m, restore).
 
 ---

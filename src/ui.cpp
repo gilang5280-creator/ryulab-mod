@@ -2329,8 +2329,8 @@ int autoHotkey(Hotkey h) {
 // The key in effect: the one you picked, else this emulator's automatic one, else (when a key you picked for
 // another hotkey, or an automatic one before it, has that) the first spare nobody has. Two hotkeys never share a key.
 int hotkey(Hotkey h) {
-    // RYULAB fork: the menu key is always F3 (pressed with Ctrl, see updateInput). A menu_key left in an old
-    // Kerosene settings.ini (usually F4) must not override it, or Ctrl+F3 does nothing and plain F4 opens
+    // RYULAB fork: the menu key is always plain F3 (see updateInput). A menu_key left in an old
+    // Kerosene settings.ini (usually F4) must not override it, or F3 does nothing and plain F4 opens
     // RYULAB over the other menu.
     if (h == Hotkey::Menu) return VK_F3;
     if (h == Hotkey::ReloadPlugins) return vhKey(1);  // ViceHook's own key (Insert unless changed), 0 for none
@@ -2484,8 +2484,7 @@ bool padComboPressed(int combo) { return !textInputActive() && !g_capturing && c
 bool hotkeyPressed(Hotkey h) {
     if (textInputActive() || g_capturing) return false;
     if (h != Hotkey::ReloadPlugins && keyPressed(hotkey(h))) {  // ViceHook runs its own reload key
-        // RYULAB fork: the menu opens on Ctrl+F3 only, so plain F4 stays free for other menus (Kerosene/ViceMenu).
-        if (h == Hotkey::Menu && hotkey(h) == VK_F3) return (keyMods(VK_F3) & kModCtrl) != 0;
+        // RYULAB fork: the menu opens on plain F3 (Ctrl+F3 works too), so F4 stays free for other menus.
         // larp-more-better's Ctrl+F12 (its bug bundle) is its own, not an F12 for a hotkey (0.13.1)
         if (!(hotkey(h) == VK_F12 && (keyMods(VK_F12) & kModCtrl) && underLarpMoreBetter())) return true;
     }
@@ -3046,23 +3045,14 @@ static void updateInput(double now) {
             const bool pad = !g_capturing && padComboHeld(menuPad);
             const bool padP = !g_capturing && comboPressed(menuPad);
             const bool kb = !textInputActive() && !g_capturing;
-            // RYULAB fork: Ctrl+F3 only (plain F4 stays free for Kerosene/ViceMenu, plain F3 does nothing).
-            // The combo is polled as well as read from ViceHook's keyboard handler, and either key may go
-            // down first: the toggle fires on the frame both are held, whichever route saw them. (The old
-            // fork put the Ctrl check in hotkeyPressed, which the menu toggle never calls.)
+            // RYULAB fork: plain F3 toggles the menu (Ctrl+F3 works too; F4 stays free for other menus).
+            // Polled as well as read from ViceHook's keyboard handler; edge-triggered on the frame F3
+            // goes down, whichever route saw it.
             static bool s_comboWas = false;
-            static int s_f3AloneLogged = 0;
-            const bool ctrl = g_down[VK_CONTROL] || g_down[VK_LCONTROL] || g_down[VK_RCONTROL] ||
-                              (keyMods(VK_F3) & kModCtrl) != 0 || GetAsyncKeyState(VK_CONTROL) < 0 ||
-                              GetAsyncKeyState(VK_LCONTROL) < 0 || GetAsyncKeyState(VK_RCONTROL) < 0;
             const bool f3 = g_down[VK_F3] || GetAsyncKeyState(VK_F3) < 0;
-            const bool combo = kb && ctrl && f3;
+            const bool combo = kb && f3;
             const bool comboPressedNow = combo && !s_comboWas;
-            if (comboPressedNow) util::log("ryulab menu toggle: Ctrl+F3 (%s)", isOpen() ? "close" : "open");
-            else if (kb && g_pressedNow[VK_F3] && !ctrl && s_f3AloneLogged < 3) {
-                ++s_f3AloneLogged;
-                util::log("ryulab: F3 without Ctrl ignored; the menu opens on Ctrl+F3");
-            }
+            if (comboPressedNow) util::log("ryulab menu toggle: F3 (%s)", isOpen() ? "close" : "open");
             s_comboWas = combo;
             return {combo || pad, comboPressedNow || padP};
         }
@@ -6384,7 +6374,7 @@ void drawMenu() {
                        x + w * 0.5f, w * 0.5f, r1, adj || page || alternate);
             footerCell(i18n::tr(g_pick ? "Enter: Bind This Row" : "Enter: Select").c_str(), x, w / 3.f, r2, true);
             footerCell(i18n::tr("Backspace / -: Back").c_str(), x + w / 3.f, w / 3.f, r2, true);
-            footerCell(("Ctrl+F3: " + i18n::tr("Close")).c_str(), x + w * 2.f / 3.f, w / 3.f, r2, true);
+            footerCell(("F3: " + i18n::tr("Close")).c_str(), x + w * 2.f / 3.f, w / 3.f, r2, true);
         } else {
             footerCell(i18n::tr("D-Pad: Navigate").c_str(), x, w * 0.5f, r1, true);
             footerCell((alternate ? i18n::tr("D-Pad Right") + ": " + i18n::tr(rightHint) : i18n::tr(page ? "D-Pad L/R: Page" : "D-Pad L/R: Adjust")).c_str(),
@@ -6783,7 +6773,7 @@ void tick(double now, float dt) {
                 f.sel = std::max(0, std::min(n - 1, f.sel + step));
                 clampScroll(f, n);
             }
-            if (g_btn[B_TOGGLE].pressed) {  // RYULAB: Ctrl+F3 (B_TOGGLE) closes it, plain F3 doesn't
+            if (g_btn[B_TOGGLE].pressed) {  // RYULAB: F3 (B_TOGGLE) closes it
                 textInputStop();
                 close();
             }
