@@ -101,48 +101,152 @@ void tickWater() {
     }
 }
 
-// RYULAB fork: Ambil & Lempar (grab & throw anything). Toggle on, then E grabs the nearest object or
-// ped/animal (fish, rocks, props, people) within 4 m in front of the camera and attaches it above the
-// player's hands; E again (or left mouse) throws it along the camera direction. Vehicles are excluded
-// (attach/force on them fights their physics); everything else from the entity pools is fair game.
+// RYULAB fork: Ambil & Lempar (grab & throw anything), realistic carry edition.
+// Toggle on, E grabs nearest object/ped/animal within 4 m in front of camera. There is no
+// TASK_PLAY_ANIM in this build, so the pickup/carry/throw animation is procedural: ViceHook's
+// pedBoneRotationSet bends spine + right arm through a lift arc, holds a carry pose while walking,
+// and swings through on throw. The entity is attached to the right-hand bone, so it stays carried
+// while walking/running. While carrying, the nearest NPC near the camera crosshair is the aim
+// target (marked by notification on lock change); E / left click throws with a ballistic arc
+// toward that NPC, or along the camera if none. Vehicles excluded.
 bool g_grabEnabled = false;
 Entity g_held;
 bool g_heldIsPed = false;
+Entity g_aimTarget;
+double g_grabAnimT = -1;   // pickup animation start (seconds, tick clock)
+double g_throwAnimT = -1;  // throw swing start
+double g_grabNow = 0;
+constexpr int kBoneSpine = 0x384C, kBoneRUpperArm = 0xB3F1, kBoneRForearm = 0xD3AB, kBoneRHand = 0x590E;
+using BoneRotFn = BOOL (*)(Ped, int, float, float, float);
+using BoneClearFn = void (*)(Ped, int);
+BoneRotFn boneRot() {
+    static BoneRotFn fn = nullptr; static bool tried = false;
+    if (!tried) { tried = true;
+        if (HMODULE m = GetModuleHandleW(L"ViceHook.dll"))
+            fn = reinterpret_cast<BoneRotFn>(reinterpret_cast<void*>(GetProcAddress(m, "pedBoneRotationSet"))); }
+    return fn;
+}
+void boneClear(Ped p) {
+    static BoneClearFn fn = nullptr; static bool tried = false;
+    if (!tried) { tried = true;
+        if (HMODULE m = GetModuleHandleW(L"ViceHook.dll"))
+            fn = reinterpret_cast<BoneClearFn>(reinterpret_cast<void*>(GetProcAddress(m, "pedBoneRotationClear"))); }
+    if (fn) for (int b : {kBoneSpine, kBoneRUpperArm, kBoneRForearm, kBoneRHand}) fn(p, b);
+}
+// Pose keyframes (spine pitch, upper-arm pitch, forearm pitch) in degrees, eased.
+void poseArm(Ped me, float spine, float upper, float fore) {
+    if (auto fn = boneRot()) {
+        fn(me, kBoneSpine, spine, 0.f, 0.f);
+        fn(me, kBoneRUpperArm, upper, 0.f, 0.f);
+        fn(me, kBoneRForearm, fore, 0.f, 0.f);
+    }
+}
+float ease(float t) { t = std::clamp(t, 0.f, 1.f); return t * t * (3.f - 2.f * t); }
+void tickGrabAnim(Ped me) {
+    if (g_throwAnimT >= 0) {  // wind back then swing forward, ~0.45 s
+        const float t = float(g_grabNow - g_throwAnimT) / 0.45f;
+        if (t >= 1.f) { g_throwAnimT = -1; boneClear(me); return; }
+        const float wind = t < 0.35f ? ease(t / 0.35f) : 1.f - ease((t - 0.35f) / 0.65f);
+        const float swing = t < 0.35f ? 0.f : ease((t - 0.35f) / 0.65f);
+        poseArm(me, -12.f * wind + 18.f * swing, -70.f * wind + 55.f * swing, -50.f * wind + 20.f * swing);
+        return;
+    }
+    if (!g_held.valid()) return;
+    if (g_grabAnimT >= 0) {  // bend down, reach, lift to carry pose over ~0.8 s
+        const float t = float(g_grabNow - g_grabAnimT) / 0.8f;
+        if (t < 1.f) {
+            const float bend = t < 0.45f ? ease(t / 0.45f) : 1.f - ease((t - 0.45f) / 0.55f);
+            const float lift = ease(std::clamp((t - 0.3f) / 0.7f, 0.f, 1.f));
+            poseArm(me, 38.f * bend, 45.f * bend - 38.f * lift, 25.f * bend - 55.f * lift);
+            return;
+        }
+        g_grabAnimT = -1;
+    }
+    // Carry pose held while walking/running: forearm up in front, slight bob from speed.
+    const float speed = std::abs(ENTITY::GET_ENTITY_SPEED(me));
+    const float bob = std::sin(float(g_grabNow) * (4.f + speed)) * std::min(speed, 6.f) * 1.2f;
+    poseArm(me, 4.f, -38.f + bob, -58.f - bob);
+}
+Entity findAimTarget(Ped me) {  // nearest NPC close to camera crosshair ray, up to 60 m
+    const Vector3 cam = CAM::GET_GAMEPLAY_CAM_COORD();
+    const Vector3 dir = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
+    Entity best; float bestScore = 1e9f;
+    static Entity pool[2048];
+    const int n = worldGetAll(VH_WORLD_PEDS, pool, 2048);
+    for (int i = 0; i < n && i < 2048; ++i) {
+        const Entity e = pool[i];
+        if (!e.valid() || e == me || e == g_held || !game::exists(e)) continue;
+        if (PED::IS_PED_A_PLAYER(e) || PED::IS_PED_IN_ANY_VEHICLE(e, FALSE, FALSE, FALSE)) continue;
+        const Vector3 p = game::coords(e);
+        const float dx = p.x - cam.x, dy = p.y - cam.y, dz = (p.z + 0.9f) - cam.z;
+        const float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
+        if (dist > 60.f || dist < 2.f) continue;
+        const float dot = (dx * dir.x + dy * dir.y + dz * dir.z) / dist;
+        if (dot < 0.965f) continue;  // within ~15 degrees of crosshair
+        const float score = dist * (1.02f - dot);
+        if (score < bestScore) { bestScore = score; best = e; }
+    }
+    return best;
+}
 void dropHeld(bool thrown) {
     if (!g_held.valid()) return;
+    const Ped me = game::me();
     if (game::exists(g_held)) {
         ENTITY::DETACH_ENTITY(g_held, TRUE, TRUE);
         ENTITY::SET_ENTITY_COLLISION(g_held, TRUE, TRUE, TRUE);
         ENTITY::SET_ENTITY_DYNAMIC(g_held, TRUE);
         PHYSICS::ACTIVATE_PHYSICS(g_held);
         if (thrown) {
-            const Vector3 d = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
-            const float f = g_heldIsPed ? 55.f : 80.f;
+            g_throwAnimT = g_grabNow;
+            const Vector3 from = game::coords(g_held);
+            Vector3 vel;
+            if (g_aimTarget.valid() && game::exists(g_aimTarget)) {
+                // Ballistic arc to the aimed NPC: solve flight time from distance, add gravity drop.
+                const Vector3 tp = game::coords(g_aimTarget);
+                const float dx = tp.x - from.x, dy = tp.y - from.y, dz = (tp.z + 0.9f) - from.z;
+                const float dist = std::sqrt(dx * dx + dy * dy);
+                const float t = std::clamp(dist / 22.f, 0.35f, 2.2f);
+                vel = game::vec(dx / t, dy / t, dz / t + 4.9f * t);
+                util::log("ryulab grab: dilempar ke NPC jarak %.0f m", double(dist));
+            } else {
+                const Vector3 d = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
+                const float s = g_heldIsPed ? 20.f : 26.f;
+                vel = game::vec(d.x * s, d.y * s, d.z * s + s * 0.32f);
+                util::log("ryulab grab: dilempar arah kamera");
+            }
             if (g_heldIsPed) {
                 PED::SET_PED_CAN_RAGDOLL(g_held, TRUE);
                 TASK::TASK_KNOCKED_OUT(g_held, 0, FALSE);
             }
-            ENTITY::APPLY_FORCE_TO_ENTITY(g_held, 1,
-                game::vec(d.x * f, d.y * f, d.z * f + f * 0.35f), game::vec(0, 0, 0),
-                0, FALSE, TRUE, TRUE, FALSE, TRUE);
+            ENTITY::SET_ENTITY_VELOCITY(g_held, vel);
         }
     }
-    util::log("ryulab grab: %s", thrown ? "dilempar" : "dilepas");
-    g_held = Entity{};
-    g_heldIsPed = false;
+    if (!thrown) { boneClear(me); util::log("ryulab grab: dilepas"); }
+    g_held = Entity{}; g_heldIsPed = false; g_aimTarget = Entity{}; g_grabAnimT = -1;
 }
-void tickGrab() {
+void tickGrab(double now) {
+    g_grabNow = now;
+    const Ped me = game::me();
     if (!g_grabEnabled) { if (g_held.valid()) dropHeld(false); return; }
     if (ui::isOpen()) return;
+    tickGrabAnim(me);
     const bool ePressed = ui::keyPressed('E');
     const bool click = ui::keyPressed(0x01);  // VK_LBUTTON
     if (g_held.valid()) {
-        if (!game::exists(g_held)) { g_held = Entity{}; return; }
+        if (!game::exists(g_held)) { g_held = Entity{}; boneClear(me); return; }
+        // Re-assert hand attachment so it stays carried while walking/running.
+        const int hand = PED::GET_PED_BONE_INDEX(me, kBoneRHand);
+        ENTITY::ATTACH_ENTITY_TO_ENTITY(g_held, me, hand, game::vec(0.05f, 0.28f, 0.05f),
+                                        game::vec(0, 0, 0), FALSE, FALSE, FALSE, FALSE, 2);
+        const Entity aim = findAimTarget(me);
+        if (aim != g_aimTarget) {
+            g_aimTarget = aim;
+            if (aim.valid()) util::notify("RYULAB: target NPC terkunci — E/klik untuk melempar ke dia");
+        }
         if (ePressed || click) dropHeld(true);
         return;
     }
     if (!ePressed) return;
-    const Ped me = game::me();
     if (!game::exists(me) || PED::IS_PED_IN_ANY_VEHICLE(me, FALSE, FALSE, FALSE)) return;
     const Vector3 c = game::coords(me);
     const Vector3 dir = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
@@ -162,19 +266,20 @@ void tickGrab() {
             const float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
             if (dist > 4.f || dist < 0.01f) continue;
             const float dot = (dx * dir.x + dy * dir.y + dz * dir.z) / dist;
-            if (dot < 0.25f) continue;  // roughly in front
+            if (dot < 0.25f) continue;
             const float score = dist - dot * 1.5f;
             if (score < bestScore) { bestScore = score; best = e; bestPed = isPed; }
         }
     }
     if (!best.valid()) { util::notify("RYULAB Ambil & Lempar: tidak ada benda/hewan di depan (maks 4 m)"); return; }
-    g_held = best; g_heldIsPed = bestPed;
-    if (bestPed) { PED::SET_PED_CAN_RAGDOLL(best, TRUE); TASK::CLEAR_PED_TASKS(best, FALSE, FALSE); }
+    g_held = best; g_heldIsPed = bestPed; g_grabAnimT = now;
+    if (bestPed) { TASK::CLEAR_PED_TASKS(best, FALSE, FALSE); PED::SET_PED_CAN_RAGDOLL(best, FALSE); }
     ENTITY::SET_ENTITY_COLLISION(best, FALSE, FALSE, FALSE);
-    ENTITY::ATTACH_ENTITY_TO_ENTITY(best, me, 0, game::vec(0.f, 0.9f, 1.1f), game::vec(0, 0, 0),
-                                    FALSE, FALSE, FALSE, FALSE, 2);
-    util::notify("RYULAB: benda/hewan diambil — E atau klik kiri untuk melempar");
-    util::log("ryulab grab: ambil %s", bestPed ? "ped/hewan" : "objek");
+    const int hand = PED::GET_PED_BONE_INDEX(me, kBoneRHand);
+    ENTITY::ATTACH_ENTITY_TO_ENTITY(best, me, hand, game::vec(0.05f, 0.28f, 0.05f),
+                                    game::vec(0, 0, 0), FALSE, FALSE, FALSE, FALSE, 2);
+    util::notify("RYULAB: diambil & dibawa — arahkan ke NPC, E/klik kiri untuk melempar");
+    util::log("ryulab grab: ambil %s (animasi angkat + carry tangan)", bestPed ? "ped/hewan" : "objek");
 }
 
 // CLEAR_AREA takes (position, radius, flags) as in RDR2, whose known flag names include PROJECTILES 0x1,
@@ -579,8 +684,8 @@ int buildWorld(int timeM) {
         .action("Kuras Air: Banjir +15 m", "RYULAB: permukaan air +15 m.", [] { setWaterTarget(15.f); })
         .action("Kuras Air: Pulihkan Normal", "RYULAB: permukaan air kembali normal.", [] { setWaterTarget(0.f); })
         .toggle("Ambil & Lempar (E)", &g_grabEnabled,
-                "RYULAB: tekan E untuk mengambil benda/hewan terdekat di depanmu (ikan, batu, prop, ped; maks 4 m), "
-                "lalu E lagi atau klik kiri untuk melemparnya mengikuti arah kamera. Kendaraan tidak bisa diambil.")
+                "RYULAB: E mengambil benda/hewan terdekat di depanmu (ikan, batu, prop, ped; maks 4 m) dengan animasi angkat, "
+                "dibawa di tangan sambil berjalan. Arahkan kamera ke NPC untuk mengunci target, E lagi/klik kiri melempar ke dia. Kendaraan tidak bisa diambil.")
         .noSave()
         .action("Reveal Map",
                 "Clears the fog from the whole pause map. Press twice: it's saved with your game and can't be "
@@ -707,7 +812,7 @@ void tick(double now) {
     }
 
     tickWater();  // RYULAB Kuras Air (Alt+K), re-applied every frame
-    tickGrab();   // RYULAB Ambil & Lempar (E)
+    tickGrab(now);  // RYULAB Ambil & Lempar (E)
     weather::tick(now);
     weatherfix::tick(now);
 
