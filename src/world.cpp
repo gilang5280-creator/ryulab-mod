@@ -31,12 +31,53 @@ bool g_waterDrained = false;
 bool g_waterEffectsOff = false;
 bool g_waterJernih = true;  // Mode Jernih: fight underwater postFX/timecycle below original sea level
 bool g_waterJernihApplied = false;
+bool g_waterEkosistem = true;  // Ekosistem Laut: keep sea fauna rendered/alive while drained
+double g_nextEkosistem = 0;
+int g_ekosistemCount = -1;
 void setWaterTarget(float offset) {
     g_waterTarget = offset;
     g_waterDrained = offset < -0.5f;
     util::log("ryulab kuras-air: target %.0f m", double(offset));
 }
-void tickWater() {
+// Ekosistem Laut: draining moves the surface, so fish/sea animals end up out of water and their AI
+// despawns or suffocates them — the seabed renders empty. While drained, periodically pin nearby
+// animal peds as mission entities (game does not despawn them), make them invincible with full
+// health and long underwater time, and block flee/panic reactions, so the ecosystem stays rendered.
+// Only the water is gone; fauna stays. Restored naturally when they leave the radius / water returns
+// is not attempted (mission flag is harmless; invincibility only on animals we pinned nearby).
+void tickEkosistem(double now) {
+    if (!g_waterEkosistem || g_waterCurrent >= -0.5f || now < g_nextEkosistem) return;
+    g_nextEkosistem = now + 0.5;
+    const Ped me = PLAYER::PLAYER_PED_ID();
+    const Vector3 pc = ENTITY::GET_ENTITY_COORDS(me, FALSE);
+    static Entity pool[2048];
+    const int n = worldGetAll(VH_WORLD_PEDS, pool, 2048);
+    int kept = 0;
+    for (int i = 0; i < n && i < 2048; ++i) {
+        const Entity e = pool[i];
+        if (!e.valid() || e == me || !game::exists(e)) continue;
+        if (PED::IS_PED_HUMAN(e) || PED::IS_PED_A_PLAYER(e)) continue;
+        if (ENTITY::GET_IS_ANIMAL(e) == FALSE && PED::IS_PED_HUMAN(e)) continue;
+        const Vector3 p = game::coords(e);
+        const float dx = p.x - pc.x, dy = p.y - pc.y, dz = p.z - pc.z;
+        if (dx * dx + dy * dy + dz * dz > 150.f * 150.f) continue;
+        if (PED::IS_PED_DEAD_OR_DYING(e, TRUE)) continue;
+        ENTITY::SET_ENTITY_AS_MISSION_ENTITY(e, TRUE, TRUE);  // no ambient despawn
+        ENTITY::SET_ENTITY_INVINCIBLE(e, TRUE);
+        if (ENTITY::GET_ENTITY_HEALTH(e) < 200)
+            ENTITY::SET_ENTITY_HEALTH(e, 200, Entity{}, FALSE, FALSE);
+        PED::SET_PED_MAX_TIME_UNDERWATER(e, 3600.f);
+        PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(e, TRUE);  // no flee/panic out of water
+        PED::SET_PED_FLEE_ATTRIBUTES(e, 0, FALSE);
+        ++kept;
+    }
+    if (kept != g_ekosistemCount) {
+        g_ekosistemCount = kept;
+        util::log("ryulab ekosistem: %d hewan laut dijaga tetap hidup/terrender", kept);
+    }
+}
+void tickWater(double now) {
+    tickEkosistem(now);
     if (ui::keyPressed('K') && (ui::keyMods('K') & ui::kModAlt))
         setWaterTarget(g_waterDrained ? 0.f : -300.f);
     if (g_waterCurrent != g_waterTarget) {
@@ -48,8 +89,9 @@ void tickWater() {
     if (g_waterCurrent != 0.f || g_waterTarget != 0.f)
         vh::invoke<void>(kSetGlobalWaterHeightOffset, g_waterCurrent);
     if (g_waterCurrent < -0.5f) {
-        // Drained: suppress leftover local water and underwater look every frame (game re-applies both).
-        vh::invoke<void>(kClearWaterEffectAreas);
+        // Drained: suppress underwater look every frame (game re-applies it). NOTE: do NOT call
+        // kClearWaterEffectAreas here — clearing water-effect areas also wiped sea fauna rendering
+        // (user report: ecosystem gone). Only the water surface moves; animals must stay.
         vh::invoke<void>(kOverrideOceanBeaufort, 0, true);
         WATER::SET_CALMED_WAVE_HEIGHT_SCALER(0.05f);
         vh::invoke<void>(kSetPuddleLevelOverride, 0.f);
@@ -77,10 +119,21 @@ void tickWater() {
             PED::SET_PED_WETNESS_HEIGHT(ped, 0.f);
             PED::CLEAR_PED_ENV_DIRT(ped);
             const Vector3 pc = ENTITY::GET_ENTITY_COORDS(ped, FALSE);
-            for (float dx : {-40.f, -20.f, 0.f, 20.f, 40.f})
-                for (float dy : {-40.f, -20.f, 0.f, 20.f, 40.f})
-                    GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x + dx, pc.y + dy, pc.z + 8.f},
-                                                    255, 248, 235, 55.f, 320.f);
+            // Camera-relative fill (user report: back lit, front black when facing camera — the old
+            // fixed grid lit the ground/back, not the side the camera sees). Put the key fill
+            // between camera and player, slightly above eye level, so the visible/front side is lit
+            // like city daylight whichever way the camera orbits; plus a soft top light. No grid,
+            // so the ground is not overexposed.
+            const Vector3 cam = CAM::GET_GAMEPLAY_CAM_COORD();
+            float fx = cam.x - pc.x, fy = cam.y - pc.y;
+            const float fl = std::sqrt(fx * fx + fy * fy);
+            if (fl > 0.01f) { fx /= fl; fy /= fl; } else { fx = 0.f; fy = 1.f; }
+            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x + fx * 6.f, pc.y + fy * 6.f, pc.z + 3.2f},
+                                            255, 248, 235, 20.f, 260.f);  // front fill, follows camera
+            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x - fx * 4.f, pc.y - fy * 4.f, pc.z + 4.5f},
+                                            255, 244, 224, 22.f, 140.f);  // gentle back/rim balance
+            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x, pc.y, pc.z + 14.f},
+                                            255, 250, 240, 45.f, 220.f);  // soft top, seabed texture
             if (!g_waterJernihApplied) {
                 weather::applyName("am_sunny");
                 g_waterJernihApplied = true;
@@ -676,6 +729,9 @@ int buildWorld(int timeM) {
         .toggle("Kuras Air: Mode Jernih (anti gelap/blur)", &g_waterJernih,
                 "RYULAB: saat terkuras, matikan postFX bawah air, bersihkan timecycle, paksa cerah siang, oksigen penuh. Matikan jika mengganggu misi/cuaca.",
                 [] { g_waterJernihApplied = false; })
+        .toggle("Kuras Air: Ekosistem Laut Tetap Hidup", &g_waterEkosistem,
+                "RYULAB: saat terkuras, hewan laut di sekitarmu dijaga tetap terrender dan hidup (anti-despawn, "
+                "kebal, tidak panik) — hanya airnya yang hilang, ekosistemnya tetap ada.")
         .action("Kuras Air: Surut 30 m", "RYULAB: permukaan air -30 m.", [] { setWaterTarget(-30.f); })
         .action("Kuras Air: Surut 60 m", "RYULAB: permukaan air -60 m.", [] { setWaterTarget(-60.f); })
         .action("Kuras Air: Kuras Total 120 m", "RYULAB: permukaan air -120 m.", [] { setWaterTarget(-120.f); })
@@ -811,7 +867,7 @@ void tick(double now) {
         clearArea(100.f, g_traffic == 0 && g_peds == 0 ? 0 : g_traffic == 0 ? 2 : 1, 2, false, true);
     }
 
-    tickWater();  // RYULAB Kuras Air (Alt+K), re-applied every frame
+    tickWater(now);  // RYULAB Kuras Air (Alt+K), re-applied every frame
     tickGrab(now);  // RYULAB Ambil & Lempar (E)
     weather::tick(now);
     weatherfix::tick(now);
