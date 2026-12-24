@@ -290,7 +290,9 @@ void measureHeld(const Entity& e) {
     g_heldKind = g_heldIsPed ? kAnimal
                  : (maxDim <= 0.55f && g_heldVol <= 0.06f) ? kBottle
                  : (maxDim <= 1.3f && g_heldVol <= 0.8f) ? kBall : kFurniture;
-    g_heldLarge = g_heldKind == kFurniture || (g_heldKind == kAnimal && maxDim > 1.3f);
+    // Only a truly large animal (shark/dolphin-sized) goes overhead; a bird's wingspan
+    // alone (>1.3 m) used to trigger overhead carry and float it high above the head.
+    g_heldLarge = g_heldKind == kFurniture || (g_heldKind == kAnimal && maxDim > 2.2f && g_heldVol > 0.4f);
     util::log("ryulab grab: ukuran %.2f x %.2f x %.2f m, volume %.3f m3, jenis %s", double(dw), double(dl),
               double(dh), double(g_heldVol), kindName(g_heldKind));
 }
@@ -313,7 +315,13 @@ void placeHeld(Ped me) {
     } else if (g_heldKind == kBottle) {  // one hand, up by the right shoulder ready to throw
         eh = h; dist = 0.42f; side = 0.34f;
         z = pc.z + 1.32f - cz;
-    } else {            // ball/animal: in front of the chest, long axis across, cradled two-handed
+    } else if (g_heldKind == kAnimal) {  // small animal: cradled in both hands at chest height,
+        // body horizontal across the chest (head to the side), hands under its belly.
+        // Centre-compensated from model bounds so it sits IN the hands, not above the head.
+        eh = h + 1.5707963f;
+        dist = 0.42f + std::min(std::max(w, l), 0.8f) * 0.25f;
+        z = pc.z + 1.12f - cz;  // body centre at chest height
+    } else {            // ball: in front of the chest, long axis across, cradled two-handed
         eh = (l > w * 1.4f) ? h + 1.5707963f : h;
         dist = 0.5f + std::min(l, w) * 0.5f;
         z = pc.z + 0.95f - cz;  // chest height, hands under it
@@ -325,6 +333,9 @@ void placeHeld(Ped me) {
     const Vector3 pos = game::vec(pc.x + fx * (dist - g_carryBack) + prx * side - (rx * cx + ex * cy),
                                   pc.y + fy * (dist - g_carryBack) + pry * side - (ry * cx + ey * cy), z + g_carryUp);
     ENTITY::SET_ENTITY_COORDS_NO_OFFSET(g_held, pos, TRUE, TRUE, FALSE, -1.0f);
+    // Force upright/horizontal orientation every frame: a grabbed bird kept its ragdoll
+    // pitch and hung vertically. Rotation units are radians in this build.
+    ENTITY::SET_ENTITY_ROTATION(g_held, game::vec(0.f, 0.f, eh), 2, TRUE);
     ENTITY::SET_ENTITY_HEADING(g_held, eh);
     ENTITY::SET_ENTITY_VELOCITY(g_held, game::vec(0, 0, 0));
 }
@@ -357,11 +368,19 @@ void boneClear(Ped p) {
 // Large: both arms raised overhead, palms under the object's bottom. Small: both hands at chest
 // gripping the sides/bottom like holding a ball/bottle. Hand curl sells the grip.
 struct Pose { float spine, ru, rf, rh, lu, lf, lh, spread; };
-void poseArms(Ped me, const Pose& p) {
+void poseArms(Ped me, const Pose& in) {
+    // Clamp every joint to a human range: the old -158/-172 deg overhead angles plus
+    // clavicle twist visibly deformed the shoulder in game. Bone tags verified against
+    // the SDK ElfHash formula (R/L upperarm 0xB3F1/0x93F1, forearm 0xD3AB/0xD1AB,
+    // hand 0x590E/0x872E); clavicles are left to the animation entirely now.
+    Pose p = in;
+    p.spine = std::clamp(p.spine, -18.f, 24.f);
+    p.ru = std::clamp(p.ru, -132.f, 55.f);  p.lu = std::clamp(p.lu, -132.f, 55.f);
+    p.rf = std::clamp(p.rf, -118.f, 35.f);  p.lf = std::clamp(p.lf, -118.f, 35.f);
+    p.rh = std::clamp(p.rh, -55.f, 30.f);   p.lh = std::clamp(p.lh, -55.f, 30.f);
+    p.spread = std::clamp(p.spread, 0.f, 10.f);
     if (auto fn = boneRot()) {
         fn(me, kBoneSpine, p.spine, 0.f, 0.f);
-        fn(me, kBoneRClavicle, p.ru * 0.18f, 0.f, -p.spread);
-        fn(me, kBoneLClavicle, p.lu * 0.18f, 0.f, p.spread);
         fn(me, kBoneRUpperArm, p.ru, 0.f, -p.spread);
         fn(me, kBoneLUpperArm, p.lu, 0.f, p.spread);
         fn(me, kBoneRForearm, p.rf, 0.f, 0.f);
@@ -380,19 +399,21 @@ Pose carryPose() {
     if (g_heldKind == kBottle)  // right hand grips it by the shoulder, left arm relaxed
         return {2.f, -72.f, -108.f, -55.f, 8.f, -14.f, -10.f, 8.f};
     if (g_heldLarge)            // both palms under the bottom, overhead
-        return {-4.f, -158.f, -18.f, -45.f, -158.f, -18.f, -45.f, 16.f};
-    return {4.f, -48.f, -72.f, -50.f, -48.f, -72.f, -50.f, 18.f};  // ball/animal cradled at chest
+        return {-4.f, -126.f, -26.f, -40.f, -126.f, -26.f, -40.f, 10.f};  // arms up-forward, palms under
+    if (g_heldKind == kAnimal)  // both hands under the belly at chest height, elbows tucked
+        return {5.f, -42.f, -78.f, -38.f, -42.f, -78.f, -38.f, 8.f};
+    return {4.f, -48.f, -72.f, -45.f, -48.f, -72.f, -45.f, 10.f};  // ball cradled at chest
 }
 Pose windupPose() {
     if (g_heldKind == kBottle)  // cocked back like a baseball throw, spine twisted
-        return {-18.f, -152.f, -132.f, -40.f, -38.f, -30.f, -10.f, 10.f};
+        return {-14.f, -124.f, -112.f, -35.f, -34.f, -28.f, -10.f, 8.f};
     if (g_heldLarge)            // heaved back overhead
-        return {-16.f, -172.f, -42.f, -45.f, -172.f, -42.f, -45.f, 16.f};
-    return {-10.f, -128.f, -58.f, -50.f, -128.f, -58.f, -50.f, 16.f};  // ball/animal raised back
+        return {-14.f, -132.f, -48.f, -40.f, -132.f, -48.f, -40.f, 10.f};
+    return {-10.f, -118.f, -54.f, -42.f, -118.f, -54.f, -42.f, 10.f};  // ball/animal raised back
 }
 Pose releasePose() {
     if (g_heldKind == kBottle)  // arm snaps forward, wrist flicks, spine unwinds
-        return {16.f, -168.f, -16.f, 28.f, 22.f, -18.f, 0.f, 8.f};
+        return {14.f, -130.f, -14.f, 24.f, 18.f, -16.f, 0.f, 6.f};
     if (g_heldLarge)            // both arms drive forward/down, whole body into the heave
         return {22.f, -62.f, -24.f, 10.f, -62.f, -24.f, 10.f, 14.f};
     return {14.f, -96.f, -28.f, 18.f, -96.f, -28.f, 18.f, 14.f};  // two-hand chest/overhead toss
@@ -436,9 +457,21 @@ void tickGrabAnim(Ped me) {
     Pose pose = carryPose(); pose.ru += bob; pose.lu += bob; pose.rf -= bob * 0.6f; pose.lf -= bob * 0.6f;
     poseArms(me, pose);
 }
+double g_lastAimNotify = -10;  // target-lock notification throttle (was spamming x31)
+Entity g_lastAimNotified;
 Entity findAimTarget(Ped me) {  // nearest NPC close to camera crosshair ray, up to 60 m
     const Vector3 cam = CAM::GET_GAMEPLAY_CAM_COORD();
     const Vector3 dir = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
+    // Hysteresis: keep the current lock while it stays roughly in view, instead of
+    // flickering between NPCs (each flicker used to fire another notification).
+    if (g_aimTarget.valid() && g_aimTarget != me && g_aimTarget != g_held && game::exists(g_aimTarget) &&
+        !PED::IS_PED_A_PLAYER(g_aimTarget) && !PED::IS_PED_IN_ANY_VEHICLE(g_aimTarget, FALSE, FALSE, FALSE)) {
+        const Vector3 p = game::coords(g_aimTarget);
+        const float dx = p.x - cam.x, dy = p.y - cam.y, dz = (p.z + 0.9f) - cam.z;
+        const float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
+        if (dist >= 2.f && dist <= 65.f && (dx * dir.x + dy * dir.y + dz * dir.z) / dist > 0.94f)
+            return g_aimTarget;
+    }
     Entity best; float bestScore = 1e9f;
     static Entity pool[2048];
     const int n = worldGetAll(VH_WORLD_PEDS, pool, 2048);
@@ -606,7 +639,7 @@ void dropHeld(bool thrown) {
         }
     }
     if (!thrown) { boneClear(me); util::log("ryulab grab: dilepas"); }
-    g_aimTarget = Entity{};
+    g_aimTarget = Entity{}; g_lastAimNotified = Entity{};
 }
 void tickGrab(double now) {
     g_grabNow = now;
@@ -646,7 +679,9 @@ void tickGrab(double now) {
         const Entity aim = findAimTarget(me);
         if (aim != g_aimTarget) {
             g_aimTarget = aim;
-            if (aim.valid()) {
+            // Notify once per genuinely new target, at most every 4 s: no more x31 spam.
+            if (aim.valid() && aim != g_lastAimNotified && now - g_lastAimNotify >= 4.0) {
+                g_lastAimNotified = aim; g_lastAimNotify = now;
                 const float d = game::dist(game::coords(me), game::coords(aim));
                 util::notify("RYULAB: target NPC terkunci %.0f m, bidik %s — E/klik lempar %s ke dia (R ganti titik bidik)",
                              double(d), g_aimHead ? "kepala" : "dada", kindName(g_heldKind));
