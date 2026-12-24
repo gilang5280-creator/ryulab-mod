@@ -232,7 +232,8 @@ void tickWater(double now) {
 }
 
 // RYULAB fork: Ambil & Lempar (grab & throw anything), realistic carry edition.
-// Toggle on, E grabs nearest object/ped/animal within 4 m in front of camera. There is no
+// Toggle on: nearest object/ped/animal within 5 m (no minimum distance) is marked with a
+// green light + [E] AMBIL prompt, and E grabs exactly that marked entity. There is no
 // TASK_PLAY_ANIM in this build, so the pickup/carry/throw animation is procedural: ViceHook's
 // pedBoneRotationSet bends spine + right arm through a lift arc, holds a carry pose while walking,
 // and swings through on throw. The entity is attached to the right-hand bone, so it stays carried
@@ -707,6 +708,62 @@ void dropHeld(bool thrown) {
     if (!thrown) { boneClear(me); util::log("ryulab grab: dilepas"); }
     g_aimTarget = Entity{}; g_lastAimNotified = Entity{};
 }
+// Nearest grabbable entity: NO minimum distance (a bottle at your feet counts), radius 5 m in
+// every direction; camera direction only prioritises, small props get a bonus so a bottle on a
+// towel wins over the bench behind it. Shared by the AMBIL marker and the E key, so what is
+// marked is exactly what E grabs.
+Entity g_marked; bool g_markedPed = false;
+uint32_t g_ambilHandle = 0; double g_ambilNext = 0; Entity g_ambilShown;
+Entity findGrabbable(Ped me, bool& isPedOut) {
+    const Vector3 c = game::coords(me);
+    const Vector3 dir = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
+    Entity best; float bestScore = 1e9f; bool bestPed = false;
+    static Entity pool[2048];
+    for (int kind : {VH_WORLD_OBJECTS, VH_WORLD_PICKUPS, VH_WORLD_PEDS}) {
+        const int n = worldGetAll(kind, pool, 2048);
+        for (int i = 0; i < n && i < 2048; ++i) {
+            const Entity e = pool[i];
+            if (!e.valid() || e == me || !game::exists(e)) continue;
+            const bool isPed = ENTITY::IS_ENTITY_A_PED(e) != FALSE;
+            if (isPed && (PED::IS_PED_A_PLAYER(e) || PED::IS_PED_IN_ANY_VEHICLE(e, FALSE, FALSE, FALSE))) continue;
+            if (!isPed && !ENTITY::IS_ENTITY_AN_OBJECT(e) && kind != VH_WORLD_PICKUPS) continue;
+            if (ENTITY::IS_ENTITY_ATTACHED(e)) continue;
+            const Vector3 p = game::coords(e);
+            const float dx = p.x - c.x, dy = p.y - c.y, dz = p.z - c.z;
+            const float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
+            if (dist > 5.f) continue;  // no minimum: very close still grabbable
+            const float dot = dist > 0.001f ? (dx * dir.x + dy * dir.y + dz * dir.z) / dist : 1.f;
+            const float score = dist - dot * 0.9f - (isPed ? 0.f : 0.35f);
+            if (score < bestScore) { bestScore = score; best = e; bestPed = isPed; }
+        }
+    }
+    isPedOut = bestPed;
+    return best;
+}
+// "AMBIL" marker: pulsing green light above the marked entity + [E] AMBIL prompt through the
+// game's subtitle renderer (hudSubtitle), refreshed throttled, cleared when nothing is marked.
+void tickAmbilMarker(Ped me, double now) {
+    using FnSubtitle = uint32_t (*)(const char*, int);
+    using FnSubtitleClear = BOOL (*)(uint32_t);
+    static FnSubtitle sub = nullptr; static FnSubtitleClear subClear = nullptr; static bool tried = false;
+    if (!tried) { tried = true;
+        if (HMODULE vh = GetModuleHandleW(L"ViceHook.dll")) {
+            sub = reinterpret_cast<FnSubtitle>(reinterpret_cast<void*>(GetProcAddress(vh, "hudSubtitle")));
+            subClear = reinterpret_cast<FnSubtitleClear>(reinterpret_cast<void*>(GetProcAddress(vh, "hudSubtitleClear")));
+        } }
+    if (!g_marked.valid() || !game::exists(g_marked)) {
+        if (g_ambilHandle && subClear) subClear(g_ambilHandle);
+        g_ambilHandle = 0; g_ambilShown = Entity{}; return;
+    }
+    const Vector3 p = game::coords(g_marked);
+    const float pulse = 0.65f + 0.35f * std::sin(float(now) * 9.f);
+    GRAPHICS::DRAW_LIGHT_WITH_RANGE({p.x, p.y, p.z + 0.9f}, 40, 255, 90, 1.6f, 260.f * pulse);
+    if (sub && (g_marked != g_ambilShown || now >= g_ambilNext)) {
+        if (g_ambilHandle && subClear) subClear(g_ambilHandle);
+        g_ambilHandle = sub("[E] AMBIL", 1400);
+        g_ambilShown = g_marked; g_ambilNext = now + 1.2;
+    }
+}
 void tickGrab(double now) {
     g_grabNow = now;
     const Ped me = game::me();
@@ -734,7 +791,7 @@ void tickGrab(double now) {
         g_thrownEnt = Entity{};
     }
     tickFlight(me, now);  // impact on NPC, even if the toggle was switched off mid-flight
-    if (!g_grabEnabled) { if (g_held.valid()) dropHeld(false); return; }
+    if (!g_grabEnabled) { g_marked = Entity{}; tickAmbilMarker(me, now); if (g_held.valid()) dropHeld(false); return; }
     if (ui::isOpen()) return;
     tickGrabAnim(me);
     const bool ePressed = ui::keyPressed('E');
@@ -772,34 +829,16 @@ void tickGrab(double now) {
         if (ePressed || click) { g_throwPending = true; g_throwAnimT = now; }
         return;
     }
-    if (!ePressed) return;
-    if (!game::exists(me) || PED::IS_PED_IN_ANY_VEHICLE(me, FALSE, FALSE, FALSE)) return;
-    const Vector3 c = game::coords(me);
-    const Vector3 dir = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
-    Entity best; float bestScore = 1e9f; bool bestPed = false;
-    static Entity pool[2048];
-    for (int kind : {VH_WORLD_OBJECTS, VH_WORLD_PICKUPS, VH_WORLD_PEDS}) {
-        const int n = worldGetAll(kind, pool, 2048);
-        for (int i = 0; i < n && i < 2048; ++i) {
-            const Entity e = pool[i];
-            if (!e.valid() || e == me || !game::exists(e)) continue;
-            const bool isPed = ENTITY::IS_ENTITY_A_PED(e) != FALSE;
-            if (isPed && (PED::IS_PED_A_PLAYER(e) || PED::IS_PED_IN_ANY_VEHICLE(e, FALSE, FALSE, FALSE))) continue;
-            if (!isPed && !ENTITY::IS_ENTITY_AN_OBJECT(e) && kind != VH_WORLD_PICKUPS) continue;
-            if (ENTITY::IS_ENTITY_ATTACHED(e)) continue;
-            const Vector3 p = game::coords(e);
-            const float dx = p.x - c.x, dy = p.y - c.y, dz = p.z - c.z;
-            const float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
-            if (dist > 4.f || dist < 0.01f) continue;
-            const float dot = (dx * dir.x + dy * dir.y + dz * dir.z) / dist;
-            // Any nearby object is grabbable (bottle on a towel beside/behind the feet too);
-            // camera direction only prioritises, it no longer gates. Slight bonus for small
-            // props so a bottle wins over the bench behind it.
-            const float score = dist - dot * 0.9f - (isPed ? 0.f : 0.35f);
-            if (score < bestScore) { bestScore = score; best = e; bestPed = isPed; }
-        }
+    if (!game::exists(me) || PED::IS_PED_IN_ANY_VEHICLE(me, FALSE, FALSE, FALSE)) {
+        g_marked = Entity{}; tickAmbilMarker(me, now); return;
     }
-    if (!best.valid()) { util::notify("RYULAB Ambil & Lempar: tidak ada benda/hewan di sekitar (maks 4 m)"); return; }
+    // Mark the nearest grabbable every frame (green light + [E] AMBIL prompt); E grabs exactly it.
+    g_marked = findGrabbable(me, g_markedPed);
+    tickAmbilMarker(me, now);
+    if (!ePressed) return;
+    Entity best = g_marked; const bool bestPed = g_markedPed;
+    if (!best.valid()) { util::notify("RYULAB Ambil & Lempar: tidak ada benda/hewan di sekitar (maks 5 m)"); return; }
+    g_marked = Entity{}; tickAmbilMarker(me, now);
     g_held = best; g_heldIsPed = bestPed; g_grabAnimT = now;
     measureHeld(best);
     if (bestPed) { TASK::CLEAR_PED_TASKS(best, FALSE, FALSE); PED::SET_PED_CAN_RAGDOLL(best, FALSE); }
@@ -1220,7 +1259,8 @@ int buildWorld(int timeM) {
         .action("Kuras Air: Banjir +15 m", "RYULAB: permukaan air +15 m.", [] { setWaterTarget(15.f); })
         .action("Kuras Air: Pulihkan Normal", "RYULAB: permukaan air kembali normal.", [] { setWaterTarget(0.f); })
         .toggle("Ambil & Lempar (E)", &g_grabEnabled,
-                "RYULAB: E mengambil benda/hewan terdekat di depanmu (maks 4 m). Posisi pegang & lempar sesuai jenisnya: "
+                "RYULAB: benda/hewan terdekat di sekitarmu (maks 5 m, sedekat apa pun bisa) ditandai lampu hijau + "
+                "prompt [E] AMBIL, tekan E untuk mengambil yang ditandai itu. Posisi pegang & lempar sesuai jenisnya: "
                 "botol kecil satu tangan, bola dua tangan di dada, furnitur besar di atas kepala, hewan digendong. "
                 "Arahkan kamera ke NPC untuk mengunci target (penanda merah), R ganti bidik dada/kepala, E lagi/klik kiri "
                 "melempar — kena NPC berdampak ragdoll/knockback+damage sesuai massa & kecepatan. Kendaraan tidak bisa diambil.")
