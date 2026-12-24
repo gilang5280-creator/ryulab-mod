@@ -291,7 +291,10 @@ void measureHeld(const Entity& e) {
     // A human NPC is not a small animal: cradling one at chest height with the ped origin
     // (at the feet) centre-compensated floated the whole body metres above the head.
     const bool human = g_heldIsPed && PED::IS_PED_HUMAN(g_held) != FALSE;
+    const float minDim = std::min({dw, dl, dh});
+    const bool roundish = maxDim >= 0.18f && maxDim <= 0.7f && minDim > maxDim * 0.62f;
     g_heldKind = human ? kHuman : g_heldIsPed ? kAnimal
+                 : roundish ? kBall  // bola: genggam dua tangan seperti bola basket
                  : (maxDim <= 0.55f && g_heldVol <= 0.06f) ? kBottle
                  : (maxDim <= 1.3f && g_heldVol <= 0.8f) ? kBall : kFurniture;
     // Only a truly large animal (shark/dolphin-sized) goes overhead; a bird's wingspan
@@ -303,8 +306,19 @@ void measureHeld(const Entity& e) {
 // Place the held entity centred on the player: heading follows the player, model centre offset
 // compensated, frozen with zero velocity so its physics can never push/ragdoll the player.
 float g_carryBack = 0, g_carryUp = 0;  // windup offset while throw anim plays
+float headZ(Ped me, const Vector3& pc) {
+    // GET_ENTITY_COORDS for a ped is NOT at the feet (origin sits ~pelvis height), which is
+    // why every carry floated ~0.9 m too high in game. Anchor to the head bone instead.
+    const int idx = PED::GET_PED_BONE_INDEX(me, 0x5226);  // SKEL_HEAD
+    if (idx >= 0) {
+        const Vector3 hp = ENTITY::GET_WORLD_POSITION_OF_ENTITY_BONE(me, idx);
+        if (std::isfinite(hp.z) && std::abs(hp.z - pc.z) < 3.f) return hp.z;
+    }
+    return pc.z + 0.75f;  // fallback: pelvis origin -> head
+}
 void placeHeld(Ped me) {
     const Vector3 pc = game::coords(me);
+    const float hz = headZ(me, pc);
     const float h = game::heading(me);  // radians
     const float fx = -std::sin(h), fy = std::cos(h);       // player forward
     const float cx = (g_heldMin.x + g_heldMax.x) * 0.5f;   // model centre, local
@@ -320,7 +334,7 @@ void placeHeld(Ped me) {
         // here: it would undo the pitch and stand the NPC upright again.
         const float prx = std::cos(h), pry = std::sin(h);  // player right
         const float tx = pc.x + fx * (-0.05f - g_carryBack), ty = pc.y + fy * (-0.05f - g_carryBack);
-        const float tz = pc.z + 1.45f + g_carryUp;
+        const float tz = hz - 0.28f + g_carryUp;  // shoulders, below head
         ENTITY::SET_ENTITY_COORDS_NO_OFFSET(
             g_held, game::vec(tx - (fx * cx + prx * cz), ty - (fy * cx + pry * cz), tz - cy),
             TRUE, TRUE, FALSE, -1.0f);
@@ -332,20 +346,20 @@ void placeHeld(Ped me) {
     if (g_heldLarge) {  // overhead, long axis across the body
         eh = (l >= w) ? h + 1.5707963f : h;
         dist = 0.1f;
-        z = pc.z + 1.72f - g_heldMin.z;  // bottom resting on raised hands, not floating above
+        z = hz + 0.18f - g_heldMin.z;  // bottom resting on raised hands, not floating above
     } else if (g_heldKind == kBottle) {  // one hand, up by the right shoulder ready to throw
         eh = h; dist = 0.42f; side = 0.34f;
-        z = pc.z + 1.32f - cz;
+        z = hz - 0.18f - cz;  // right shoulder height
     } else if (g_heldKind == kAnimal) {  // small animal: cradled in both hands at chest height,
         // body horizontal across the chest (head to the side), hands under its belly.
         // Centre-compensated from model bounds so it sits IN the hands, not above the head.
         eh = h + 1.5707963f;
         dist = 0.42f + std::min(std::max(w, l), 0.8f) * 0.25f;
-        z = pc.z + 1.12f - cz;  // body centre at chest height
+        z = hz - 0.42f - cz;  // body centre at chest height
     } else {            // ball: in front of the chest, long axis across, cradled two-handed
         eh = (l > w * 1.4f) ? h + 1.5707963f : h;
         dist = 0.5f + std::min(l, w) * 0.5f;
-        z = pc.z + 0.95f - cz;  // chest height, hands under it
+        z = hz - 0.52f - cz;  // chest/belly, basketball grip  // chest height, hands under it
     }
     // Rotate local centre offset by entity heading (local Y = forward at heading).
     const float ex = -std::sin(eh), ey = std::cos(eh);     // entity forward
@@ -400,8 +414,10 @@ void poseArms(Ped me, const Pose& in) {
     p.rf = std::clamp(p.rf, -105.f, 30.f);  p.lf = std::clamp(p.lf, -105.f, 30.f);
     p.rh = std::clamp(p.rh, -55.f, 30.f);   p.lh = std::clamp(p.lh, -55.f, 30.f);
     p.spread = std::clamp(p.spread, 0.f, 6.f);
+    static bool logged = false;
     if (auto fn = boneRot()) {
-        fn(me, kBoneSpine, p.spine, 0.f, 0.f);
+        const BOOL ok = fn(me, kBoneSpine, p.spine, 0.f, 0.f);
+        if (!logged) { logged = true; util::log("ryulab grab: pose tulang aktif=%d", ok ? 1 : 0); }
         fn(me, kBoneRUpperArm, p.ru, 0.f, -p.spread);
         fn(me, kBoneLUpperArm, p.lu, 0.f, p.spread);
         fn(me, kBoneRForearm, p.rf, 0.f, 0.f);
@@ -425,7 +441,7 @@ Pose carryPose() {
         return {6.f, -92.f, -68.f, -42.f, -28.f, -52.f, -30.f, 6.f};  // left hand steadies at chest
     if (g_heldKind == kAnimal)  // both hands under the belly at chest height, elbows tucked
         return {5.f, -42.f, -78.f, -38.f, -42.f, -78.f, -38.f, 8.f};
-    return {4.f, -48.f, -72.f, -45.f, -48.f, -72.f, -45.f, 10.f};  // ball cradled at chest
+    return {6.f, -62.f, -88.f, -50.f, -62.f, -88.f, -50.f, 10.f};  // basketball grip: both hands on sides/under
 }
 Pose windupPose() {
     if (g_heldKind == kBottle)  // cocked back like a baseball throw, spine twisted
@@ -609,7 +625,8 @@ void dropHeld(bool thrown) {
             // bottle from the right shoulder, ball/animal from both hands, furniture overhead.
             const float relFwd = g_heldKind == kBottle ? 1.0f : g_heldLarge ? 1.3f : 1.1f;
             const float relSide = g_heldKind == kBottle ? 0.38f : 0.f;
-            const float relZ = g_heldKind == kBottle ? 1.65f : g_heldLarge ? 2.0f : 1.55f;
+            const float relZ = (g_heldKind == kBottle ? 0.05f : g_heldLarge ? 0.45f : -0.05f)
+                               + (headZ(me, pc) - pc.z);
             Vector3 from = game::vec(pc.x - std::sin(h) * relFwd + std::cos(h) * relSide,
                                      pc.y + std::cos(h) * relFwd + std::sin(h) * relSide,
                                      pc.z + relZ - cz);
@@ -622,7 +639,7 @@ void dropHeld(bool thrown) {
                 const float fx = -std::sin(h), fy = std::cos(h);
                 const float rx = std::cos(h), ry = std::sin(h);
                 from = game::vec(pc.x + fx * (1.15f - cx) - rx * cz,
-                                 pc.y + fy * (1.15f - cx) - ry * cz, pc.z + 1.55f - cy);
+                                 pc.y + fy * (1.15f - cx) - ry * cz, headZ(me, pc) - 0.15f - cy);
             }
             ENTITY::SET_ENTITY_COORDS_NO_OFFSET(held, from, TRUE, TRUE, FALSE, -1.0f);
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(held, me, TRUE);
@@ -725,6 +742,7 @@ void tickGrab(double now) {
     if (g_held.valid()) {
         if (!game::exists(g_held)) { g_held = Entity{}; boneClear(me); return; }
         placeHeld(me);  // centred carry, follows heading while walking/running
+        tickGrabAnim(me);  // re-assert grip pose after placement, every frame
         if (ui::keyPressed('R')) {  // switch aim point dada <-> kepala
             g_aimHead = !g_aimHead;
             util::notify("RYULAB: bidik %s NPC (R untuk ganti)", g_aimHead ? "KEPALA" : "DADA");
@@ -760,26 +778,28 @@ void tickGrab(double now) {
     const Vector3 dir = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
     Entity best; float bestScore = 1e9f; bool bestPed = false;
     static Entity pool[2048];
-    for (int kind : {VH_WORLD_OBJECTS, VH_WORLD_PEDS}) {
+    for (int kind : {VH_WORLD_OBJECTS, VH_WORLD_PICKUPS, VH_WORLD_PEDS}) {
         const int n = worldGetAll(kind, pool, 2048);
         for (int i = 0; i < n && i < 2048; ++i) {
             const Entity e = pool[i];
             if (!e.valid() || e == me || !game::exists(e)) continue;
             const bool isPed = ENTITY::IS_ENTITY_A_PED(e) != FALSE;
             if (isPed && (PED::IS_PED_A_PLAYER(e) || PED::IS_PED_IN_ANY_VEHICLE(e, FALSE, FALSE, FALSE))) continue;
-            if (!isPed && !ENTITY::IS_ENTITY_AN_OBJECT(e)) continue;
+            if (!isPed && !ENTITY::IS_ENTITY_AN_OBJECT(e) && kind != VH_WORLD_PICKUPS) continue;
             if (ENTITY::IS_ENTITY_ATTACHED(e)) continue;
             const Vector3 p = game::coords(e);
             const float dx = p.x - c.x, dy = p.y - c.y, dz = p.z - c.z;
             const float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
             if (dist > 4.f || dist < 0.01f) continue;
             const float dot = (dx * dir.x + dy * dir.y + dz * dir.z) / dist;
-            if (dot < 0.25f) continue;
-            const float score = dist - dot * 1.5f;
+            // Any nearby object is grabbable (bottle on a towel beside/behind the feet too);
+            // camera direction only prioritises, it no longer gates. Slight bonus for small
+            // props so a bottle wins over the bench behind it.
+            const float score = dist - dot * 0.9f - (isPed ? 0.f : 0.35f);
             if (score < bestScore) { bestScore = score; best = e; bestPed = isPed; }
         }
     }
-    if (!best.valid()) { util::notify("RYULAB Ambil & Lempar: tidak ada benda/hewan di depan (maks 4 m)"); return; }
+    if (!best.valid()) { util::notify("RYULAB Ambil & Lempar: tidak ada benda/hewan di sekitar (maks 4 m)"); return; }
     g_held = best; g_heldIsPed = bestPed; g_grabAnimT = now;
     measureHeld(best);
     if (bestPed) { TASK::CLEAR_PED_TASKS(best, FALSE, FALSE); PED::SET_PED_CAN_RAGDOLL(best, FALSE); }
