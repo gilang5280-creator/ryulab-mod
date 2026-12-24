@@ -252,17 +252,18 @@ bool g_heldLarge = false;
 // overhand, a ball two-handed from the chest, furniture heaved overhead with both hands, and
 // an animal tossed two-handed. Carry pose, windup/release animation, release point, speed,
 // spin and impact all key off this classification.
-enum ThrowKind { kBottle = 0, kBall = 1, kFurniture = 2, kAnimal = 3 };
+enum ThrowKind { kBottle = 0, kBall = 1, kFurniture = 2, kAnimal = 3, kHuman = 4 };
 int g_heldKind = kBall;
 float g_heldVol = 0.05f;
 bool g_aimHead = false;  // R while carrying toggles aim point dada <-> kepala
 const char* kindName(int k) {
     return k == kBottle ? "botol/benda kecil satu tangan" : k == kBall ? "bola/benda sedang dua tangan"
-           : k == kFurniture ? "furnitur besar di atas kepala" : "hewan/ped";
+           : k == kFurniture ? "furnitur besar di atas kepala" : k == kHuman ? "NPC manusia (gendong bahu/fireman)"
+           : "hewan";
 }
-float kindReleaseDelay(int k) { return k == kFurniture ? 0.38f : k == kBottle ? 0.28f : 0.30f; }
+float kindReleaseDelay(int k) { return k == kFurniture || k == kHuman ? 0.38f : k == kBottle ? 0.28f : 0.30f; }
 float kindSpeed(int k, float vol) {
-    const float base = k == kBottle ? 32.f : k == kBall ? 24.f : k == kFurniture ? 14.f : 20.f;
+    const float base = k == kBottle ? 32.f : k == kBall ? 24.f : k == kFurniture ? 14.f : k == kHuman ? 16.f : 20.f;
     return std::clamp(base - std::cbrt(vol) * 2.f, 11.f, 34.f);
 }
 Entity g_thrownEnt;          // just-thrown entity, no-collision with player until g_noCollideUntil
@@ -287,12 +288,15 @@ void measureHeld(const Entity& e) {
     const float dw = g_heldMax.x - g_heldMin.x, dl = g_heldMax.y - g_heldMin.y, dh = g_heldMax.z - g_heldMin.z;
     g_heldVol = std::max(0.001f, dw * dl * dh);
     const float maxDim = std::max({dw, dl, dh});
-    g_heldKind = g_heldIsPed ? kAnimal
+    // A human NPC is not a small animal: cradling one at chest height with the ped origin
+    // (at the feet) centre-compensated floated the whole body metres above the head.
+    const bool human = g_heldIsPed && PED::IS_PED_HUMAN(g_held) != FALSE;
+    g_heldKind = human ? kHuman : g_heldIsPed ? kAnimal
                  : (maxDim <= 0.55f && g_heldVol <= 0.06f) ? kBottle
                  : (maxDim <= 1.3f && g_heldVol <= 0.8f) ? kBall : kFurniture;
     // Only a truly large animal (shark/dolphin-sized) goes overhead; a bird's wingspan
     // alone (>1.3 m) used to trigger overhead carry and float it high above the head.
-    g_heldLarge = g_heldKind == kFurniture || (g_heldKind == kAnimal && maxDim > 2.2f && g_heldVol > 0.4f);
+    g_heldLarge = g_heldKind == kFurniture || (g_heldKind == kAnimal && maxDim > 2.2f && g_heldVol > 0.4f);  // human: fireman carry, never overhead-float
     util::log("ryulab grab: ukuran %.2f x %.2f x %.2f m, volume %.3f m3, jenis %s", double(dw), double(dl),
               double(dh), double(g_heldVol), kindName(g_heldKind));
 }
@@ -307,6 +311,23 @@ void placeHeld(Ped me) {
     const float cy = (g_heldMin.y + g_heldMax.y) * 0.5f;
     const float cz = (g_heldMin.z + g_heldMax.z) * 0.5f;
     const float w = g_heldMax.x - g_heldMin.x, l = g_heldMax.y - g_heldMin.y;
+    if (g_heldKind == kHuman) {
+        // Fireman carry: body horizontal across the shoulders, head to the player's right,
+        // feet to the left, face up. Rotation (pitch +90 deg, yaw h+90 deg, order 2) maps
+        // ped-local axes X->player forward, Y->up, Z (feet->head)->player right, so the
+        // model centre sits at origin + F*cx + U*cy + R*cz; subtract that so the centre
+        // rests on the shoulders (1.45 m), not floating above the head. No SET_ENTITY_HEADING
+        // here: it would undo the pitch and stand the NPC upright again.
+        const float prx = std::cos(h), pry = std::sin(h);  // player right
+        const float tx = pc.x + fx * (-0.05f - g_carryBack), ty = pc.y + fy * (-0.05f - g_carryBack);
+        const float tz = pc.z + 1.45f + g_carryUp;
+        ENTITY::SET_ENTITY_COORDS_NO_OFFSET(
+            g_held, game::vec(tx - (fx * cx + prx * cz), ty - (fy * cx + pry * cz), tz - cy),
+            TRUE, TRUE, FALSE, -1.0f);
+        ENTITY::SET_ENTITY_ROTATION(g_held, game::vec(1.5707963f, 0.f, h + 1.5707963f), 2, TRUE);
+        ENTITY::SET_ENTITY_VELOCITY(g_held, game::vec(0, 0, 0));
+        return;
+    }
     float eh, dist, z, side = 0.f;
     if (g_heldLarge) {  // overhead, long axis across the body
         eh = (l >= w) ? h + 1.5707963f : h;
@@ -375,10 +396,10 @@ void poseArms(Ped me, const Pose& in) {
     // hand 0x590E/0x872E); clavicles are left to the animation entirely now.
     Pose p = in;
     p.spine = std::clamp(p.spine, -18.f, 24.f);
-    p.ru = std::clamp(p.ru, -132.f, 55.f);  p.lu = std::clamp(p.lu, -132.f, 55.f);
-    p.rf = std::clamp(p.rf, -118.f, 35.f);  p.lf = std::clamp(p.lf, -118.f, 35.f);
+    p.ru = std::clamp(p.ru, -118.f, 45.f);  p.lu = std::clamp(p.lu, -118.f, 45.f);
+    p.rf = std::clamp(p.rf, -105.f, 30.f);  p.lf = std::clamp(p.lf, -105.f, 30.f);
     p.rh = std::clamp(p.rh, -55.f, 30.f);   p.lh = std::clamp(p.lh, -55.f, 30.f);
-    p.spread = std::clamp(p.spread, 0.f, 10.f);
+    p.spread = std::clamp(p.spread, 0.f, 6.f);
     if (auto fn = boneRot()) {
         fn(me, kBoneSpine, p.spine, 0.f, 0.f);
         fn(me, kBoneRUpperArm, p.ru, 0.f, -p.spread);
@@ -397,23 +418,29 @@ Pose blendPose(const Pose& a, const Pose& b, float t) {
 // Grip pose while carrying, per object type.
 Pose carryPose() {
     if (g_heldKind == kBottle)  // right hand grips it by the shoulder, left arm relaxed
-        return {2.f, -72.f, -108.f, -55.f, 8.f, -14.f, -10.f, 8.f};
+        return {2.f, -72.f, -100.f, -50.f, 8.f, -14.f, -10.f, 6.f};
     if (g_heldLarge)            // both palms under the bottom, overhead
-        return {-4.f, -126.f, -26.f, -40.f, -126.f, -26.f, -40.f, 10.f};  // arms up-forward, palms under
+        return {-4.f, -112.f, -30.f, -40.f, -112.f, -30.f, -40.f, 6.f};  // arms up-forward, palms under
+    if (g_heldKind == kHuman)   // fireman: right arm up over the body holding it on the shoulder,
+        return {6.f, -92.f, -68.f, -42.f, -28.f, -52.f, -30.f, 6.f};  // left hand steadies at chest
     if (g_heldKind == kAnimal)  // both hands under the belly at chest height, elbows tucked
         return {5.f, -42.f, -78.f, -38.f, -42.f, -78.f, -38.f, 8.f};
     return {4.f, -48.f, -72.f, -45.f, -48.f, -72.f, -45.f, 10.f};  // ball cradled at chest
 }
 Pose windupPose() {
     if (g_heldKind == kBottle)  // cocked back like a baseball throw, spine twisted
-        return {-14.f, -124.f, -112.f, -35.f, -34.f, -28.f, -10.f, 8.f};
+        return {-12.f, -112.f, -100.f, -35.f, -34.f, -28.f, -10.f, 6.f};
+    if (g_heldKind == kHuman)   // crouch-load: body pulled back on the shoulder before the heave
+        return {-10.f, -104.f, -62.f, -40.f, -96.f, -58.f, -38.f, 6.f};
     if (g_heldLarge)            // heaved back overhead
-        return {-14.f, -132.f, -48.f, -40.f, -132.f, -48.f, -40.f, 10.f};
-    return {-10.f, -118.f, -54.f, -42.f, -118.f, -54.f, -42.f, 10.f};  // ball/animal raised back
+        return {-12.f, -116.f, -52.f, -40.f, -116.f, -52.f, -40.f, 6.f};
+    return {-10.f, -108.f, -56.f, -42.f, -108.f, -56.f, -42.f, 6.f};  // ball/animal raised back
 }
 Pose releasePose() {
     if (g_heldKind == kBottle)  // arm snaps forward, wrist flicks, spine unwinds
-        return {14.f, -130.f, -14.f, 24.f, 18.f, -16.f, 0.f, 6.f};
+        return {14.f, -116.f, -18.f, 24.f, 18.f, -16.f, 0.f, 6.f};
+    if (g_heldKind == kHuman)   // both arms drive forward, body heaved off the shoulder
+        return {20.f, -58.f, -26.f, 8.f, -58.f, -26.f, 8.f, 6.f};
     if (g_heldLarge)            // both arms drive forward/down, whole body into the heave
         return {22.f, -62.f, -24.f, 10.f, -62.f, -24.f, 10.f, 14.f};
     return {14.f, -96.f, -28.f, 18.f, -96.f, -28.f, 18.f, 14.f};  // two-hand chest/overhead toss
@@ -504,7 +531,7 @@ float segPointDist(const Vector3& a, const Vector3& b, const Vector3& pt) {
     return std::sqrt(dx * dx + dy * dy + dz * dz);
 }
 void applyImpact(Ped me, Entity npc, const Vector3& vel, float speed) {
-    const float mass = g_flight.kind == kAnimal ? 25.f : std::clamp(g_flight.vol * 120.f, 1.f, 180.f);
+    const float mass = g_flight.kind == kHuman ? 70.f : g_flight.kind == kAnimal ? 25.f : std::clamp(g_flight.vol * 120.f, 1.f, 180.f);
     const float momentum = mass * speed;
     const Vector3 np = game::coords(npc);
     const bool headHit = g_flight.aimHead || (g_flight.prev.z - np.z) > 1.45f;
@@ -583,9 +610,20 @@ void dropHeld(bool thrown) {
             const float relFwd = g_heldKind == kBottle ? 1.0f : g_heldLarge ? 1.3f : 1.1f;
             const float relSide = g_heldKind == kBottle ? 0.38f : 0.f;
             const float relZ = g_heldKind == kBottle ? 1.65f : g_heldLarge ? 2.0f : 1.55f;
-            const Vector3 from = game::vec(pc.x - std::sin(h) * relFwd + std::cos(h) * relSide,
-                                           pc.y + std::cos(h) * relFwd + std::sin(h) * relSide,
-                                           pc.z + relZ - cz);
+            Vector3 from = game::vec(pc.x - std::sin(h) * relFwd + std::cos(h) * relSide,
+                                     pc.y + std::cos(h) * relFwd + std::sin(h) * relSide,
+                                     pc.z + relZ - cz);
+            if (g_heldKind == kHuman) {
+                // Centre-compensated like the carry (local X->F, Y->U, Z->R): the body's
+                // centre leaves from in front of the chest, so it does not start metres
+                // above/ahead and hang horizontal. cz is ~half height (origin at feet).
+                const float cx = (g_heldMin.x + g_heldMax.x) * 0.5f;
+                const float cy = (g_heldMin.y + g_heldMax.y) * 0.5f;
+                const float fx = -std::sin(h), fy = std::cos(h);
+                const float rx = std::cos(h), ry = std::sin(h);
+                from = game::vec(pc.x + fx * (1.15f - cx) - rx * cz,
+                                 pc.y + fy * (1.15f - cx) - ry * cz, pc.z + 1.55f - cy);
+            }
             ENTITY::SET_ENTITY_COORDS_NO_OFFSET(held, from, TRUE, TRUE, FALSE, -1.0f);
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(held, me, TRUE);
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(me, held, TRUE);
@@ -617,17 +655,28 @@ void dropHeld(bool thrown) {
                 util::log("ryulab grab: dilempar arah kamera, jenis %s, volume %.3f m3, kecepatan %.0f m/s",
                           kindName(g_heldKind), double(vol), double(throwSpeed));
             }
-            if (heldPed) {  // ragdoll only the thrown ped/animal, never the player
+            if (heldPed) {  // ragdoll only the thrown ped/animal, never the player.
+                // Unfreeze + gravity + collision BEFORE ragdoll/velocity, or the ped
+                // hangs horizontal mid-air exactly as carried.
+                ENTITY::FREEZE_ENTITY_POSITION(held, FALSE);
+                ENTITY::SET_ENTITY_DYNAMIC(held, TRUE);
+                ENTITY::SET_ENTITY_HAS_GRAVITY(held, TRUE);
+                ENTITY::SET_ENTITY_COLLISION(held, TRUE, TRUE, TRUE);
                 PED::SET_PED_CAN_RAGDOLL(held, TRUE);
+                PED::SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT(held, TRUE);
+                TASK::CLEAR_PED_TASKS(held, FALSE, FALSE);
                 TASK::TASK_KNOCKED_OUT(held, 0, FALSE);
+                PHYSICS::ACTIVATE_PHYSICS(held);
             }
             ENTITY::SET_ENTITY_VELOCITY(held, vel);  // velocity only on the thrown entity
             // Tumble spin around the horizontal axis across the throw direction.
             const float hl = std::sqrt(vel.x * vel.x + vel.y * vel.y) + 0.001f;
             const float spin = g_heldKind == kBottle ? 11.f : g_heldKind == kBall ? 7.f
-                               : g_heldKind == kFurniture ? 2.5f : 5.f;
+                               : g_heldKind == kFurniture ? 2.5f : g_heldKind == kHuman ? 3.5f : 5.f;
             ENTITY::SET_ENTITY_ANGULAR_VELOCITY(
                 held, game::vec(-vel.y / hl * spin, vel.x / hl * spin, spin * 0.25f));
+            if (heldPed)  // velocity alone is often ignored by a fresh ragdoll: push the centre of mass too
+                ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(held, 1, vel, FALSE, TRUE, TRUE, FALSE);
             g_throwVel = vel; g_throwBoostStart = g_grabNow; g_throwBoostUntil = g_grabNow + 0.35;
             g_flight = Flight{held, g_aimTarget, from, g_grabNow + 4.0, vol, throwSpeed, g_heldKind, g_aimHead};
         } else {
@@ -653,8 +702,12 @@ void tickGrab(double now) {
         ENTITY::SET_ENTITY_COLLISION(g_thrownEnt, TRUE, TRUE, TRUE);
         PHYSICS::ACTIVATE_PHYSICS(g_thrownEnt);
         const float el = float(now - g_throwBoostStart);
-        ENTITY::SET_ENTITY_VELOCITY(g_thrownEnt,
-                                    game::vec(g_throwVel.x, g_throwVel.y, g_throwVel.z - 9.8f * el));
+        const Vector3 bv = game::vec(g_throwVel.x, g_throwVel.y, g_throwVel.z - 9.8f * el);
+        ENTITY::SET_ENTITY_VELOCITY(g_thrownEnt, bv);
+        if (ENTITY::IS_ENTITY_A_PED(g_thrownEnt)) {  // ragdoll peds ignore plain velocity: keep pushing + ragdoll on
+            PED::SET_PED_CAN_RAGDOLL(g_thrownEnt, TRUE);
+            ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(g_thrownEnt, 1, bv, FALSE, TRUE, TRUE, FALSE);
+        }
     }
     if (g_thrownEnt.valid() && now >= g_noCollideUntil) {  // restore player collision after a throw
         if (game::exists(g_thrownEnt)) {
@@ -1152,6 +1205,11 @@ int buildWorld(int timeM) {
                 "Arahkan kamera ke NPC untuk mengunci target (penanda merah), R ganti bidik dada/kepala, E lagi/klik kiri "
                 "melempar — kena NPC berdampak ragdoll/knockback+damage sesuai massa & kecepatan. Kendaraan tidak bisa diambil.")
         .noSave()
+        .toggle("Subtitle Bahasa Indonesia", &subtitleid::enabled(),
+                "RYULAB: menerjemahkan baris tujuan/objektif game ke Bahasa Indonesia secara offline (kamus frasa + "
+                "kata, tanpa API) dan menampilkannya sebagai subtitle di atas aslinya. Subtitle dialog NPC belum bisa "
+                "diintersepsi lewat SDK ViceHook, jadi cakupannya baris tujuan dan teks yang terbaca.",
+                [] { subtitleid::onToggled(); })
         .action("Reveal Map",
                 "Clears the fog from the whole pause map. Press twice: it's saved with your game and can't be "
                 "undone.",
@@ -1278,6 +1336,7 @@ void tick(double now) {
 
     tickWater(now);  // RYULAB Kuras Air (Alt+K), re-applied every frame
     tickGrab(now);  // RYULAB Ambil & Lempar (E)
+    subtitleid::tick(now);  // RYULAB Subtitle Bahasa Indonesia
     weather::tick(now);
     weatherfix::tick(now);
 
