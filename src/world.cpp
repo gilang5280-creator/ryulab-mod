@@ -1324,13 +1324,34 @@ int buildWorld(int timeM) {
                 "RYULAB: subtitle dialog NPC dan baris tujuan diterjemahkan ke Bahasa Indonesia secara offline "
                 "(kamus frasa + kata, tanpa API) dan menggantikan teks Inggrisnya langsung di renderer subtitle game.",
                 [] { subtitleid::onToggled(); })
-        .toggle("Mode Superman (wheel: tahan \\)", &g_superMode,
-                "RYULAB: toggle Mode Superman. Saat ON, TAHAN \\ membuka radial wheel kemampuan Superman "
-                "(integrasi Kingys Radial Menu + Superman DannyMZ): 1 Terbang (WASD, Space naik, Ctrl turun, Shift cepat), "
-                "2 Super Speed, 3 Kekuatan Super (klik kiri = hantaman), 4 Kebal/Invincible, 5 Laser Mata (tahan klik kiri), "
-                "6 Super Jump (Space). Pilih slot dengan A/D atau angka 1-6, lepas \\ untuk mengaktifkan/mematikan kemampuan. "
+        .toggle("Mode Superman", &g_superMode,
+                "RYULAB: toggle Mode Superman (tanpa wheel). Saat ON, skill di bawah aktif dan bisa dinyalakan/dimatikan "
+                "langsung dengan hotkey: Alt+1 Terbang, Alt+2 Super Speed, Alt+3 Kekuatan Super, Alt+4 Kebal, "
+                "Alt+5 Laser Mata, Alt+6 Super Jump — atau lewat toggle skill-nya di menu ini. "
                 "Mod Superman Lua asli juga terpasang di paket (menu Lua SUPERMAN > Powers).",
-                [] { util::notify(g_superMode ? "RYULAB: Mode Superman ON — tahan \\ untuk wheel kemampuan" : "RYULAB: Mode Superman OFF"); })
+                [] { util::notify(g_superMode ? "RYULAB: Mode Superman ON — Alt+1..6 untuk skill (lihat menu World)" : "RYULAB: Mode Superman OFF"); })
+        .noSave()
+        .toggle("Superman: Terbang [Alt+1]", &g_superFly,
+                "RYULAB Superman: terbang. Nyalakan Mode Superman dulu, lalu Alt+1 atau toggle ini. "
+                "Saat terbang: WASD arah kamera, Space naik, Ctrl turun, Shift cepat.")
+        .noSave()
+        .toggle("Superman: Super Speed [Alt+2]", &g_superSpeed,
+                "RYULAB Superman: lari lebih cepat. Nyalakan Mode Superman dulu, lalu Alt+2 atau toggle ini.")
+        .noSave()
+        .toggle("Superman: Kekuatan Super [Alt+3]", &g_superStrength,
+                "RYULAB Superman: hantaman super. Nyalakan Mode Superman dulu, lalu Alt+3 atau toggle ini. "
+                "Pakai: klik kiri untuk menghantam di depanmu.")
+        .noSave()
+        .toggle("Superman: Kebal/Invincible [Alt+4]", &g_superInv,
+                "RYULAB Superman: kebal damage. Nyalakan Mode Superman dulu, lalu Alt+4 atau toggle ini.")
+        .noSave()
+        .toggle("Superman: Laser Mata [Alt+5]", &g_superLaser,
+                "RYULAB Superman: laser mata. Nyalakan Mode Superman dulu, lalu Alt+5 atau toggle ini. "
+                "Pakai: tahan klik kiri, sinar merah + ledakan di titik bidik.")
+        .noSave()
+        .toggle("Superman: Super Jump [Alt+6]", &g_superJump,
+                "RYULAB Superman: lompatan super. Nyalakan Mode Superman dulu, lalu Alt+6 atau toggle ini. "
+                "Pakai: tekan Space untuk melompat jauh.")
         .noSave()
         .toggle("Mode Spicy 18+ (VISF + OStimGTA)", &g_spicyMode,
                 "RYULAB: toggle on/off mod dewasa di paket: VISF-VISE-Port (intimacy.enabled di mods.ini, "
@@ -1433,33 +1454,24 @@ int buildMission() {
 }
 
 
-// RYULAB Mode Superman + radial ability wheel (integrasi Kingys Radial + Superman DannyMZ):
-// toggle ON -> tahan \ membuka wheel kemampuan Superman; A/D atau 1-6 memilih slot, lepas \ mengaktifkan.
-bool g_wheelOpen=false; int g_wheelSel=0;
+// RYULAB Mode Superman (tanpa wheel): toggle ON -> skill dinyalakan/dimatikan langsung
+// dengan hotkey Alt+1..6 atau toggle skill di menu World; label menu menunjukkan keybind-nya.
 const char* const kSuperNames[6]={"Terbang","Super Speed","Kekuatan Super","Kebal (Invincible)","Laser Mata","Super Jump"};
 bool* superFlag(int i){ bool* f[6]={&g_superFly,&g_superSpeed,&g_superStrength,&g_superInv,&g_superLaser,&g_superJump}; return f[i]; }
 void tickSuperman(double now){
-  (void)now; Ped me=PLAYER::PLAYER_PED_ID(); if(!game::exists(me)) return;
-  if(!g_superMode){ if(g_wheelOpen) g_wheelOpen=false; return; }
-  const bool wheelKey=ui::keyDown(0xDC); // VK_OEM_5 backslash, sama dengan Kingys Radial
-  if(wheelKey && !g_wheelOpen){ g_wheelOpen=true;
-    util::notify("RYULAB SUPERMAN WHEEL: 1 Terbang | 2 Speed | 3 Kekuatan | 4 Kebal | 5 Laser | 6 Super Jump — A/D pilih, lepas \\ aktifkan"); }
-  if(g_wheelOpen){
-    if(ui::keyPressed('A')||ui::keyPressed(0x25)) g_wheelSel=(g_wheelSel+5)%6;
-    if(ui::keyPressed('D')||ui::keyPressed(0x27)) g_wheelSel=(g_wheelSel+1)%6;
-    for(int i=0;i<6;i++) if(ui::keyPressed('1'+i)) g_wheelSel=i;
-    Vector3 pc=ENTITY::GET_ENTITY_COORDS(me,FALSE);
-    const int cols[6][3]={{0,195,255},{70,255,107},{255,136,0},{246,207,101},{255,45,45},{209,94,255}};
-    for(int i=0;i<6;i++){ float a=float(i)*1.0472f; bool sel=i==g_wheelSel;
-      GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x+std::cos(a)*2.2f,pc.y+std::sin(a)*2.2f,pc.z+1.6f},
-        cols[i][0],cols[i][1],cols[i][2], sel?4.f:2.f, sel?500.f:150.f); }
-    if(!wheelKey){ g_wheelOpen=false; bool* f=superFlag(g_wheelSel); *f=!*f;
-      util::notify("RYULAB Superman: %s %s", kSuperNames[g_wheelSel], *f?"ON":"OFF");
-      util::log("ryulab superman: %s %s", kSuperNames[g_wheelSel], *f?"ON":"OFF");
-      if(g_wheelSel==3) ENTITY::SET_ENTITY_INVINCIBLE(me, g_superInv?TRUE:FALSE);
-      if(g_wheelSel==1 && !g_superSpeed) PED::SET_PED_MOVE_RATE_OVERRIDE(me,1.0f);
-    }
+  Ped me=PLAYER::PLAYER_PED_ID(); if(!game::exists(me)) return;
+  if(!g_superMode){
+    if(g_superInv) ENTITY::SET_ENTITY_INVINCIBLE(me,FALSE);
     return;
+  }
+  if(!ui::isOpen() && ui::keyDown(0x12)){  // Alt+1..6 toggle skill langsung
+    for(int i=0;i<6;i++) if(ui::keyPressed('1'+i)){
+      bool* f=superFlag(i); *f=!*f;
+      util::notify("RYULAB Superman: %s %s (Alt+%d)", kSuperNames[i], *f?"ON":"OFF", i+1);
+      util::log("ryulab superman: %s %s", kSuperNames[i], *f?"ON":"OFF");
+      if(i==3 && !g_superInv) ENTITY::SET_ENTITY_INVINCIBLE(me,FALSE);
+      if(i==1 && !g_superSpeed) PED::SET_PED_MOVE_RATE_OVERRIDE(me,1.0f);
+    }
   }
   if(g_superInv) ENTITY::SET_ENTITY_INVINCIBLE(me,TRUE);
   if(g_superSpeed) PED::SET_PED_MOVE_RATE_OVERRIDE(me,1.15f);
@@ -1524,7 +1536,7 @@ void tick(double now) {
     tickWater(now);  // RYULAB Kuras Air (Alt+K), re-applied every frame
     tickGrab(now);  // RYULAB Ambil & Lempar (T)
     subtitleid::tick(now);  // RYULAB Subtitle Bahasa Indonesia
-    tickSuperman(now);  // RYULAB Mode Superman radial wheel
+    tickSuperman(now);  // RYULAB Mode Superman (Alt+1..6, tanpa wheel)
     weather::tick(now);
     weatherfix::tick(now);
 
