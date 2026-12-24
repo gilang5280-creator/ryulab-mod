@@ -63,11 +63,21 @@ void tickWater() {
         if (g_waterJernih) {
             GRAPHICS::ANIMPOSTFX_STOP_ALL();
             PED::SET_PED_MAX_TIME_UNDERWATER(PLAYER::PLAYER_PED_ID(), 3600.f);
+            // Bright seabed: no fog/exposure setter exists in natives.h, so lock midday sun
+            // every frame and flood the area around the player with warm white point lights
+            // (DRAW_LIGHT_WITH_RANGE is per-frame; ~1000 intensity floods per sandbox.cpp).
+            CLOCK::SET_CLOCK_TIME(12, 0, 0, FALSE);
+            CLOCK::PAUSE_CLOCK(TRUE, FALSE);
+            GRAPHICS::_DISABLE_FAR_ARTIFICIAL_LIGHTS(FALSE);
+            const Vector3 pc = ENTITY::GET_ENTITY_COORDS(PLAYER::PLAYER_PED_ID(), FALSE);
+            for (float dx : {-60.f, -30.f, 0.f, 30.f, 60.f})
+                for (float dy : {-60.f, -30.f, 0.f, 30.f, 60.f})
+                    GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x + dx, pc.y + dy, pc.z + 25.f},
+                                                    255, 244, 224, 90.f, 900.f);
             if (!g_waterJernihApplied) {
                 weather::applyName("am_sunny");
-                CLOCK::SET_CLOCK_TIME(12, 0, 0, FALSE);
                 g_waterJernihApplied = true;
-                util::log("ryulab kuras-air: Mode Jernih aktif (postfx/timecycle dibersihkan, cerah siang)");
+                util::log("ryulab kuras-air: Mode Jernih aktif (postfx/timecycle dibersihkan, cerah siang terkunci, lampu area terang)");
             }
         }
         g_waterEffectsOff = true;
@@ -76,6 +86,7 @@ void tickWater() {
         WATER::SET_CALMED_WAVE_HEIGHT_SCALER(1.f);
         vh::invoke<void>(kClearPuddleLevelOverride);
         vh::invoke<void>(kDisableInWaterPtfx, false);
+        CLOCK::PAUSE_CLOCK(FALSE, FALSE);  // release Mode Jernih midday lock
         vh::invoke<void>(kResetWaterGridCentre);
         g_waterEffectsOff = false;
         g_waterJernihApplied = false;
