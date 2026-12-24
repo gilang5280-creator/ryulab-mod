@@ -2,7 +2,7 @@
 
 RYULAB is a fork of [Kerosene](https://github.com/ACDevkit/Kerosene) by ACDevkit and contributors (MIT License, see LICENSE).
 Changes: RYULAB branding/logo and red theme, menu opens with **F3** (F4 stays free), and **Kuras Air**
-(World menu / Alt+K) to drain all water (-30/-60/-120/-200 m, flood +15 m, restore).
+(World menu / Alt+K) to drain all water (default -300 m maximal; presets -30/-60/-120/-200/-300 m, flood +15 m, restore).
 
 ---
 

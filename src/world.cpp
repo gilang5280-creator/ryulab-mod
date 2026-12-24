@@ -38,9 +38,9 @@ void setWaterTarget(float offset) {
 }
 void tickWater() {
     if (ui::keyPressed('K') && (ui::keyMods('K') & ui::kModAlt))
-        setWaterTarget(g_waterDrained ? 0.f : -60.f);
+        setWaterTarget(g_waterDrained ? 0.f : -300.f);
     if (g_waterCurrent != g_waterTarget) {
-        const float step = 0.1f;  // ~6 m/s at 60 fps, smooth drain/refill
+        const float step = 0.5f;  // ~30 m/s at 60 fps: -300 m drains in ~10 s
         g_waterCurrent = g_waterCurrent < g_waterTarget
             ? std::min(g_waterTarget, g_waterCurrent + step)
             : std::max(g_waterTarget, g_waterCurrent - step);
@@ -471,8 +471,8 @@ int buildWorld(int timeM) {
               [] { MISC::SET_GRAVITY_LEVEL(g_gravity); })
         .exp()
         .toggle("Kuras Air: Kuras Seluruh Air (Alt+K)", &g_waterDrained,
-                "RYULAB: menguras air ke -60 m (aman jernih) + bersihkan sisa kolam/efek bawah air. Alt+K kuras/pulihkan. Lebih dalam: preset di bawah, area sangat dalam bisa tetap gelap/blur.",
-                [] { setWaterTarget(g_waterDrained ? -60.f : 0.f); })
+                "RYULAB: menguras air maksimal ke -300 m + bersihkan sisa kolam/efek bawah air. Alt+K kuras/pulihkan. Preset lebih dangkal di bawah; area sangat dalam bisa tetap gelap/blur, Mode Jernih membantu.",
+                [] { setWaterTarget(g_waterDrained ? -300.f : 0.f); })
         .noSave()
         .toggle("Kuras Air: Mode Jernih (anti gelap/blur)", &g_waterJernih,
                 "RYULAB: saat terkuras, matikan postFX bawah air, bersihkan timecycle, paksa cerah siang, oksigen penuh. Matikan jika mengganggu misi/cuaca.",
