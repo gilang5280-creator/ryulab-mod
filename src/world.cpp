@@ -34,9 +34,14 @@ bool g_waterJernihApplied = false;
 bool g_waterEkosistem = true;  // Ekosistem Laut: keep sea fauna rendered/alive while drained
 double g_nextEkosistem = 0;
 int g_ekosistemCount = -1;
+std::vector<Entity> g_faunaSpawned;  // sea animals we respawned (cleaned up on restore)
+bool g_faunaSpawning = false;
+double g_nextFaunaSpawn = 0;
+int g_faunaModelIdx = 0;
 void setWaterTarget(float offset) {
     g_waterTarget = offset;
     g_waterDrained = offset < -0.5f;
+    if (g_waterDrained) g_waterJernih = true;  // drained seabed is unusable dark: Jernih always on
     util::log("ryulab kuras-air: target %.0f m", double(offset));
 }
 // Ekosistem Laut: draining moves the surface, so fish/sea animals end up out of water and their AI
@@ -75,6 +80,64 @@ void tickEkosistem(double now) {
         g_ekosistemCount = kept;
         util::log("ryulab ekosistem: %d hewan laut dijaga tetap hidup/terrender", kept);
     }
+    // Respawn: pinning alone was not enough — ambient sea fauna despawns before/without ever
+    // rendering once the water is gone (user: cave seabed empty). If few animals are around,
+    // spawn our own sea fauna on the seabed nearby (models from data/peds.txt catalog), pinned
+    // invincible mission entities, capped, removed again when the water is restored.
+    g_faunaSpawned.erase(std::remove_if(g_faunaSpawned.begin(), g_faunaSpawned.end(),
+                                        [](Entity& e) { return !game::exists(e); }),
+                         g_faunaSpawned.end());
+    if (kept >= 6 || (int)g_faunaSpawned.size() >= 12 || g_faunaSpawning || now < g_nextFaunaSpawn)
+        return;
+    g_nextFaunaSpawn = now + 8.0;
+    g_faunaSpawning = true;
+    const Vector3 base = pc;
+    jobs::post("RYULAB ekosistem laut", [base] {
+        static const char* const kSeaModels[] = {
+            "crf_shark_blacktip_m_00", "crr_turtle_seagreen_m_00", "crf_ray_eaglespotted_m_00",
+            "crm_dolphin_bottlenosecommon_m_00", "crf_barracuda_great_m_00",
+            "crf_stingray_atlantic_m_00", "crc_crab_stoneflorida_m_00", "crf_cobia_generic_m_00",
+        };
+        int made = 0;
+        for (int i = 0; i < 4 && (int)g_faunaSpawned.size() < 12; ++i) {
+            const char* name = kSeaModels[(g_faunaModelIdx++) % 8];
+            const uint64_t key = util::modelKey(name);
+            if (!game::loadModel(key, 4000) || !game::modelIsPed(key)) {
+                game::releaseModel(key);
+                util::log("ryulab ekosistem: model %s tidak bisa di-spawn", name);
+                continue;
+            }
+            const float ang = float(i) * 1.7f + float(g_faunaModelIdx) * 0.6f;
+            const float dist = 14.f + float(i % 3) * 8.f;
+            Vector3 pos{base.x + std::cos(ang) * dist, base.y + std::sin(ang) * dist, base.z};
+            float z = 0;
+            if (game::groundZ(pos, &z) && std::fabs(z - base.z) < 25.f) pos.z = z + 0.6f;
+            Ped p;
+            const bool ok = game::createPed(key, pos, ang * 57.3f, &p);
+            game::releaseModel(key);
+            if (!ok || !game::exists(p)) continue;
+            ENTITY::SET_ENTITY_AS_MISSION_ENTITY(p, TRUE, TRUE);
+            ENTITY::SET_ENTITY_INVINCIBLE(p, TRUE);
+            ENTITY::SET_ENTITY_HEALTH(p, 200, Entity{}, FALSE, FALSE);
+            PED::SET_PED_MAX_TIME_UNDERWATER(p, 3600.f);
+            PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(p, TRUE);
+            PED::SET_PED_FLEE_ATTRIBUTES(p, 0, FALSE);
+            TASK::TASK_WANDER_STANDARD(p, 10.f, 10);
+            g_faunaSpawned.push_back(p);
+            ++made;
+        }
+        util::log("ryulab ekosistem: %d hewan laut di-spawn ulang di dasar laut (total %zu)",
+                  made, g_faunaSpawned.size());
+        g_faunaSpawning = false;
+    });
+}
+void cleanupFauna() {
+    for (Entity& e : g_faunaSpawned)
+        if (game::exists(e)) game::deleteEntity(e);
+    if (!g_faunaSpawned.empty())
+        util::log("ryulab ekosistem: %zu hewan laut spawn dibersihkan", g_faunaSpawned.size());
+    g_faunaSpawned.clear();
+    g_ekosistemCount = -1;
 }
 void tickWater(double now) {
     tickEkosistem(now);
@@ -128,12 +191,25 @@ void tickWater(double now) {
             float fx = cam.x - pc.x, fy = cam.y - pc.y;
             const float fl = std::sqrt(fx * fx + fy * fy);
             if (fl > 0.01f) { fx /= fl; fy /= fl; } else { fx = 0.f; fy = 1.f; }
+            // Deep seabed/cave was still near-black teal (user screenshot): much stronger,
+            // wider daylight rig — front key, both sides, back, high top, plus a ring around
+            // the player so cave walls/seabed texture read clearly in every direction.
             GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x + fx * 6.f, pc.y + fy * 6.f, pc.z + 3.2f},
-                                            255, 248, 235, 20.f, 260.f);  // front fill, follows camera
-            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x - fx * 4.f, pc.y - fy * 4.f, pc.z + 4.5f},
-                                            255, 244, 224, 22.f, 140.f);  // gentle back/rim balance
-            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x, pc.y, pc.z + 14.f},
-                                            255, 250, 240, 45.f, 220.f);  // soft top, seabed texture
+                                            255, 248, 235, 38.f, 650.f);  // front key, follows camera
+            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x - fy * 7.f, pc.y + fx * 7.f, pc.z + 4.f},
+                                            255, 246, 230, 34.f, 420.f);  // left fill
+            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x + fy * 7.f, pc.y - fx * 7.f, pc.z + 4.f},
+                                            255, 246, 230, 34.f, 420.f);  // right fill
+            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x - fx * 5.f, pc.y - fy * 5.f, pc.z + 5.f},
+                                            255, 244, 224, 36.f, 380.f);  // back/rim balance
+            GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x, pc.y, pc.z + 18.f},
+                                            255, 250, 240, 70.f, 600.f);  // top daylight, seabed texture
+            for (int i = 0; i < 4; ++i) {  // ring: cave walls around the player
+                const float a = float(i) * 1.5708f;
+                GRAPHICS::DRAW_LIGHT_WITH_RANGE(
+                    {pc.x + std::cos(a) * 18.f, pc.y + std::sin(a) * 18.f, pc.z + 7.f},
+                    255, 247, 232, 42.f, 320.f);
+            }
             if (!g_waterJernihApplied) {
                 weather::applyName("am_sunny");
                 g_waterJernihApplied = true;
@@ -150,6 +226,7 @@ void tickWater(double now) {
         vh::invoke<void>(kResetWaterGridCentre);
         g_waterEffectsOff = false;
         g_waterJernihApplied = false;
+        cleanupFauna();  // remove respawned sea fauna now the water is back
         util::log("ryulab kuras-air: efek air dipulihkan");
     }
 }
