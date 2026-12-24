@@ -250,6 +250,11 @@ Vector3 g_heldMin{-0.3f, -0.3f, -0.3f}, g_heldMax{0.3f, 0.3f, 0.3f};
 bool g_heldLarge = false;
 Entity g_thrownEnt;          // just-thrown entity, no-collision with player until g_noCollideUntil
 double g_noCollideUntil = 0;
+// A single SET_ENTITY_VELOCITY right after unfreezing a static prop is often lost before the
+// entity enters the physics world, leaving it hanging frozen mid-air (seen in game: bench/cooler
+// stuck floating). Re-apply the launch velocity (gravity-compensated) every frame briefly.
+Vector3 g_throwVel{0, 0, 0};
+double g_throwBoostUntil = 0, g_throwBoostStart = 0;
 constexpr uint64_t kGrabModelDimensions = 0x2FAB58182347222Aull;  // GET_MODEL_DIMENSIONS
 void measureHeld(const Entity& e) {
     g_heldMin = game::vec(-0.3f, -0.3f, -0.3f); g_heldMax = game::vec(0.3f, 0.3f, 0.3f);
@@ -269,6 +274,7 @@ void measureHeld(const Entity& e) {
 }
 // Place the held entity centred on the player: heading follows the player, model centre offset
 // compensated, frozen with zero velocity so its physics can never push/ragdoll the player.
+float g_carryBack = 0, g_carryUp = 0;  // windup offset while throw anim plays
 void placeHeld(Ped me) {
     const Vector3 pc = game::coords(me);
     const float h = game::heading(me);  // radians
@@ -281,17 +287,17 @@ void placeHeld(Ped me) {
     if (g_heldLarge) {  // overhead, long axis across the body
         eh = (l >= w) ? h + 1.5707963f : h;
         dist = 0.1f;
-        z = pc.z + 1.95f - g_heldMin.z;  // bottom just above the head/hands
+        z = pc.z + 1.72f - g_heldMin.z;  // bottom resting on raised hands, not floating above
     } else {            // in front of the chest, long axis across
         eh = (l > w * 1.4f) ? h + 1.5707963f : h;
         dist = 0.5f + std::min(l, w) * 0.5f;
-        z = pc.z + 1.05f - cz;
+        z = pc.z + 0.95f - cz;  // chest height, hands under it
     }
     // Rotate local centre offset by entity heading (local Y = forward at heading).
     const float ex = -std::sin(eh), ey = std::cos(eh);     // entity forward
     const float rx = std::cos(eh), ry = std::sin(eh);      // entity right
-    const Vector3 pos = game::vec(pc.x + fx * dist - (rx * cx + ex * cy),
-                                  pc.y + fy * dist - (ry * cx + ey * cy), z);
+    const Vector3 pos = game::vec(pc.x + fx * (dist - g_carryBack) - (rx * cx + ex * cy),
+                                  pc.y + fy * (dist - g_carryBack) - (ry * cx + ey * cy), z + g_carryUp);
     ENTITY::SET_ENTITY_COORDS_NO_OFFSET(g_held, pos, TRUE, TRUE, FALSE, -1.0f);
     ENTITY::SET_ENTITY_HEADING(g_held, eh);
     ENTITY::SET_ENTITY_VELOCITY(g_held, game::vec(0, 0, 0));
@@ -299,7 +305,11 @@ void placeHeld(Ped me) {
 double g_grabAnimT = -1;   // pickup animation start (seconds, tick clock)
 double g_throwAnimT = -1;  // throw swing start
 double g_grabNow = 0;
+// Bone tags = (ElfHash(upper-case name) % 0xFE8F) + 0x170 per ViceHook SDK (SKEL_R_FOREARM 0xD3AB checks out).
 constexpr int kBoneSpine = 0x384C, kBoneRUpperArm = 0xB3F1, kBoneRForearm = 0xD3AB, kBoneRHand = 0x590E;
+constexpr int kBoneLUpperArm = 0x93F1, kBoneLForearm = 0xD1AB, kBoneLHand = 0x872E;
+constexpr int kBoneRClavicle = 0xD612, kBoneLClavicle = 0x7612;
+bool g_throwPending = false;  // windup playing, entity releases at the swing peak
 using BoneRotFn = BOOL (*)(Ped, int, float, float, float);
 using BoneClearFn = void (*)(Ped, int);
 BoneRotFn boneRot() {
@@ -314,42 +324,63 @@ void boneClear(Ped p) {
     if (!tried) { tried = true;
         if (HMODULE m = GetModuleHandleW(L"ViceHook.dll"))
             fn = reinterpret_cast<BoneClearFn>(reinterpret_cast<void*>(GetProcAddress(m, "pedBoneRotationClear"))); }
-    if (fn) for (int b : {kBoneSpine, kBoneRUpperArm, kBoneRForearm, kBoneRHand}) fn(p, b);
+    if (fn) for (int b : {kBoneSpine, kBoneRUpperArm, kBoneRForearm, kBoneRHand, kBoneLUpperArm,
+                          kBoneLForearm, kBoneLHand, kBoneRClavicle, kBoneLClavicle}) fn(p, b);
 }
-// Pose keyframes (spine pitch, upper-arm pitch, forearm pitch) in degrees, eased.
-void poseArm(Ped me, float spine, float upper, float fore) {
+// Two-arm grip poses (spine, upper-arm, forearm, hand-curl pitch in degrees, eased).
+// Large: both arms raised overhead, palms under the object's bottom. Small: both hands at chest
+// gripping the sides/bottom like holding a ball/bottle. Hand curl sells the grip.
+void poseArms(Ped me, float spine, float upper, float fore, float hand, float spread = 0.f) {
     if (auto fn = boneRot()) {
         fn(me, kBoneSpine, spine, 0.f, 0.f);
-        fn(me, kBoneRUpperArm, upper, 0.f, 0.f);
+        fn(me, kBoneRClavicle, upper * 0.18f, 0.f, -spread);
+        fn(me, kBoneLClavicle, upper * 0.18f, 0.f, spread);
+        fn(me, kBoneRUpperArm, upper, 0.f, -spread);
+        fn(me, kBoneLUpperArm, upper, 0.f, spread);
         fn(me, kBoneRForearm, fore, 0.f, 0.f);
+        fn(me, kBoneLForearm, fore, 0.f, 0.f);
+        fn(me, kBoneRHand, hand, 0.f, 0.f);
+        fn(me, kBoneLHand, hand, 0.f, 0.f);
     }
 }
 float ease(float t) { t = std::clamp(t, 0.f, 1.f); return t * t * (3.f - 2.f * t); }
 void tickGrabAnim(Ped me) {
-    if (g_throwAnimT >= 0) {  // wind back then swing forward, ~0.45 s
-        const float t = float(g_grabNow - g_throwAnimT) / 0.45f;
-        if (t >= 1.f) { g_throwAnimT = -1; boneClear(me); return; }
-        const float wind = t < 0.35f ? ease(t / 0.35f) : 1.f - ease((t - 0.35f) / 0.65f);
-        const float swing = t < 0.35f ? 0.f : ease((t - 0.35f) / 0.65f);
-        poseArm(me, -12.f * wind + 18.f * swing, -70.f * wind + 55.f * swing, -50.f * wind + 20.f * swing);
+    if (g_throwAnimT >= 0) {
+        // Windup (0-0.22 s, entity still gripped and pulled back/up) -> release at swing peak ->
+        // follow-through (arms sweep forward/down, spine twists into it) -> recover. ~0.75 s.
+        const float el = float(g_grabNow - g_throwAnimT);
+        if (el >= 0.75f) { g_throwAnimT = -1; g_carryBack = g_carryUp = 0; boneClear(me); return; }
+        const float wind = el < 0.22f ? ease(el / 0.22f) : 1.f - ease((el - 0.22f) / 0.18f);
+        const float swing = el < 0.22f ? 0.f : ease((el - 0.22f) / 0.20f);
+        const float recover = el < 0.45f ? 0.f : ease((el - 0.45f) / 0.30f);
+        g_carryBack = 0.35f * wind; g_carryUp = 0.25f * wind;
+        const float baseUpper = g_heldLarge ? -158.f : -48.f;
+        const float baseFore = g_heldLarge ? -18.f : -72.f;
+        poseArms(me, (-14.f * wind + 20.f * swing) * (1.f - recover),
+                 (baseUpper - 28.f * wind + 95.f * swing) * (1.f - recover) - 10.f * recover,
+                 (baseFore - 35.f * wind + 55.f * swing) * (1.f - recover),
+                 (-45.f * wind + 30.f * swing) * (1.f - recover), 12.f * (1.f - recover));
         return;
     }
     if (!g_held.valid()) return;
-    if (g_grabAnimT >= 0) {  // bend down, reach, lift to carry pose over ~0.8 s
+    if (g_grabAnimT >= 0) {  // bend down, both hands reach, lift to carry pose over ~0.8 s
         const float t = float(g_grabNow - g_grabAnimT) / 0.8f;
         if (t < 1.f) {
             const float bend = t < 0.45f ? ease(t / 0.45f) : 1.f - ease((t - 0.45f) / 0.55f);
             const float lift = ease(std::clamp((t - 0.3f) / 0.7f, 0.f, 1.f));
-            poseArm(me, 38.f * bend, 45.f * bend - 38.f * lift, 25.f * bend - 55.f * lift);
+            const float carryUpper = g_heldLarge ? -158.f : -48.f;
+            const float carryFore = g_heldLarge ? -18.f : -72.f;
+            poseArms(me, 38.f * bend - 4.f * lift, 45.f * bend + carryUpper * lift,
+                     25.f * bend + carryFore * lift, -45.f * lift, 14.f * lift);
             return;
         }
         g_grabAnimT = -1;
     }
-    // Carry pose held while walking/running: forearm up in front, slight bob from speed.
+    // Carry grip held while walking/running, slight bob from speed.
     const float speed = std::abs(ENTITY::GET_ENTITY_SPEED(me));
     const float bob = std::sin(float(g_grabNow) * (4.f + speed)) * std::min(speed, 6.f) * 1.2f;
-    if (g_heldLarge) poseArm(me, -4.f, -150.f + bob, -25.f);  // both hands overhead (right shown)
-    else poseArm(me, 4.f, -38.f + bob, -58.f - bob);
+    if (g_heldLarge) poseArms(me, -4.f, -158.f + bob, -18.f, -45.f, 16.f);   // overhead, palms under bottom
+    else poseArms(me, 4.f, -48.f + bob, -72.f - bob, -50.f, 18.f);           // chest, hands gripping sides/bottom
 }
 Entity findAimTarget(Ped me) {  // nearest NPC close to camera crosshair ray, up to 60 m
     const Vector3 cam = CAM::GET_GAMEPLAY_CAM_COORD();
@@ -382,8 +413,9 @@ void dropHeld(bool thrown) {
         ENTITY::DETACH_ENTITY(held, TRUE, TRUE);
         ENTITY::FREEZE_ENTITY_POSITION(held, FALSE);
         ENTITY::SET_ENTITY_DYNAMIC(held, TRUE);
+        ENTITY::SET_ENTITY_HAS_GRAVITY(held, TRUE);
         if (thrown) {
-            g_throwAnimT = g_grabNow;
+            if (g_throwAnimT < 0) g_throwAnimT = g_grabNow; g_throwPending = false; g_carryBack = g_carryUp = 0;
             // Launch from in front of the head, clear of the player's body, and keep player<->entity
             // collision off briefly: re-enabling collision while overlapping was launching the player.
             const Vector3 pc = game::coords(me);
@@ -397,26 +429,43 @@ void dropHeld(bool thrown) {
             g_thrownEnt = held; g_noCollideUntil = g_grabNow + 0.9;
             ENTITY::SET_ENTITY_COLLISION(held, TRUE, TRUE, TRUE);
             PHYSICS::ACTIVATE_PHYSICS(held);
+            // Throw speed by volume, like a ball/bottle: small things fly fast and flat,
+            // big furniture slower with a higher arc.
+            const float vol = std::max(0.001f, (g_heldMax.x - g_heldMin.x) *
+                                                    (g_heldMax.y - g_heldMin.y) *
+                                                    (g_heldMax.z - g_heldMin.z));
+            const float throwSpeed = heldPed ? 18.f : std::clamp(30.f - std::cbrt(vol) * 7.f, 13.f, 30.f);
             Vector3 vel;
             if (g_aimTarget.valid() && g_aimTarget != me && g_aimTarget != held && game::exists(g_aimTarget)) {
-                // Ballistic arc to the aimed NPC: solve flight time from distance, add gravity drop.
+                // Ballistic arc to the aimed NPC's chest, leading its movement.
                 const Vector3 tp = game::coords(g_aimTarget);
-                const float dx = tp.x - from.x, dy = tp.y - from.y, dz = (tp.z + 0.9f) - from.z;
-                const float dist = std::sqrt(dx * dx + dy * dy);
-                const float t = std::clamp(dist / 22.f, 0.35f, 2.2f);
+                const float dist0 = std::sqrt((tp.x - from.x) * (tp.x - from.x) +
+                                              (tp.y - from.y) * (tp.y - from.y));
+                const float t = std::clamp(dist0 / throwSpeed, 0.3f, 2.5f);
+                const Vector3 tv = vh::invoke<Vector3>(0x95BE623A0D24F67Eull, g_aimTarget, FALSE);
+                const float dx = tp.x + tv.x * t - from.x, dy = tp.y + tv.y * t - from.y;
+                const float dz = (tp.z + 1.15f) - from.z;  // chest height
                 vel = game::vec(dx / t, dy / t, dz / t + 4.9f * t);
-                util::log("ryulab grab: dilempar ke NPC jarak %.0f m", double(dist));
+                util::log("ryulab grab: dilempar ke NPC jarak %.0f m, volume %.2f m3, kecepatan %.0f m/s",
+                          double(dist0), double(vol), double(throwSpeed));
             } else {
                 const Vector3 d = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
-                const float s = heldPed ? 20.f : 26.f;
-                vel = game::vec(d.x * s, d.y * s, d.z * s + s * 0.32f);
-                util::log("ryulab grab: dilempar arah kamera");
+                vel = game::vec(d.x * throwSpeed, d.y * throwSpeed,
+                                d.z * throwSpeed + throwSpeed * 0.30f);
+                util::log("ryulab grab: dilempar arah kamera, volume %.2f m3, kecepatan %.0f m/s",
+                          double(vol), double(throwSpeed));
             }
             if (heldPed) {  // ragdoll only the thrown ped/animal, never the player
                 PED::SET_PED_CAN_RAGDOLL(held, TRUE);
                 TASK::TASK_KNOCKED_OUT(held, 0, FALSE);
             }
             ENTITY::SET_ENTITY_VELOCITY(held, vel);  // velocity only on the thrown entity
+            // Tumble spin around the horizontal axis across the throw direction.
+            const float hl = std::sqrt(vel.x * vel.x + vel.y * vel.y) + 0.001f;
+            const float spin = std::clamp(9.f - std::cbrt(vol) * 2.f, 2.5f, 9.f);
+            ENTITY::SET_ENTITY_ANGULAR_VELOCITY(
+                held, game::vec(-vel.y / hl * spin, vel.x / hl * spin, spin * 0.25f));
+            g_throwVel = vel; g_throwBoostStart = g_grabNow; g_throwBoostUntil = g_grabNow + 0.35;
         } else {
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(held, me, TRUE);
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(me, held, TRUE);
@@ -431,6 +480,18 @@ void dropHeld(bool thrown) {
 void tickGrab(double now) {
     g_grabNow = now;
     const Ped me = game::me();
+    if (g_thrownEnt.valid() && now < g_throwBoostUntil && game::exists(g_thrownEnt)) {
+        // Keep it dynamic with gravity and re-apply launch velocity until physics owns it,
+        // so it can never hang stuck mid-air. vz decays with gravity for a natural arc.
+        ENTITY::FREEZE_ENTITY_POSITION(g_thrownEnt, FALSE);
+        ENTITY::SET_ENTITY_DYNAMIC(g_thrownEnt, TRUE);
+        ENTITY::SET_ENTITY_HAS_GRAVITY(g_thrownEnt, TRUE);
+        ENTITY::SET_ENTITY_COLLISION(g_thrownEnt, TRUE, TRUE, TRUE);
+        PHYSICS::ACTIVATE_PHYSICS(g_thrownEnt);
+        const float el = float(now - g_throwBoostStart);
+        ENTITY::SET_ENTITY_VELOCITY(g_thrownEnt,
+                                    game::vec(g_throwVel.x, g_throwVel.y, g_throwVel.z - 9.8f * el));
+    }
     if (g_thrownEnt.valid() && now >= g_noCollideUntil) {  // restore player collision after a throw
         if (game::exists(g_thrownEnt)) {
             ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(g_thrownEnt, me, FALSE);
@@ -451,7 +512,11 @@ void tickGrab(double now) {
             g_aimTarget = aim;
             if (aim.valid()) util::notify("RYULAB: target NPC terkunci — E/klik untuk melempar ke dia");
         }
-        if (ePressed || click) dropHeld(true);
+        if (g_throwPending) {  // release exactly at the swing peak, synced with the animation
+            if (now - g_throwAnimT >= 0.22) dropHeld(true);
+            return;
+        }
+        if (ePressed || click) { g_throwPending = true; g_throwAnimT = now; }
         return;
     }
     if (!ePressed) return;
