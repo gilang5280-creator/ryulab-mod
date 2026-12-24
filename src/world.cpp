@@ -242,6 +242,44 @@ void tickWater(double now) {
 // toward that NPC, or along the camera if none. Vehicles excluded.
 bool g_grabEnabled = false;
 bool g_superMode=false, g_superFly=false, g_superSpeed=false, g_superStrength=false, g_superInv=false, g_superLaser=false, g_superJump=false;
+
+// RYULAB Mode Spicy (18+): toggle on/off bundled adult mods VISF-VISE-Port (intimacy.enabled
+// in mods.ini next to vodka.exe) and OStimGTA (mods\OStimGTA.asi <-> .asi.off).
+// Plugins load at startup, so changes apply on next game start.
+bool g_spicyMode = false;
+std::wstring parentDir(std::wstring d) {
+    while (!d.empty() && (d.back() == L'\\' || d.back() == L'/')) d.pop_back();
+    size_t pos = d.find_last_of(L"\\/");
+    return pos == std::wstring::npos ? d : d.substr(0, pos + 1);
+}
+void applySpicyMode() {
+    std::wstring modsDir = parentDir(util::dataDir());
+    std::wstring vodkaDir = parentDir(modsDir);
+    std::wstring iniPath = vodkaDir + L"mods.ini";
+    std::string content;
+    if (FILE* f = _wfopen(iniPath.c_str(), L"rb")) {
+        char buf[4096]; size_t n;
+        while ((n = fread(buf, 1, sizeof buf, f)) > 0) content.append(buf, n);
+        fclose(f);
+    }
+    std::string line = std::string("intimacy.enabled = ") + (g_spicyMode ? "1" : "0");
+    size_t pos = content.find("intimacy.enabled");
+    if (pos != std::string::npos) {
+        size_t eol = content.find('\n', pos);
+        content.replace(pos, (eol == std::string::npos ? content.size() : eol) - pos, line);
+    } else {
+        if (!content.empty() && content.back() != '\n') content += "\n";
+        content += line + "\n";
+    }
+    if (FILE* f = _wfopen(iniPath.c_str(), L"wb")) { fwrite(content.data(), 1, content.size(), f); fclose(f); }
+    std::wstring asi = modsDir + L"OStimGTA.asi", off = asi + L".off";
+    if (g_spicyMode) MoveFileW(off.c_str(), asi.c_str());
+    else MoveFileW(asi.c_str(), off.c_str());
+    util::log("ryulab spicy: Mode Spicy %s", g_spicyMode ? "ON" : "OFF");
+    util::notify(g_spicyMode ? "RYULAB: Mode Spicy ON (18+) - restart game agar VISF + OStimGTA aktif"
+                             : "RYULAB: Mode Spicy OFF - restart game agar VISF + OStimGTA mati");
+}
+
 Entity g_held;
 bool g_heldIsPed = false;
 Entity g_aimTarget;
@@ -1294,6 +1332,12 @@ int buildWorld(int timeM) {
                 "6 Super Jump (Space). Pilih slot dengan A/D atau angka 1-6, lepas \\ untuk mengaktifkan/mematikan kemampuan. "
                 "Mod Superman Lua asli juga terpasang di paket (menu Lua SUPERMAN > Powers).",
                 [] { util::notify(g_superMode ? "RYULAB: Mode Superman ON — tahan \\ untuk wheel kemampuan" : "RYULAB: Mode Superman OFF"); })
+        .noSave()
+        .toggle("Mode Spicy 18+ (VISF + OStimGTA)", &g_spicyMode,
+                "RYULAB: toggle on/off mod dewasa di paket: VISF-VISE-Port (intimacy.enabled di mods.ini, "
+                "pengaturan Pause > VISF Settings) dan OStimGTA v5 (menu scene tombol ;). Berlaku setelah restart "
+                "game karena plugin dimuat saat start. Hanya dewasa; kedua mod mengecualikan di bawah umur/hewan.",
+                [] { applySpicyMode(); })
         .noSave()
         .action("Mod: Radial Menu (tahan \\)",
                 "RYULAB bundle: Kingys Keybinds to Radial Mod by Kingy420 (RadialMenu.asi). Tahan \\ (keyboard) atau RB+D-pad Kanan "
