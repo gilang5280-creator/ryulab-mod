@@ -1321,9 +1321,8 @@ int buildWorld(int timeM) {
                 "melempar — kena NPC berdampak ragdoll/knockback+damage sesuai massa & kecepatan. Kendaraan tidak bisa diambil.")
         .noSave()
         .toggle("Subtitle Bahasa Indonesia", &subtitleid::enabled(),
-                "RYULAB: menerjemahkan baris tujuan/objektif game ke Bahasa Indonesia secara offline (kamus frasa + "
-                "kata, tanpa API) dan menampilkannya sebagai subtitle di atas aslinya. Subtitle dialog NPC belum bisa "
-                "diintersepsi lewat SDK ViceHook, jadi cakupannya baris tujuan dan teks yang terbaca.",
+                "RYULAB: subtitle dialog NPC dan baris tujuan diterjemahkan ke Bahasa Indonesia secara offline "
+                "(kamus frasa + kata, tanpa API) dan menggantikan teks Inggrisnya langsung di renderer subtitle game.",
                 [] { subtitleid::onToggled(); })
         .toggle("Mode Superman (wheel: tahan \\)", &g_superMode,
                 "RYULAB: toggle Mode Superman. Saat ON, TAHAN \\ membuka radial wheel kemampuan Superman "

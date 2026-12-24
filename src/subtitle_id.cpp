@@ -1,12 +1,12 @@
 // RYULAB fork: Subtitle Bahasa Indonesia (offline EN->ID).
 //
-// What ViceHook 0.31.0 exposes (sdk/vicehook/inc/main.h): hudSubtitle() shows a line through the
-// game's own subtitle renderer and hudObjectiveGet() reads the objective line, but there is no API
-// to read the game's dialogue subtitles (the subtitle_add pattern in ViceHook.log is internal).
-// So this polls the readable objective line, translates it offline (phrase table first, then a
-// word dictionary), and shows the Indonesian line through hudSubtitle above the original.
-// Dialogue subtitles themselves cannot be intercepted through the SDK yet; when ViceHook exposes
-// them, feed their text into translate() here.
+// Dialogue subtitles: ViceHook exposes the engine function by name, gameFn("uilog.subtitle.add")
+// (the subtitle_add pattern in ViceHook.log), and hookInstall for detours. ViceHook's own
+// hudSubtitle calls it as add(data, ms, text) -> handle (verified in ViceHook.dll 0.31.0), so the
+// detour below intercepts every dialogue subtitle the game adds, translates the text offline
+// (phrase table first, then a word dictionary) and passes the Indonesian line to the original:
+// the English line is replaced, not overlaid. Extra register/stack args are forwarded untouched.
+// The objective line is still polled via hudObjectiveGet and shown translated via hudSubtitle.
 #include "kerosene.h"
 #include <algorithm>
 #include <cctype>
@@ -82,6 +82,30 @@ const std::pair<const char*, const char*> kPhrases[] = {
     {"return to", "kembali ke"}, {"enter", "masuk ke"}, {"exit", "keluar dari"},
     {"press", "tekan"}, {"hold", "tahan"}, {"mission passed", "misi berhasil"},
     {"mission failed", "misi gagal"}, {"wasted", "kamu mati"}, {"busted", "tertangkap"},
+    {"you're scum", "kamu sampah"}, {"you are scum", "kamu sampah"}, {"scum", "sampah"},
+    {"you know that", "kamu tahu itu"}, {"not worth my spit", "tidak layak kuludahi"},
+    {"you're not worth", "kamu tidak layak"}, {"get lost", "enyah sana"},
+    {"piss off", "pergi sana"}, {"fuck off", "pergi sana"}, {"fuck you", "persetan kamu"},
+    {"son of a bitch", "keparat"}, {"bitch", "jalang"}, {"asshole", "brengsek"},
+    {"bastard", "bajingan"}, {"idiot", "idiot"}, {"stupid", "bodoh"}, {"moron", "tolol"},
+    {"jerk", "brengsek"}, {"loser", "pecundang"}, {"coward", "pengecut"},
+    {"what's your problem", "apa masalahmu"}, {"what is your problem", "apa masalahmu"},
+    {"watch where you're going", "lihat jalanmu"}, {"watch where you are going", "lihat jalanmu"},
+    {"hey watch it", "hei hati-hati"}, {"i'm calling the police", "aku panggil polisi"},
+    {"i will call the police", "aku akan panggil polisi"}, {"get away from me", "jauh-jauh dariku"},
+    {"don't touch me", "jangan sentuh aku"}, {"do not touch me", "jangan sentuh aku"},
+    {"leave her alone", "jangan ganggu dia"}, {"leave him alone", "jangan ganggu dia"},
+    {"i don't want any trouble", "aku tidak mau masalah"}, {"no trouble", "tidak ada masalah"},
+    {"take it easy", "santai saja"}, {"calm down", "tenang"}, {"relax", "santai"},
+    {"nice car", "mobil bagus"}, {"nice ride", "kendaraan bagus"}, {"beautiful day", "hari yang indah"},
+    {"i love this place", "aku suka tempat ini"}, {"this is amazing", "ini luar biasa"},
+    {"unbelievable", "tidak bisa dipercaya"}, {"incredible", "luar biasa"},
+    {"you almost hit me", "kamu hampir menabrakku"}, {"you could have killed me", "kamu bisa membunuhku"},
+    {"are you blind", "kamu buta ya"}, {"learn to drive", "belajar menyetir"},
+    {"get a job", "cari kerja"}, {"get out of here", "pergi dari sini"},
+    {"i'm out of here", "aku pergi dari sini"}, {"see you later", "sampai jumpa"},
+    {"see you", "sampai jumpa"}, {"good luck", "semoga beruntung"}, {"be careful", "hati-hati"},
+    {"stay safe", "jaga dirimu"}, {"take care", "jaga dirimu"}, {"have a nice day", "semoga harimu menyenangkan"},
 };
 
 // Word dictionary for the rule-based fallback. Unknown words (names, places) pass through.
@@ -118,6 +142,36 @@ const std::map<std::string, std::string> kWords = {
     {"weapon", "senjata"}, {"enemy", "musuh"}, {"enemies", "musuh"}, {"target", "target"},
     {"objective", "tujuan"}, {"mission", "misi"}, {"job", "pekerjaan"}, {"work", "kerja"},
     {"time", "waktu"}, {"day", "hari"}, {"night", "malam"}, {"morning", "pagi"},
+    {"know", "tahu"}, {"think", "pikir"}, {"want", "mau"}, {"need", "butuh"}, {"like", "suka"},
+    {"love", "cinta"}, {"hate", "benci"}, {"say", "bilang"}, {"said", "bilang"}, {"tell", "ceritakan"},
+    {"spit", "ludah"}, {"worth", "layak"}, {"trash", "sampah"}, {"garbage", "sampah"},
+    {"crazy", "gila"}, {"insane", "gila"}, {"mad", "marah"}, {"angry", "marah"}, {"scared", "takut"},
+    {"afraid", "takut"}, {"happy", "senang"}, {"sad", "sedih"}, {"tired", "lelah"}, {"hungry", "lapar"},
+    {"beautiful", "indah"}, {"pretty", "cantik"}, {"hot", "panas"}, {"cold", "dingin"},
+    {"baby", "sayang"}, {"honey", "sayang"}, {"sweetheart", "sayang"}, {"darling", "sayang"},
+    {"sir", "pak"}, {"madam", "bu"}, {"officer", "pak polisi"}, {"lady", "nona"},
+    {"people", "orang"}, {"everyone", "semua orang"}, {"someone", "seseorang"}, {"nobody", "tidak ada orang"},
+    {"something", "sesuatu"}, {"nothing", "tidak ada apa-apa"}, {"everything", "segalanya"},
+    {"thing", "hal"}, {"things", "hal"}, {"way", "cara"}, {"place", "tempat"}, {"world", "dunia"},
+    {"life", "hidup"}, {"god", "Tuhan"}, {"lord", "Tuhan"}, {"jesus", "Yesus"}, {"christ", "Kristus"},
+    {"yeah", "iya"}, {"yep", "iya"}, {"nah", "tidak"}, {"hey", "hei"}, {"hi", "hai"}, {"hello", "halo"},
+    {"bye", "dadah"}, {"welcome", "selamat datang"}, {"congratulations", "selamat"},
+    {"amazing", "luar biasa"}, {"awesome", "keren"}, {"cool", "keren"}, {"great", "hebat"},
+    {"terrible", "mengerikan"}, {"awful", "buruk sekali"}, {"horrible", "mengerikan"},
+    {"serious", "serius"}, {"seriously", "serius"}, {"kidding", "bercanda"}, {"joke", "lelucon"},
+    {"funny", "lucu"}, {"weird", "aneh"}, {"strange", "aneh"}, {"different", "berbeda"},
+    {"same", "sama"}, {"other", "lain"}, {"another", "lain"}, {"first", "pertama"}, {"last", "terakhir"},
+    {"long", "lama"}, {"short", "pendek"}, {"high", "tinggi"}, {"low", "rendah"},
+    {"young", "muda"}, {"old", "tua"}, {"rich", "kaya"}, {"poor", "miskin"}, {"free", "bebas"},
+    {"ready", "siap"}, {"sure", "yakin"}, {"maybe", "mungkin"}, {"probably", "mungkin"},
+    {"actually", "sebenarnya"}, {"just", "saja"}, {"only", "hanya"}, {"even", "bahkan"},
+    {"still", "masih"}, {"already", "sudah"}, {"yet", "belum"}, {"soon", "segera"},
+    {"today", "hari ini"}, {"tomorrow", "besok"}, {"yesterday", "kemarin"}, {"tonight", "malam ini"},
+    {"money", "uang"}, {"dollar", "dolar"}, {"dollars", "dolar"}, {"price", "harga"},
+    {"buy", "beli"}, {"sell", "jual"}, {"pay", "bayar"}, {"cost", "biaya"}, {"cheap", "murah"},
+    {"expensive", "mahal"}, {"food", "makanan"}, {"drink", "minuman"}, {"beer", "bir"}, {"coffee", "kopi"},
+    {"water", "air"}, {"beach", "pantai"}, {"ocean", "laut"}, {"sea", "laut"}, {"boat", "perahu"},
+    {"party", "pesta"}, {"music", "musik"}, {"dance", "menari"}, {"song", "lagu"},
 };
 
 bool isWordChar(char c) { return std::isalnum((unsigned char)c) || c == '\''; }
@@ -172,11 +226,67 @@ std::string translate(const std::string& src) {
 
 bool& enabled() { return g_enabled; }
 
+
+// ---- Dialogue subtitle detour (uilog.subtitle.add) -------------------------------------------
+// Signature as ViceHook's hudSubtitle calls it: add(data, ms, text) -> handle. Extra args the
+// game itself may pass are forwarded untouched.
+using FnSubtitleAdd = int (*)(void*, int, const char*, void*, void*, void*, void*, void*);
+FnSubtitleAdd g_origSubtitleAdd = nullptr;
+int g_hookId = 0;
+bool g_hookTried = false;
+
+bool looksOursOrIndonesian(const std::string& t) {
+    const std::string l = lower(t);
+    return l.rfind("ryulab", 0) == 0 || l.rfind("[e]", 0) == 0 ||
+           l.find("subtitle bahasa indonesia") != std::string::npos ||
+           l.find("kamu ") != std::string::npos || l.find("aku ") != std::string::npos;
+}
+
+int subtitleAddDetour(void* data, int ms, const char* text, void* a4, void* a5, void* a6, void* a7, void* a8) {
+    if (g_enabled && text && text[0] && g_origSubtitleAdd) {
+        const std::string src(text);
+        if (src.size() <= 511 && !looksOursOrIndonesian(src)) {
+            const std::string id = translate(src);
+            if (!id.empty() && lower(id) != lower(src)) {
+                thread_local std::string buf;
+                buf = id;
+                util::log("ryulab subtitle-id dialog: \"%s\" -> \"%s\"", src.c_str(), id.c_str());
+                return g_origSubtitleAdd(data, ms, buf.c_str(), a4, a5, a6, a7, a8);
+            }
+        }
+    }
+    return g_origSubtitleAdd ? g_origSubtitleAdd(data, ms, text, a4, a5, a6, a7, a8) : 0;
+}
+
+void installDialogHook() {
+    if (g_hookTried) return;
+    g_hookTried = true;
+    HMODULE vh = GetModuleHandleW(L"ViceHook.dll");
+    if (!vh) return;
+    using FnGameFn = void* (*)(const char*);
+    using FnHookInstall = int (*)(HMODULE, void*, void*, void**, const void*, int);
+    auto gameFn = reinterpret_cast<FnGameFn>(reinterpret_cast<void*>(GetProcAddress(vh, "gameFn")));
+    auto hookInstall = reinterpret_cast<FnHookInstall>(reinterpret_cast<void*>(GetProcAddress(vh, "hookInstall")));
+    if (!gameFn || !hookInstall) { util::log("ryulab subtitle-id: gameFn/hookInstall tidak ada di ViceHook ini"); return; }
+    void* target = gameFn("uilog.subtitle.add");
+    if (!target) { util::log("ryulab subtitle-id: gameFn uilog.subtitle.add = null (build game tidak dikenal)"); return; }
+    HMODULE self = nullptr;
+    GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                       reinterpret_cast<LPCWSTR>(&subtitleAddDetour), &self);
+    void* orig = nullptr;
+    g_hookId = hookInstall(self, target, reinterpret_cast<void*>(&subtitleAddDetour), &orig, nullptr, 0);
+    g_origSubtitleAdd = reinterpret_cast<FnSubtitleAdd>(orig);
+    util::log("ryulab subtitle-id: hook uilog.subtitle.add id=%d target=%p orig=%p", g_hookId, target, orig);
+    if (!g_hookId) g_origSubtitleAdd = nullptr;
+}
+
 void onToggled() {
     resolve();
     g_lastSource.clear();
     if (g_enabled) {
-        util::notify("RYULAB: Subtitle Bahasa Indonesia ON — baris tujuan diterjemahkan offline");
+        installDialogHook();
+        util::notify(g_hookId ? "RYULAB: Subtitle Bahasa Indonesia ON — dialog NPC diterjemahkan"
+                              : "RYULAB: Subtitle ID ON (hook dialog gagal, lihat ViceHook.log)");
         if (g_subtitle) g_handle = g_subtitle("Subtitle Bahasa Indonesia aktif", 3500);
         util::log("ryulab subtitle-id: ON");
     } else {
@@ -189,6 +299,7 @@ void onToggled() {
 void tick(double now) {
     if (!g_enabled || now < g_nextPoll) return;
     g_nextPoll = now + 0.25;
+    if (!g_hookId) { g_hookTried = false; installDialogHook(); }
     resolve();
     if (!g_objectiveGet || !g_subtitle) return;
     char buf[512] = {};
