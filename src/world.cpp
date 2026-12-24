@@ -101,6 +101,82 @@ void tickWater() {
     }
 }
 
+// RYULAB fork: Ambil & Lempar (grab & throw anything). Toggle on, then E grabs the nearest object or
+// ped/animal (fish, rocks, props, people) within 4 m in front of the camera and attaches it above the
+// player's hands; E again (or left mouse) throws it along the camera direction. Vehicles are excluded
+// (attach/force on them fights their physics); everything else from the entity pools is fair game.
+bool g_grabEnabled = false;
+Entity g_held;
+bool g_heldIsPed = false;
+void dropHeld(bool thrown) {
+    if (!g_held.valid()) return;
+    if (game::exists(g_held)) {
+        ENTITY::DETACH_ENTITY(g_held, TRUE, TRUE);
+        ENTITY::SET_ENTITY_COLLISION(g_held, TRUE, TRUE, TRUE);
+        ENTITY::SET_ENTITY_DYNAMIC(g_held, TRUE);
+        PHYSICS::ACTIVATE_PHYSICS(g_held);
+        if (thrown) {
+            const Vector3 d = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
+            const float f = g_heldIsPed ? 55.f : 80.f;
+            if (g_heldIsPed) {
+                PED::SET_PED_CAN_RAGDOLL(g_held, TRUE);
+                TASK::TASK_KNOCKED_OUT(g_held, 0, FALSE);
+            }
+            ENTITY::APPLY_FORCE_TO_ENTITY(g_held, 1,
+                game::vec(d.x * f, d.y * f, d.z * f + f * 0.35f), game::vec(0, 0, 0),
+                0, FALSE, TRUE, TRUE, FALSE, TRUE);
+        }
+    }
+    util::log("ryulab grab: %s", thrown ? "dilempar" : "dilepas");
+    g_held = Entity{};
+    g_heldIsPed = false;
+}
+void tickGrab() {
+    if (!g_grabEnabled) { if (g_held.valid()) dropHeld(false); return; }
+    if (ui::isOpen()) return;
+    const bool ePressed = ui::keyPressed('E');
+    const bool click = ui::keyPressed(0x01);  // VK_LBUTTON
+    if (g_held.valid()) {
+        if (!game::exists(g_held)) { g_held = Entity{}; return; }
+        if (ePressed || click) dropHeld(true);
+        return;
+    }
+    if (!ePressed) return;
+    const Ped me = game::me();
+    if (!game::exists(me) || PED::IS_PED_IN_ANY_VEHICLE(me, FALSE, FALSE, FALSE)) return;
+    const Vector3 c = game::coords(me);
+    const Vector3 dir = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
+    Entity best; float bestScore = 1e9f; bool bestPed = false;
+    static Entity pool[2048];
+    for (int kind : {VH_WORLD_OBJECTS, VH_WORLD_PEDS}) {
+        const int n = worldGetAll(kind, pool, 2048);
+        for (int i = 0; i < n && i < 2048; ++i) {
+            const Entity e = pool[i];
+            if (!e.valid() || e == me || !game::exists(e)) continue;
+            const bool isPed = ENTITY::IS_ENTITY_A_PED(e) != FALSE;
+            if (isPed && (PED::IS_PED_A_PLAYER(e) || PED::IS_PED_IN_ANY_VEHICLE(e, FALSE, FALSE, FALSE))) continue;
+            if (!isPed && !ENTITY::IS_ENTITY_AN_OBJECT(e)) continue;
+            if (ENTITY::IS_ENTITY_ATTACHED(e)) continue;
+            const Vector3 p = game::coords(e);
+            const float dx = p.x - c.x, dy = p.y - c.y, dz = p.z - c.z;
+            const float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
+            if (dist > 4.f || dist < 0.01f) continue;
+            const float dot = (dx * dir.x + dy * dir.y + dz * dir.z) / dist;
+            if (dot < 0.25f) continue;  // roughly in front
+            const float score = dist - dot * 1.5f;
+            if (score < bestScore) { bestScore = score; best = e; bestPed = isPed; }
+        }
+    }
+    if (!best.valid()) { util::notify("RYULAB Ambil & Lempar: tidak ada benda/hewan di depan (maks 4 m)"); return; }
+    g_held = best; g_heldIsPed = bestPed;
+    if (bestPed) { PED::SET_PED_CAN_RAGDOLL(best, TRUE); TASK::CLEAR_PED_TASKS(best, FALSE, FALSE); }
+    ENTITY::SET_ENTITY_COLLISION(best, FALSE, FALSE, FALSE);
+    ENTITY::ATTACH_ENTITY_TO_ENTITY(best, me, 0, game::vec(0.f, 0.9f, 1.1f), game::vec(0, 0, 0),
+                                    FALSE, FALSE, FALSE, FALSE, 2);
+    util::notify("RYULAB: benda/hewan diambil — E atau klik kiri untuk melempar");
+    util::log("ryulab grab: ambil %s", bestPed ? "ped/hewan" : "objek");
+}
+
 // CLEAR_AREA takes (position, radius, flags) as in RDR2, whose known flag names include PROJECTILES 0x1,
 // BROADCAST 0x80000 and AMBIENT_POPULATION 0x100000. Up to 0.9.0 Kerosene passed 0, and Clear Area did nothing
 // visible in game. 0x0B5C0583 is the value gta6master (MIT) passes, taken from a reference trainer; it carries
@@ -502,6 +578,10 @@ int buildWorld(int timeM) {
         .action("Kuras Air: Kuras Maksimal 300 m", "RYULAB: permukaan air -300 m.", [] { setWaterTarget(-300.f); })
         .action("Kuras Air: Banjir +15 m", "RYULAB: permukaan air +15 m.", [] { setWaterTarget(15.f); })
         .action("Kuras Air: Pulihkan Normal", "RYULAB: permukaan air kembali normal.", [] { setWaterTarget(0.f); })
+        .toggle("Ambil & Lempar (E)", &g_grabEnabled,
+                "RYULAB: tekan E untuk mengambil benda/hewan terdekat di depanmu (ikan, batu, prop, ped; maks 4 m), "
+                "lalu E lagi atau klik kiri untuk melemparnya mengikuti arah kamera. Kendaraan tidak bisa diambil.")
+        .noSave()
         .action("Reveal Map",
                 "Clears the fog from the whole pause map. Press twice: it's saved with your game and can't be "
                 "undone.",
@@ -627,6 +707,7 @@ void tick(double now) {
     }
 
     tickWater();  // RYULAB Kuras Air (Alt+K), re-applied every frame
+    tickGrab();   // RYULAB Ambil & Lempar (E)
     weather::tick(now);
     weatherfix::tick(now);
 
