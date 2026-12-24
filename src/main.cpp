@@ -208,7 +208,7 @@ void uiMain() {
     // One log line for the start (the notification says the same, so it isn't logged a second time).
     const uint32_t ver = getGameVersion();
     const std::string key = ui::keyName(ui::hotkey(ui::Hotkey::Menu));
-    util::log("v%s ready (game %u, ViceHook %06X, %s): %s opens the menu", KEROSENE_VERSION_STRING, ver, getHookVersion(),
+    util::log("ryulab v%s ready (game %u, ViceHook %06X, %s): Ctrl+%s opens the menu", KEROSENE_VERSION_STRING, ver, getHookVersion(),
               ui::layerName(), key.c_str());
     if (ver != KEROSENE_GAME_BUILD)
         util::toast("RYULAB v%s: untested game build %u (made for " KEROSENE_GAME_BUILD_STR ")", KEROSENE_VERSION_STRING, ver);

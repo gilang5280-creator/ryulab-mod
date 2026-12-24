@@ -2025,7 +2025,7 @@ const int kAutoDarner[] = {VK_F6, VK_F10, VK_F9, VK_F11, VK_F5, 0, 0, 0, 0, 0, V
 // forks (LarpCity, MiniXS, Vodka, bandaid) have them too: Kerosene's menu on F5 flipped force on-foot with every
 // opening, so W and S stopped driving after an odd number (#43, #39). So under larp the menu is F4, clean recording F3,
 // Ghost Observer F1, and F5 and F8 are larp's. Applies to larp, GIMZZY's build, larp-amd, LarpCity and bandaid.
-const int kAutoLarp[] = {VK_F3, VK_F4, VK_F1, VK_F11, VK_F12, 0, 0, 0, 0, 0, VK_HOME, 0, 0, 0, VK_OEM_PLUS};
+const int kAutoLarp[] = {VK_F3, 0, VK_F1, VK_F11, VK_F12, 0, 0, 0, 0, 0, VK_HOME, 0, 0, 0, VK_OEM_PLUS};
 // Nerr (larp one folder down, runtime\bin\larp.exe beside "Nerr Launcher.exe") keeps F1 to F4 (settings, FPS advisor,
 // performance and pipeline panels), F7 (Menyoo) and F9 (the mouse) itself, so larp's F4 / F3 / F1 can't be its keys:
 // the menu stays on F5 there (tested on Nerr 4.0 r5 in 0.10.1; its larp has no force on-foot key: no such text in its
@@ -2039,18 +2039,18 @@ const int kAutoMiniXS[] = {VK_F3, VK_F2, VK_HOME, VK_F11, VK_END, 0, 0, 0, 0, 0,
 // keys (F5 force on-foot, F7 first person, F8 vehicle camera auto-center, F9 its performance HUD, F10 its settings
 // panel) plus Shift+F9, Shift+F10 and Ctrl+F12 (a bug bundle). Read in v0.6.3's larp.exe and README, 2026-12-17.
 // larp's keys but First Person on End, so Ctrl+F12 never toggles it (and hotkeyPressed ignores Ctrl+F12 there).
-const int kAutoLmb[] = {VK_F3, VK_F4, VK_F1, VK_F11, VK_END, 0, 0, 0, 0, 0, VK_HOME, 0, 0, 0, VK_OEM_PLUS};
+const int kAutoLmb[] = {VK_F3, 0, VK_F1, VK_F11, VK_END, 0, 0, 0, 0, 0, VK_HOME, 0, 0, 0, VK_OEM_PLUS};
 // Vodka (skuza's fork of larp) uses F5 (force on-foot), F6 (cursor lock), F7 (first person), F8 (vehicle camera
 // auto-center), F9 (performance HUD) and F10 (settings menu), plus [ and ] for aim sensitivity and Alt+Enter. Read in
 // Vodka's source, 2026-12-09 (crates/larp-hle/src/modules/gameinput.rs, gameinput/mnk.rs, settings/menu.rs).
 // Its default bindings.ini has no F1-F4, F11 or F12.
-const int kAutoVodka[] = {VK_F3, VK_F4, VK_F2, VK_F11, VK_F12, 0, 0, 0, 0, 0, VK_F1, 0, 0, 0, VK_OEM_PLUS};
+const int kAutoVodka[] = {VK_F3, 0, VK_F2, VK_F11, VK_F12, 0, 0, 0, 0, 0, VK_F1, 0, 0, 0, VK_OEM_PLUS};
 // SHADDER (shadder6/SHADDER, 0.13.1): a fork of larp (its engine, engine\shadder-v10-engine.exe, is larp's apps\larp with
 // larp's mods.rs, LARP_* switches and Vodka's live hotkeys). Read in v10.0's engine and HOW-TO-PLAY.txt, 2026-12-17:
 // F5 on-foot mode, F6 cursor lock, F7 first person, F8 vehicle camera auto-center, F9 performance HUD, F10 its settings
 // menu, F11 borderless full screen, [ and ] aim sensitivity. Vodka's keys but F11, so Noclip goes to Home. worldsmith,
 // which SHADDER ships switched on in engine\mods, has F5, F6 and F8 (none of these).
-const int kAutoShadder[] = {VK_F3, VK_F4, VK_F2, VK_HOME, VK_F12, 0, 0, 0, 0, 0, VK_F1, 0, 0, 0, VK_OEM_PLUS};
+const int kAutoShadder[] = {VK_F3, 0, VK_F2, VK_HOME, VK_F12, 0, 0, 0, 0, 0, VK_F1, 0, 0, 0, VK_OEM_PLUS};
 // Teleport to Waypoint, Undo Last Teleport, Auto Drive (0.11.0, akarakalp's #92 and #94), Vehicle Jump (0.11.0,
 // Gamen0ut's #72: its F3 under larp is larp's clean recording key now, and larp has no F key left) and Restore Original
 // Character (0.11.0, issue #41) have no automatic key (0 above) on any layer (Spooner Mode, 0.12.0, Kyuhl's #106, has one:
@@ -2329,6 +2329,10 @@ int autoHotkey(Hotkey h) {
 // The key in effect: the one you picked, else this emulator's automatic one, else (when a key you picked for
 // another hotkey, or an automatic one before it, has that) the first spare nobody has. Two hotkeys never share a key.
 int hotkey(Hotkey h) {
+    // RYULAB fork: the menu key is always F3 (pressed with Ctrl, see updateInput). A menu_key left in an old
+    // Kerosene settings.ini (usually F4) must not override it, or Ctrl+F3 does nothing and plain F4 opens
+    // RYULAB over the other menu.
+    if (h == Hotkey::Menu) return VK_F3;
     if (h == Hotkey::ReloadPlugins) return vhKey(1);  // ViceHook's own key (Insert unless changed), 0 for none
     const int i = int(h);
     if (settings.keys[i] < 0) return 0;  // no key (0.11.0: Esc on its row)
@@ -3041,9 +3045,26 @@ static void updateInput(double now) {
             // The menu hotkey, or its pad combo (RB + d-pad LEFT unless you picked another; ViceMenu uses RB + d-pad right).
             const bool pad = !g_capturing && padComboHeld(menuPad);
             const bool padP = !g_capturing && comboPressed(menuPad);
-            const int key = hotkey(Hotkey::Menu);
-            const bool kb = !textInputActive();  // a letter or digit menu key while you type a name is text, not the menu
-            return {(kb && g_down[key]) || pad, (kb && g_pressedNow[key]) || padP};
+            const bool kb = !textInputActive() && !g_capturing;
+            // RYULAB fork: Ctrl+F3 only (plain F4 stays free for Kerosene/ViceMenu, plain F3 does nothing).
+            // The combo is polled as well as read from ViceHook's keyboard handler, and either key may go
+            // down first: the toggle fires on the frame both are held, whichever route saw them. (The old
+            // fork put the Ctrl check in hotkeyPressed, which the menu toggle never calls.)
+            static bool s_comboWas = false;
+            static int s_f3AloneLogged = 0;
+            const bool ctrl = g_down[VK_CONTROL] || g_down[VK_LCONTROL] || g_down[VK_RCONTROL] ||
+                              (keyMods(VK_F3) & kModCtrl) != 0 || GetAsyncKeyState(VK_CONTROL) < 0 ||
+                              GetAsyncKeyState(VK_LCONTROL) < 0 || GetAsyncKeyState(VK_RCONTROL) < 0;
+            const bool f3 = g_down[VK_F3] || GetAsyncKeyState(VK_F3) < 0;
+            const bool combo = kb && ctrl && f3;
+            const bool comboPressedNow = combo && !s_comboWas;
+            if (comboPressedNow) util::log("ryulab menu toggle: Ctrl+F3 (%s)", isOpen() ? "close" : "open");
+            else if (kb && g_pressedNow[VK_F3] && !ctrl && s_f3AloneLogged < 3) {
+                ++s_f3AloneLogged;
+                util::log("ryulab: F3 without Ctrl ignored; the menu opens on Ctrl+F3");
+            }
+            s_comboWas = combo;
+            return {combo || pad, comboPressedNow || padP};
         }
         }
         return {false, false};
@@ -6363,7 +6384,7 @@ void drawMenu() {
                        x + w * 0.5f, w * 0.5f, r1, adj || page || alternate);
             footerCell(i18n::tr(g_pick ? "Enter: Bind This Row" : "Enter: Select").c_str(), x, w / 3.f, r2, true);
             footerCell(i18n::tr("Backspace / -: Back").c_str(), x + w / 3.f, w / 3.f, r2, true);
-            footerCell((keyName(hotkey(Hotkey::Menu)) + ": " + i18n::tr("Close")).c_str(), x + w * 2.f / 3.f, w / 3.f, r2, true);
+            footerCell(("Ctrl+F3: " + i18n::tr("Close")).c_str(), x + w * 2.f / 3.f, w / 3.f, r2, true);
         } else {
             footerCell(i18n::tr("D-Pad: Navigate").c_str(), x, w * 0.5f, r1, true);
             footerCell((alternate ? i18n::tr("D-Pad Right") + ": " + i18n::tr(rightHint) : i18n::tr(page ? "D-Pad L/R: Page" : "D-Pad L/R: Adjust")).c_str(),
@@ -6762,9 +6783,7 @@ void tick(double now, float dt) {
                 f.sel = std::max(0, std::min(n - 1, f.sel + step));
                 clampScroll(f, n);
             }
-            const int mk = hotkey(Hotkey::Menu);
-            if ((mk > 0 && mk < 256 && g_pressedNow[mk] && !charFor(mk, false) && !(mk >= 'A' && mk <= 'Z')) ||
-                g_btn[B_TOGGLE].pressed) {
+            if (g_btn[B_TOGGLE].pressed) {  // RYULAB: Ctrl+F3 (B_TOGGLE) closes it, plain F3 doesn't
                 textInputStop();
                 close();
             }

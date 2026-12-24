@@ -314,6 +314,13 @@ void load() {
             util::log("settings: %s = %s is not a key Kerosene can use; using %s", ui::hotkeyIniKey(h), v.c_str(),
                       ui::keyName(ui::autoHotkey(h)).c_str());
     }
+    // RYULAB fork: the menu is Ctrl+F3, always. A menu_key from an old Kerosene settings.ini is dropped
+    // (and rewritten as auto on the next save) so it can't silently move the menu back to plain F4.
+    if (s.keys[int(ui::Hotkey::Menu)] != 0) {
+        util::log("ryulab: settings menu_key = %s ignored; the menu opens on Ctrl+F3",
+                  ui::keyName(s.keys[int(ui::Hotkey::Menu)]).c_str());
+        s.keys[int(ui::Hotkey::Menu)] = 0;
+    }
     for (int i = 0; i < int(ui::Hotkey::Count); ++i) {  // pad combos (0.11.0): two buttons, RB+Left; none / auto: 0
         const ui::Hotkey h = ui::Hotkey(i);
         const std::string v = util::lower(util::trim(ini.get(padIniKey(h).c_str(), "none")));
