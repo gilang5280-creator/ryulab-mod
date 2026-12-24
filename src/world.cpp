@@ -166,6 +166,59 @@ bool g_grabEnabled = false;
 Entity g_held;
 bool g_heldIsPed = false;
 Entity g_aimTarget;
+// Carry is positioned manually each frame (not ATTACH to the hand bone: bone-local offsets made
+// large props like a bench float vertically beside the player). Model bounds decide placement:
+// small things centred in front of the chest, large things overhead with the long axis across.
+Vector3 g_heldMin{-0.3f, -0.3f, -0.3f}, g_heldMax{0.3f, 0.3f, 0.3f};
+bool g_heldLarge = false;
+Entity g_thrownEnt;          // just-thrown entity, no-collision with player until g_noCollideUntil
+double g_noCollideUntil = 0;
+constexpr uint64_t kGrabModelDimensions = 0x2FAB58182347222Aull;  // GET_MODEL_DIMENSIONS
+void measureHeld(const Entity& e) {
+    g_heldMin = game::vec(-0.3f, -0.3f, -0.3f); g_heldMax = game::vec(0.3f, 0.3f, 0.3f);
+    const uint64_t key = game::modelOf(e);
+    alignas(16) float mn[8] = {}, mx[8] = {};
+    if (key && game::nativeOk(kGrabModelDimensions))
+        vh::invoke<void>(kGrabModelDimensions, key, reinterpret_cast<Any>(mn), reinterpret_cast<Any>(mx));
+    const float w = mx[0] - mn[0], l = mx[1] - mn[1], h = mx[2] - mn[2];
+    if (std::isfinite(w) && std::isfinite(l) && std::isfinite(h) && w > 0.02f && w < 30.f && l > 0.02f && l < 30.f &&
+        h > 0.02f && h < 30.f) {
+        g_heldMin = game::vec(mn[0], mn[1], mn[2]); g_heldMax = game::vec(mx[0], mx[1], mx[2]);
+    }
+    g_heldLarge = std::max(w, l) > 1.3f || h > 1.3f;
+    util::log("ryulab grab: ukuran %.2f x %.2f x %.2f m (%s)", double(g_heldMax.x - g_heldMin.x),
+              double(g_heldMax.y - g_heldMin.y), double(g_heldMax.z - g_heldMin.z),
+              g_heldLarge ? "besar, dibawa di atas kepala" : "kecil, dibawa di depan dada");
+}
+// Place the held entity centred on the player: heading follows the player, model centre offset
+// compensated, frozen with zero velocity so its physics can never push/ragdoll the player.
+void placeHeld(Ped me) {
+    const Vector3 pc = game::coords(me);
+    const float h = game::heading(me);  // radians
+    const float fx = -std::sin(h), fy = std::cos(h);       // player forward
+    const float cx = (g_heldMin.x + g_heldMax.x) * 0.5f;   // model centre, local
+    const float cy = (g_heldMin.y + g_heldMax.y) * 0.5f;
+    const float cz = (g_heldMin.z + g_heldMax.z) * 0.5f;
+    const float w = g_heldMax.x - g_heldMin.x, l = g_heldMax.y - g_heldMin.y;
+    float eh, dist, z;
+    if (g_heldLarge) {  // overhead, long axis across the body
+        eh = (l >= w) ? h + 1.5707963f : h;
+        dist = 0.1f;
+        z = pc.z + 1.95f - g_heldMin.z;  // bottom just above the head/hands
+    } else {            // in front of the chest, long axis across
+        eh = (l > w * 1.4f) ? h + 1.5707963f : h;
+        dist = 0.5f + std::min(l, w) * 0.5f;
+        z = pc.z + 1.05f - cz;
+    }
+    // Rotate local centre offset by entity heading (local Y = forward at heading).
+    const float ex = -std::sin(eh), ey = std::cos(eh);     // entity forward
+    const float rx = std::cos(eh), ry = std::sin(eh);      // entity right
+    const Vector3 pos = game::vec(pc.x + fx * dist - (rx * cx + ex * cy),
+                                  pc.y + fy * dist - (ry * cx + ey * cy), z);
+    ENTITY::SET_ENTITY_COORDS_NO_OFFSET(g_held, pos, TRUE, TRUE, FALSE, -1.0f);
+    ENTITY::SET_ENTITY_HEADING(g_held, eh);
+    ENTITY::SET_ENTITY_VELOCITY(g_held, game::vec(0, 0, 0));
+}
 double g_grabAnimT = -1;   // pickup animation start (seconds, tick clock)
 double g_throwAnimT = -1;  // throw swing start
 double g_grabNow = 0;
@@ -218,7 +271,8 @@ void tickGrabAnim(Ped me) {
     // Carry pose held while walking/running: forearm up in front, slight bob from speed.
     const float speed = std::abs(ENTITY::GET_ENTITY_SPEED(me));
     const float bob = std::sin(float(g_grabNow) * (4.f + speed)) * std::min(speed, 6.f) * 1.2f;
-    poseArm(me, 4.f, -38.f + bob, -58.f - bob);
+    if (g_heldLarge) poseArm(me, -4.f, -150.f + bob, -25.f);  // both hands overhead (right shown)
+    else poseArm(me, 4.f, -38.f + bob, -58.f - bob);
 }
 Entity findAimTarget(Ped me) {  // nearest NPC close to camera crosshair ray, up to 60 m
     const Vector3 cam = CAM::GET_GAMEPLAY_CAM_COORD();
@@ -244,16 +298,30 @@ Entity findAimTarget(Ped me) {  // nearest NPC close to camera crosshair ray, up
 void dropHeld(bool thrown) {
     if (!g_held.valid()) return;
     const Ped me = game::me();
-    if (game::exists(g_held)) {
-        ENTITY::DETACH_ENTITY(g_held, TRUE, TRUE);
-        ENTITY::SET_ENTITY_COLLISION(g_held, TRUE, TRUE, TRUE);
-        ENTITY::SET_ENTITY_DYNAMIC(g_held, TRUE);
-        PHYSICS::ACTIVATE_PHYSICS(g_held);
+    const Entity held = g_held;  // capture, then clear state first so nothing re-attaches it
+    const bool heldPed = g_heldIsPed;
+    g_held = Entity{}; g_heldIsPed = false; g_grabAnimT = -1;
+    if (game::exists(held) && held != me) {
+        ENTITY::DETACH_ENTITY(held, TRUE, TRUE);
+        ENTITY::FREEZE_ENTITY_POSITION(held, FALSE);
+        ENTITY::SET_ENTITY_DYNAMIC(held, TRUE);
         if (thrown) {
             g_throwAnimT = g_grabNow;
-            const Vector3 from = game::coords(g_held);
+            // Launch from in front of the head, clear of the player's body, and keep player<->entity
+            // collision off briefly: re-enabling collision while overlapping was launching the player.
+            const Vector3 pc = game::coords(me);
+            const float h = game::heading(me);
+            const float cz = (g_heldMin.z + g_heldMax.z) * 0.5f;
+            const Vector3 from = game::vec(pc.x - std::sin(h) * 1.3f, pc.y + std::cos(h) * 1.3f,
+                                           pc.z + 1.7f - cz);
+            ENTITY::SET_ENTITY_COORDS_NO_OFFSET(held, from, TRUE, TRUE, FALSE, -1.0f);
+            ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(held, me, TRUE);
+            ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(me, held, TRUE);
+            g_thrownEnt = held; g_noCollideUntil = g_grabNow + 0.9;
+            ENTITY::SET_ENTITY_COLLISION(held, TRUE, TRUE, TRUE);
+            PHYSICS::ACTIVATE_PHYSICS(held);
             Vector3 vel;
-            if (g_aimTarget.valid() && game::exists(g_aimTarget)) {
+            if (g_aimTarget.valid() && g_aimTarget != me && g_aimTarget != held && game::exists(g_aimTarget)) {
                 // Ballistic arc to the aimed NPC: solve flight time from distance, add gravity drop.
                 const Vector3 tp = game::coords(g_aimTarget);
                 const float dx = tp.x - from.x, dy = tp.y - from.y, dz = (tp.z + 0.9f) - from.z;
@@ -263,23 +331,36 @@ void dropHeld(bool thrown) {
                 util::log("ryulab grab: dilempar ke NPC jarak %.0f m", double(dist));
             } else {
                 const Vector3 d = game::rotToDir(CAM::GET_GAMEPLAY_CAM_ROT(2));
-                const float s = g_heldIsPed ? 20.f : 26.f;
+                const float s = heldPed ? 20.f : 26.f;
                 vel = game::vec(d.x * s, d.y * s, d.z * s + s * 0.32f);
                 util::log("ryulab grab: dilempar arah kamera");
             }
-            if (g_heldIsPed) {
-                PED::SET_PED_CAN_RAGDOLL(g_held, TRUE);
-                TASK::TASK_KNOCKED_OUT(g_held, 0, FALSE);
+            if (heldPed) {  // ragdoll only the thrown ped/animal, never the player
+                PED::SET_PED_CAN_RAGDOLL(held, TRUE);
+                TASK::TASK_KNOCKED_OUT(held, 0, FALSE);
             }
-            ENTITY::SET_ENTITY_VELOCITY(g_held, vel);
+            ENTITY::SET_ENTITY_VELOCITY(held, vel);  // velocity only on the thrown entity
+        } else {
+            ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(held, me, TRUE);
+            ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(me, held, TRUE);
+            g_thrownEnt = held; g_noCollideUntil = g_grabNow + 0.9;
+            ENTITY::SET_ENTITY_COLLISION(held, TRUE, TRUE, TRUE);
+            PHYSICS::ACTIVATE_PHYSICS(held);
         }
     }
     if (!thrown) { boneClear(me); util::log("ryulab grab: dilepas"); }
-    g_held = Entity{}; g_heldIsPed = false; g_aimTarget = Entity{}; g_grabAnimT = -1;
+    g_aimTarget = Entity{};
 }
 void tickGrab(double now) {
     g_grabNow = now;
     const Ped me = game::me();
+    if (g_thrownEnt.valid() && now >= g_noCollideUntil) {  // restore player collision after a throw
+        if (game::exists(g_thrownEnt)) {
+            ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(g_thrownEnt, me, FALSE);
+            ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(me, g_thrownEnt, FALSE);
+        }
+        g_thrownEnt = Entity{};
+    }
     if (!g_grabEnabled) { if (g_held.valid()) dropHeld(false); return; }
     if (ui::isOpen()) return;
     tickGrabAnim(me);
@@ -287,10 +368,7 @@ void tickGrab(double now) {
     const bool click = ui::keyPressed(0x01);  // VK_LBUTTON
     if (g_held.valid()) {
         if (!game::exists(g_held)) { g_held = Entity{}; boneClear(me); return; }
-        // Re-assert hand attachment so it stays carried while walking/running.
-        const int hand = PED::GET_PED_BONE_INDEX(me, kBoneRHand);
-        ENTITY::ATTACH_ENTITY_TO_ENTITY(g_held, me, hand, game::vec(0.05f, 0.28f, 0.05f),
-                                        game::vec(0, 0, 0), FALSE, FALSE, FALSE, FALSE, 2);
+        placeHeld(me);  // centred carry, follows heading while walking/running
         const Entity aim = findAimTarget(me);
         if (aim != g_aimTarget) {
             g_aimTarget = aim;
@@ -326,11 +404,14 @@ void tickGrab(double now) {
     }
     if (!best.valid()) { util::notify("RYULAB Ambil & Lempar: tidak ada benda/hewan di depan (maks 4 m)"); return; }
     g_held = best; g_heldIsPed = bestPed; g_grabAnimT = now;
+    measureHeld(best);
     if (bestPed) { TASK::CLEAR_PED_TASKS(best, FALSE, FALSE); PED::SET_PED_CAN_RAGDOLL(best, FALSE); }
+    ENTITY::DETACH_ENTITY(best, TRUE, TRUE);
     ENTITY::SET_ENTITY_COLLISION(best, FALSE, FALSE, FALSE);
-    const int hand = PED::GET_PED_BONE_INDEX(me, kBoneRHand);
-    ENTITY::ATTACH_ENTITY_TO_ENTITY(best, me, hand, game::vec(0.05f, 0.28f, 0.05f),
-                                    game::vec(0, 0, 0), FALSE, FALSE, FALSE, FALSE, 2);
+    ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(best, me, TRUE);
+    ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(me, best, TRUE);
+    ENTITY::FREEZE_ENTITY_POSITION(best, TRUE);  // manual placement; physics cannot push the player
+    placeHeld(me);
     util::notify("RYULAB: diambil & dibawa — arahkan ke NPC, E/klik kiri untuk melempar");
     util::log("ryulab grab: ambil %s (animasi angkat + carry tangan)", bestPed ? "ped/hewan" : "objek");
 }
