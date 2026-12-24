@@ -16,8 +16,19 @@ const char* const kGravity[] = {"Normal", "Low", "Very Low", "None"};
 // RYULAB fork: Kuras Air (drain all water). WATER::_SET_GLOBAL_WATER_HEIGHT_OFFSET is unnamed in
 // ViceHook 0.31.0 natives.h, so it is called by its 64-bit native ID. Negative = drained, 0 = normal.
 constexpr uint64_t kSetGlobalWaterHeightOffset = 0x0E6AB09603F21411ull;
+// Companion natives (VISE catalog 1.0.2.1, unnamed in ViceHook natives.h): calm waves, clear local
+// water-effect areas (cave/interior pools the global offset misses), dry puddles/wetness, and stop the
+// in-water particle/postFX that makes drained seabeds look dark and blurry.
+constexpr uint64_t kClearWaterEffectAreas = 0x0FFFA09603F21411ull;
+constexpr uint64_t kOverrideOceanBeaufort = 0x077EC09603F21411ull;
+constexpr uint64_t kResetWaterGridCentre = 0x0FFFB09603F21411ull;
+constexpr uint64_t kSetPuddleLevelOverride = 0x6A9F030D8D984D25ull;
+constexpr uint64_t kClearPuddleLevelOverride = 0x3A56D3FE817FF82Full;
+constexpr uint64_t kRemoveWetness = 0x35DECF1A3B15507Bull;
+constexpr uint64_t kDisableInWaterPtfx = 0xCC2F12410497F564ull;
 float g_waterTarget = 0.f, g_waterCurrent = 0.f;
 bool g_waterDrained = false;
+bool g_waterEffectsOff = false;
 void setWaterTarget(float offset) {
     g_waterTarget = offset;
     g_waterDrained = offset < -0.5f;
@@ -25,7 +36,7 @@ void setWaterTarget(float offset) {
 }
 void tickWater() {
     if (ui::keyPressed('K') && (ui::keyMods('K') & ui::kModAlt))
-        setWaterTarget(g_waterDrained ? 0.f : -120.f);
+        setWaterTarget(g_waterDrained ? 0.f : -200.f);
     if (g_waterCurrent != g_waterTarget) {
         const float step = 0.1f;  // ~6 m/s at 60 fps, smooth drain/refill
         g_waterCurrent = g_waterCurrent < g_waterTarget
@@ -34,6 +45,27 @@ void tickWater() {
     }
     if (g_waterCurrent != 0.f || g_waterTarget != 0.f)
         vh::invoke<void>(kSetGlobalWaterHeightOffset, g_waterCurrent);
+    if (g_waterCurrent < -0.5f) {
+        // Drained: suppress leftover local water and underwater look every frame (game re-applies both).
+        vh::invoke<void>(kClearWaterEffectAreas);
+        vh::invoke<void>(kOverrideOceanBeaufort, 0, true);
+        WATER::SET_CALMED_WAVE_HEIGHT_SCALER(0.05f);
+        vh::invoke<void>(kSetPuddleLevelOverride, 0.f);
+        vh::invoke<void>(kRemoveWetness);
+        vh::invoke<void>(kDisableInWaterPtfx, true);
+        // Underwater timecycle modifier (dark/blur) the game applies below original sea level.
+        if (GRAPHICS::GET_TIMECYCLE_MODIFIER_INDEX() != -1)
+            GRAPHICS::CLEAR_TIMECYCLE_MODIFIER();
+        g_waterEffectsOff = true;
+    } else if (g_waterEffectsOff && g_waterTarget == 0.f && g_waterCurrent == 0.f) {
+        vh::invoke<void>(kOverrideOceanBeaufort, -1, true);
+        WATER::SET_CALMED_WAVE_HEIGHT_SCALER(1.f);
+        vh::invoke<void>(kClearPuddleLevelOverride);
+        vh::invoke<void>(kDisableInWaterPtfx, false);
+        vh::invoke<void>(kResetWaterGridCentre);
+        g_waterEffectsOff = false;
+        util::log("ryulab kuras-air: efek air dipulihkan");
+    }
 }
 
 // CLEAR_AREA takes (position, radius, flags) as in RDR2, whose known flag names include PROJECTILES 0x1,
@@ -424,13 +456,14 @@ int buildWorld(int timeM) {
               [] { MISC::SET_GRAVITY_LEVEL(g_gravity); })
         .exp()
         .toggle("Kuras Air: Kuras Seluruh Air (Alt+K)", &g_waterDrained,
-                "RYULAB: menguras seluruh air ke -120 m. Alt+K kuras/pulihkan. Kapal akan kandas; simpan dulu.",
-                [] { setWaterTarget(g_waterDrained ? -120.f : 0.f); })
+                "RYULAB: menguras seluruh air ke -200 m + bersihkan sisa kolam/efek bawah air. Alt+K kuras/pulihkan.",
+                [] { setWaterTarget(g_waterDrained ? -200.f : 0.f); })
         .noSave()
         .action("Kuras Air: Surut 30 m", "RYULAB: permukaan air -30 m.", [] { setWaterTarget(-30.f); })
         .action("Kuras Air: Surut 60 m", "RYULAB: permukaan air -60 m.", [] { setWaterTarget(-60.f); })
         .action("Kuras Air: Kuras Total 120 m", "RYULAB: permukaan air -120 m.", [] { setWaterTarget(-120.f); })
         .action("Kuras Air: Kuras Ekstrem 200 m", "RYULAB: permukaan air -200 m.", [] { setWaterTarget(-200.f); })
+        .action("Kuras Air: Kuras Maksimal 300 m", "RYULAB: permukaan air -300 m.", [] { setWaterTarget(-300.f); })
         .action("Kuras Air: Banjir +15 m", "RYULAB: permukaan air +15 m.", [] { setWaterTarget(15.f); })
         .action("Kuras Air: Pulihkan Normal", "RYULAB: permukaan air kembali normal.", [] { setWaterTarget(0.f); })
         .action("Reveal Map",
