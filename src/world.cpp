@@ -241,6 +241,7 @@ void tickWater(double now) {
 // target (marked by notification on lock change); E / left click throws with a ballistic arc
 // toward that NPC, or along the camera if none. Vehicles excluded.
 bool g_grabEnabled = false;
+bool g_superMode=false, g_superFly=false, g_superSpeed=false, g_superStrength=false, g_superInv=false, g_superLaser=false, g_superJump=false;
 Entity g_held;
 bool g_heldIsPed = false;
 Entity g_aimTarget;
@@ -1286,6 +1287,14 @@ int buildWorld(int timeM) {
                 "kata, tanpa API) dan menampilkannya sebagai subtitle di atas aslinya. Subtitle dialog NPC belum bisa "
                 "diintersepsi lewat SDK ViceHook, jadi cakupannya baris tujuan dan teks yang terbaca.",
                 [] { subtitleid::onToggled(); })
+        .toggle("Mode Superman (wheel: tahan \\)", &g_superMode,
+                "RYULAB: toggle Mode Superman. Saat ON, TAHAN \\ membuka radial wheel kemampuan Superman "
+                "(integrasi Kingys Radial Menu + Superman DannyMZ): 1 Terbang (WASD, Space naik, Ctrl turun, Shift cepat), "
+                "2 Super Speed, 3 Kekuatan Super (klik kiri = hantaman), 4 Kebal/Invincible, 5 Laser Mata (tahan klik kiri), "
+                "6 Super Jump (Space). Pilih slot dengan A/D atau angka 1-6, lepas \\ untuk mengaktifkan/mematikan kemampuan. "
+                "Mod Superman Lua asli juga terpasang di paket (menu Lua SUPERMAN > Powers).",
+                [] { util::notify(g_superMode ? "RYULAB: Mode Superman ON — tahan \\ untuk wheel kemampuan" : "RYULAB: Mode Superman OFF"); })
+        .noSave()
         .action("Mod: Radial Menu (tahan \\)",
                 "RYULAB bundle: Kingys Keybinds to Radial Mod by Kingy420 (RadialMenu.asi). Tahan \\ (keyboard) atau RB+D-pad Kanan "
                 "(controller), arahkan mouse/stick ke slot, lepas untuk membuka menu mod itu. Perhatian: mod ini memberi key tersembunyi "
@@ -1380,6 +1389,55 @@ int buildMission() {
     return id;
 }
 
+
+// RYULAB Mode Superman + radial ability wheel (integrasi Kingys Radial + Superman DannyMZ):
+// toggle ON -> tahan \ membuka wheel kemampuan Superman; A/D atau 1-6 memilih slot, lepas \ mengaktifkan.
+bool g_wheelOpen=false; int g_wheelSel=0;
+const char* const kSuperNames[6]={"Terbang","Super Speed","Kekuatan Super","Kebal (Invincible)","Laser Mata","Super Jump"};
+bool* superFlag(int i){ bool* f[6]={&g_superFly,&g_superSpeed,&g_superStrength,&g_superInv,&g_superLaser,&g_superJump}; return f[i]; }
+void tickSuperman(double now){
+  (void)now; Ped me=PLAYER::PLAYER_PED_ID(); if(!game::exists(me)) return;
+  if(!g_superMode){ if(g_wheelOpen) g_wheelOpen=false; return; }
+  const bool wheelKey=ui::keyDown(0xDC); // VK_OEM_5 backslash, sama dengan Kingys Radial
+  if(wheelKey && !g_wheelOpen){ g_wheelOpen=true;
+    util::notify("RYULAB SUPERMAN WHEEL: 1 Terbang | 2 Speed | 3 Kekuatan | 4 Kebal | 5 Laser | 6 Super Jump — A/D pilih, lepas \\ aktifkan"); }
+  if(g_wheelOpen){
+    if(ui::keyPressed('A')||ui::keyPressed(0x25)) g_wheelSel=(g_wheelSel+5)%6;
+    if(ui::keyPressed('D')||ui::keyPressed(0x27)) g_wheelSel=(g_wheelSel+1)%6;
+    for(int i=0;i<6;i++) if(ui::keyPressed('1'+i)) g_wheelSel=i;
+    Vector3 pc=ENTITY::GET_ENTITY_COORDS(me,FALSE);
+    const int cols[6][3]={{0,195,255},{70,255,107},{255,136,0},{246,207,101},{255,45,45},{209,94,255}};
+    for(int i=0;i<6;i++){ float a=float(i)*1.0472f; bool sel=i==g_wheelSel;
+      GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x+std::cos(a)*2.2f,pc.y+std::sin(a)*2.2f,pc.z+1.6f},
+        cols[i][0],cols[i][1],cols[i][2], sel?4.f:2.f, sel?500.f:150.f); }
+    if(!wheelKey){ g_wheelOpen=false; bool* f=superFlag(g_wheelSel); *f=!*f;
+      util::notify("RYULAB Superman: %s %s", kSuperNames[g_wheelSel], *f?"ON":"OFF");
+      util::log("ryulab superman: %s %s", kSuperNames[g_wheelSel], *f?"ON":"OFF");
+      if(g_wheelSel==3) ENTITY::SET_ENTITY_INVINCIBLE(me, g_superInv?TRUE:FALSE);
+      if(g_wheelSel==1 && !g_superSpeed) PED::SET_PED_MOVE_RATE_OVERRIDE(me,1.0f);
+    }
+    return;
+  }
+  if(g_superInv) ENTITY::SET_ENTITY_INVINCIBLE(me,TRUE);
+  if(g_superSpeed) PED::SET_PED_MOVE_RATE_OVERRIDE(me,1.15f);
+  Vector3 cam=CAM::GET_GAMEPLAY_CAM_COORD(); Vector3 pc=ENTITY::GET_ENTITY_COORDS(me,FALSE);
+  float fx=pc.x-cam.x, fy=pc.y-cam.y; float fl=std::sqrt(fx*fx+fy*fy); if(fl>0.01f){fx/=fl;fy/=fl;}
+  if(g_superFly){ float vx=0,vy=0,vz=0; const float sp=ui::keyDown(0x10)?45.f:18.f;
+    if(ui::keyDown('W')){vx+=fx*sp;vy+=fy*sp;} if(ui::keyDown('S')){vx-=fx*sp;vy-=fy*sp;}
+    if(ui::keyDown('A')){vx+=fy*sp;vy-=fx*sp;} if(ui::keyDown('D')){vx-=fy*sp;vy+=fx*sp;}
+    if(ui::keyDown(0x20)) vz=sp*0.7f; if(ui::keyDown(0x11)) vz=-sp*0.7f;
+    ENTITY::SET_ENTITY_VELOCITY(me, game::vec(vx,vy,vz)); }
+  if(g_superJump && ui::keyPressed(0x20) && !g_superFly)
+    ENTITY::SET_ENTITY_VELOCITY(me, game::vec(fx*8.f,fy*8.f,22.f));
+  if(g_superLaser && ui::keyDown(0x01)){
+    for(int i=1;i<=12;i++){ float t=float(i)*2.5f;
+      GRAPHICS::DRAW_LIGHT_WITH_RANGE({pc.x+fx*t,pc.y+fy*t,pc.z+1.6f},255,45,45,3.f,400.f); }
+    static double nextBlast=0; if(now>=nextBlast){ nextBlast=now+0.35;
+      FIRE::ADD_EXPLOSION(game::vec(pc.x+fx*25.f,pc.y+fy*25.f,pc.z+1.2f),0,1.2f,TRUE,FALSE,0.2f); } }
+  if(g_superStrength && ui::keyPressed(0x01) && !g_superLaser){
+    FIRE::ADD_EXPLOSION(game::vec(pc.x+fx*3.f,pc.y+fy*3.f,pc.z+0.5f),0,0.8f,FALSE,FALSE,0.5f); }
+}
+
 void tick(double now) {
     Ped me = game::me();
     if (!me.valid()) return;
@@ -1423,6 +1481,7 @@ void tick(double now) {
     tickWater(now);  // RYULAB Kuras Air (Alt+K), re-applied every frame
     tickGrab(now);  // RYULAB Ambil & Lempar (E)
     subtitleid::tick(now);  // RYULAB Subtitle Bahasa Indonesia
+    tickSuperman(now);  // RYULAB Mode Superman radial wheel
     weather::tick(now);
     weatherfix::tick(now);
 
